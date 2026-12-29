@@ -1,0 +1,23 @@
+.pagina { padding: var(--ws-espacio-titulo) 24px 64px; }
+
+.titulo {
+  text-align: center;
+  margin-bottom: 50px; // Distancia entre el titulo y el recuadro amarillo
+}
+
+// Recuadro amarillo
+.ws-nota { margin: 0 auto 50px; max-width: 800px; text-align: center;}
+
+.formulario {
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--ws-blanco);
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.campo { display: block; margin-bottom: 18px; }
+
+.campo .ws-campo { width: 100%; }
+
+.acciones { display: flex; justify-content: center; margin-top: 10px; }

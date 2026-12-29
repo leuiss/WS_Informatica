@@ -1,0 +1,57 @@
+@if (editando()) {
+  <!-- Quieto, en una rejilla: cada logo con su papelera, como las fotos de la
+       galería. Uno guardado y marcado se tiñe de rojo hasta guardar; uno por
+       subir sale de la rejilla. Nada se sube hasta «Guardar cambios». -->
+  <div class="edicion">
+    <ul class="edicion__rejilla">
+      @for (logo of auspiciadores.enEdicion(); track logo.clave) {
+        <li class="logo-editable" [class.logo-editable--marcado]="logo.marcado"
+            [class.logo-editable--nuevo]="logo.origen === 'nuevo'">
+          <img [src]="logo.url" [alt]="logo.nombre" />
+
+          @if (logo.origen === 'nuevo') {
+            <span class="logo-editable__sin-guardar">Sin guardar</span>
+          }
+
+          <button mat-icon-button type="button"
+                  class="logo-editable__quitar ws-boton-redondo ws-boton-redondo--pequeno"
+                  (click)="auspiciadores.alternar(logo)" [disabled]="borrador.guardando()"
+                  [attr.aria-pressed]="logo.origen === 'nuevo' ? null : logo.marcado"
+                  [matTooltip]="ayudaPapelera(logo)" [attr.aria-label]="ayudaPapelera(logo) + ': ' + logo.nombre">
+            <mat-icon svgIcon="papelera" />
+          </button>
+        </li>
+      }
+
+      <li>
+        <button class="ws-agregar ws-agregar--tarjeta edicion__agregar" type="button"
+                (click)="entrada.click()" [disabled]="borrador.guardando() || auspiciadores.caben() <= 0">
+          <mat-icon>add_circle</mat-icon> Agregar logo
+        </button>
+        <input #entrada type="file" multiple hidden
+               accept=".png,.jpg,.webp,image/png,image/jpeg,image/webp" (change)="alElegir($event)" />
+      </li>
+    </ul>
+
+    <p class="edicion__ayuda" [class.edicion__ayuda--excedido]="auspiciadores.caben() < 0">
+      {{ auspiciadores.visibles().length }} de {{ maximo }} logos (contando los de fábrica). Solo .png, .jpg o
+      .webp, de hasta {{ limiteLogo }} cada uno.
+    </p>
+  </div>
+} @else {
+  <div #ventana class="carrusel">
+    <div class="carrusel__pista" [class.carrusel__pista--quieta]="!duracion()"
+         [style.animation-duration.s]="duracion()">
+      @for (numero of copias(); track numero) {
+        <ul #grupo class="carrusel__grupo" [attr.aria-hidden]="numero > 0 || null"
+            [attr.aria-label]="numero === 0 ? 'Auspiciadores destacados' : null">
+          @for (logo of auspiciadores.visibles(); track logo.clave) {
+            <li class="carrusel__logo">
+              <img [src]="logo.url" [alt]="numero === 0 ? logo.nombre : ''" />
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+}

@@ -1,0 +1,44 @@
+.pantalla {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 90px 24px;
+}
+
+// 404
+.codigo {
+  font-family: var(--ws-fuente-base);
+  font-size: 6rem;
+  font-weight: 700;
+  color: var(--ws-azul);
+  margin: 0;
+}
+
+// El título con una barrera a cada lado
+.titular {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+}
+
+.titular h2 {
+  margin: 0;
+  font-size: 2rem;
+  color: var(--ws-azul);
+}
+
+.barrera {
+  flex: none;
+  width: 100px;
+  height: auto;
+}
+
+.volver { margin-top: 50px; }
+
+// En un teléfono el título ocupa dos líneas: las barreras, más pequeñas y más cerca, para que quepan a sus lados
+@media (max-width: 640px) {
+  .titular { gap: 14px; }
+  .barrera { width: 40px; }
+}

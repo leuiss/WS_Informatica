@@ -1,0 +1,38 @@
+.pagina { padding: var(--ws-espacio-titulo) 24px 56px; }
+
+// Panel que agrupa las ediciones, sin fondo propio
+.panel {
+  border-radius: 12px;
+  padding: 28px;
+}
+
+// Dos columnas con las imagenes de la edicion
+.grilla {
+  --portada-escala: 0.75;
+  --grilla-hueco: 70px;
+  display: grid;
+  grid-template-columns: repeat(2, calc((100% - var(--grilla-hueco)) / 2 * var(--portada-escala)));
+  justify-content: center;
+  gap: 40px var(--grilla-hueco);
+}
+
+.edicion__enlace { display: block; text-decoration: none; color: inherit; }
+
+.edicion__imagen {
+  display: block;
+  --marco-fondo: var(--ws-blanco);
+  --marco-borde: none;
+  // La misma sombra suave de las tarjetas de expositores y talleres
+  --marco-sombra: var(--ws-sombra-suave);
+  border-radius: 10px;
+}
+
+// Sin ediciones, la nota ocupa las dos columnas de la rejilla, no una sola
+.sin-ediciones { grid-column: 1 / -1; text-align: center; margin: 0 auto; }
+
+.vacio { grid-column: 1 / -1; text-align: center; color: var(--ws-gris-tenue); }
+
+@media (max-width: 900px) {
+  .grilla { grid-template-columns: 1fr; gap: 28px; }
+  .panel { padding: 16px; }
+}

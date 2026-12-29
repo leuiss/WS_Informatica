@@ -1,0 +1,34 @@
+# Dependencias
+node_modules/
+
+# Compilados
+dist/
+.angular/
+
+# Entorno
+.env
+.env.local
+.env.*.local
+
+# Almacenamiento de archivos subidos
+backend/almacenamiento/
+
+# Registros y cachés
+*.log
+pnpm-debug.log*
+coverage/
+.nyc_output/
+.pnpm-store/
+
+# El proyecto usa pnpm: el lockfile versionado es pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Editores
+.idea/
+.DS_Store
+Thumbs.db
+
+# CLAUDE
+CLAUDE.md
+documentacion/Tesis.docx

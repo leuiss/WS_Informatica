@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1650" height="990" viewBox="0 0 1650 990" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <style>
+      text { fill: #1c2834; }
+      .n { font-weight: bold; font-size: 12.5px; }
+      .g { font-weight: bold; font-size: 14px; }
+      .s { font-size: 10.5px; fill: #46525e; }
+      .st { font-size: 10px; font-style: italic; fill: #56626e; }
+      .m { font-family: Consolas, 'Courier New', monospace; font-size: 10px; fill: #2c4a6b; }
+      .caja { fill: #ffffff; stroke: #24313f; stroke-width: 1.1; }
+      .dep { fill: none; stroke: #24313f; stroke-width: 1.1; stroke-dasharray: 6 4; marker-end: url(#flecha); }
+      .lin { fill: none; stroke: #24313f; stroke-width: 1.2; }
+    </style>
+    <marker id="flecha" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10" fill="none" stroke="#24313f" stroke-width="1.3"/>
+    </marker>
+    <symbol id="ic" viewBox="0 0 16 16">
+      <rect x="4" y="1" width="11" height="14" fill="#ffffff" stroke="#24313f" stroke-width="1"/>
+      <rect x="1" y="4" width="6" height="2.6" fill="#ffffff" stroke="#24313f" stroke-width="1"/>
+      <rect x="1" y="9.4" width="6" height="2.6" fill="#ffffff" stroke="#24313f" stroke-width="1"/>
+    </symbol>
+  </defs>
+
+  <rect width="1650" height="990" fill="#ffffff"/>
+  <rect x="10" y="10" width="1630" height="970" fill="none" stroke="#24313f" stroke-width="1.2"/>
+  <path d="M10,10 H390 V26 L378,38 H10 Z" fill="#ffffff" stroke="#24313f" stroke-width="1.2"/>
+  <text x="20" y="29" class="n">cmp <tspan font-weight="normal">Plataforma Workshop · Diagrama de componentes</tspan></text>
+
+  <!-- ═════════════ Subsistema frontend ═════════════ -->
+  <rect x="40" y="60" width="660" height="790" fill="#eef4fb" stroke="#24313f" stroke-width="1.4"/>
+  <use xlink:href="#ic" x="676" y="66" width="14" height="14"/>
+  <text x="56" y="80" class="st">«subsistema»</text>
+  <text x="56" y="98" class="g">Frontend SPA · Angular 20</text>
+  <text x="668" y="98" class="s" text-anchor="end">se ejecuta en el navegador</text>
+
+  <!-- dependencias internas (debajo de las cajas) -->
+  <path class="dep" d="M372,258 V290"/>
+  <path class="dep" d="M372,352 V388"/>
+  <path class="dep" d="M70,190 H54 V696 H70"/>
+  <path class="dep" d="M54,444 H70"/>
+  <circle cx="54" cy="444" r="2.5" fill="#24313f"/>
+  <path class="dep" d="M683,180 H690 V420 H675"/>
+  <path class="dep" d="M140,500 V536"/>
+  <path class="dep" d="M572,500 V536"/>
+  <path class="dep" d="M430,582 H470"/>
+  <path class="dep" d="M572,628 V664"/>
+  <path class="dep" d="M327,628 V710 H470"/>
+  <path class="dep" d="M572,774 V728"/>
+  <text x="580" y="756" class="st">«sustituye»</text>
+
+  <!-- páginas -->
+  <rect x="62" y="106" width="621" height="152" fill="none" stroke="#7b8ba0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="72" y="122" class="n">Páginas<tspan class="s" font-weight="normal"> · rutas con carga diferida, protegidas por guards cuando piden sesión</tspan></text>
+
+  <rect x="70" y="130" width="195" height="120" class="caja"/>
+  <use xlink:href="#ic" x="245" y="136" width="14" height="14"/>
+  <text x="80" y="151" class="n">Páginas públicas</text>
+  <text x="80" y="169" class="s">Inicio · Workshop · Galería</text>
+  <text x="80" y="184" class="s">Taller · Exposición (en vivo)</text>
+  <text x="80" y="199" class="s">Repositorio · Postulación</text>
+  <text x="80" y="214" class="s">Ediciones pasadas</text>
+  <text x="80" y="229" class="s">Mis talleres · Mis exposiciones</text>
+
+  <rect x="275" y="130" width="195" height="120" class="caja"/>
+  <use xlink:href="#ic" x="450" y="136" width="14" height="14"/>
+  <text x="285" y="151" class="n">Organización previa</text>
+  <text x="285" y="169" class="s">zona /organizacion · con sesión</text>
+  <text x="285" y="184" class="s">Tablero de la edición · hitos</text>
+  <text x="285" y="199" class="s">Conversación global</text>
+  <text x="285" y="214" class="s">Espacio de cada equipo: tareas,</text>
+  <text x="285" y="229" class="s">conversación y archivos</text>
+
+  <rect x="480" y="130" width="195" height="120" class="caja"/>
+  <use xlink:href="#ic" x="655" y="136" width="14" height="14"/>
+  <text x="490" y="151" class="n">Administración</text>
+  <text x="490" y="169" class="s">zona /admin · requiere sesión</text>
+  <text x="490" y="184" class="s">Ediciones · Nueva edición</text>
+  <text x="490" y="199" class="s">Usuarios · Postulaciones</text>
+  <text x="490" y="214" class="s">Inscripciones · Estadísticas</text>
+
+  <rect x="70" y="290" width="605" height="62" class="caja"/>
+  <use xlink:href="#ic" x="655" y="296" width="14" height="14"/>
+  <text x="80" y="311" class="n">Componentes compartidos</text>
+  <text x="80" y="329" class="s">Encabezado · Pie de página · Barra y cinta de edición · Marco de medio · Archivo protegido</text>
+  <text x="80" y="344" class="s">Campo editable · Tarjeta de taller · Acordeón · Diálogo de confirmación · Animaciones</text>
+
+  <rect x="70" y="388" width="605" height="112" class="caja"/>
+  <use xlink:href="#ic" x="655" y="394" width="14" height="14"/>
+  <text x="80" y="409" class="n">Servicios de datos</text>
+  <text x="80" y="427" class="s">Workshops · Usuarios · Medios · Galería · Documentos · Contenido · Auspiciadores</text>
+  <text x="80" y="442" class="s">Postulaciones · Inscripciones · Repositorio · Estadísticas · Archivos protegidos</text>
+  <text x="80" y="457" class="s">Sala en vivo · Organización · Conversaciones · Archivos de equipo · Bloqueo de edición</text>
+  <text x="80" y="472" class="s">Lo que se edita espera a «Guardar cambios»; la sala en vivo y la organización, al momento</text>
+  <text x="80" y="490" class="m">HttpClient → /api · cabecera Authorization: Bearer</text>
+
+  <rect x="70" y="536" width="140" height="92" class="caja"/>
+  <use xlink:href="#ic" x="190" y="542" width="14" height="14"/>
+  <text x="80" y="557" class="n">Borrador</text>
+  <text x="80" y="575" class="s">guardado centralizado</text>
+  <text x="80" y="590" class="s">del modo edición: lo</text>
+  <text x="80" y="605" class="s">confirmado y lo que</text>
+  <text x="80" y="620" class="s">hay en pantalla</text>
+
+  <rect x="225" y="536" width="205" height="92" class="caja"/>
+  <use xlink:href="#ic" x="410" y="542" width="14" height="14"/>
+  <text x="235" y="557" class="n">Guards</text>
+  <text x="235" y="575" class="s">sesionGuard · permisoGuard</text>
+  <text x="235" y="590" class="s">organizacionPropiaGuard</text>
+  <text x="235" y="605" class="s">interceptor del token</text>
+  <text x="235" y="620" class="s">y de sesión caducada</text>
+
+  <rect x="470" y="536" width="205" height="92" class="caja"/>
+  <use xlink:href="#ic" x="655" y="542" width="14" height="14"/>
+  <text x="480" y="557" class="n">Autenticación</text>
+  <text x="480" y="575" class="s">perfil, rol, edición y equipo</text>
+  <text x="480" y="590" class="s">(API), releídos al navegar</text>
+  <text x="480" y="605" class="s">espejo de la matriz RBAC</text>
+  <text x="480" y="620" class="s">modo edición</text>
+
+  <rect x="70" y="664" width="140" height="64" class="caja"/>
+  <use xlink:href="#ic" x="190" y="670" width="14" height="14"/>
+  <text x="80" y="685" class="n">Captcha</text>
+  <text x="80" y="703" class="s">widget de</text>
+  <text x="80" y="718" class="s">Turnstile</text>
+
+  <rect x="470" y="664" width="205" height="64" class="caja"/>
+  <use xlink:href="#ic" x="655" y="670" width="14" height="14"/>
+  <text x="480" y="685" class="n">Auth0 SPA SDK</text>
+  <text x="480" y="703" class="s">@auth0/auth0-angular</text>
+  <text x="480" y="718" class="s">token en localStorage</text>
+
+  <rect x="470" y="774" width="205" height="50" fill="#ffffff" stroke="#24313f" stroke-width="1.1" stroke-dasharray="5 3"/>
+  <use xlink:href="#ic" x="655" y="780" width="14" height="14"/>
+  <text x="480" y="795" class="n">Sesión local</text>
+  <text x="480" y="812" class="s">solo en desarrollo</text>
+
+  <!-- ═════════════ Conexiones entre subsistemas ═════════════ -->
+  <!-- SPA → Nginx -->
+  <path class="lin" d="M675,460 H695"/>
+  <rect x="695" y="455" width="10" height="10" fill="#ffffff" stroke="#24313f" stroke-width="1.1"/>
+  <path class="lin" d="M705,460 H724"/>
+  <path class="lin" d="M735,449 A11,11 0 0 0 735,471"/>
+  <circle cx="735" cy="460" r="6" fill="#ffffff" stroke="#24313f" stroke-width="1.2"/>
+  <path class="lin" d="M741,460 H760"/>
+  <text x="735" y="442" class="st" text-anchor="middle">HTTP(S)</text>
+
+  <!-- Dependencias del navegador hacia servicios externos -->
+  <path class="dep" d="M675,684 H760"/>
+  <text x="717" y="676" class="st" text-anchor="middle">OIDC</text>
+  <path class="dep" d="M140,728 V838 H840 V810"/>
+  <text x="770" y="832" class="st" text-anchor="middle">carga el widget</text>
+
+  <!-- ═════════════ Lado del servidor (desplazado a la derecha) ═════════════ -->
+  <g transform="translate(160,0)">
+
+    <!-- Nginx → API -->
+    <path class="lin" d="M760,432 H785 V301"/>
+    <path class="lin" d="M774,290 A11,11 0 0 0 796,290"/>
+    <circle cx="785" cy="290" r="6" fill="#ffffff" stroke="#24313f" stroke-width="1.2"/>
+    <path class="lin" d="M785,284 V150 H835"/>
+    <rect x="835" y="145" width="10" height="10" fill="#ffffff" stroke="#24313f" stroke-width="1.1"/>
+    <path class="lin" d="M845,150 H870"/>
+    <text x="772" y="282" class="st" text-anchor="end">API REST</text>
+    <text x="772" y="297" class="st" text-anchor="end">/api · JSON</text>
+
+    <!-- Dependencias de la API hacia servicios externos -->
+    <path class="dep" d="M870,416 H800 V645 H760"/>
+    <path class="dep" d="M870,488 H820 V770 H760"/>
+
+    <!-- ═════════════ Nginx ═════════════ -->
+    <rect x="600" y="390" width="160" height="84" class="caja"/>
+    <use xlink:href="#ic" x="740" y="396" width="14" height="14"/>
+    <text x="610" y="411" class="n">Nginx</text>
+    <text x="610" y="429" class="s">proxy inverso de /api</text>
+    <text x="610" y="444" class="s">estáticos · CSP · caché</text>
+    <text x="610" y="459" class="s">(detrás de Caddy · HTTPS)</text>
+
+    <!-- ═════════════ Servicios externos ═════════════ -->
+    <rect x="600" y="600" width="160" height="90" fill="#f3f1ec" stroke="#24313f" stroke-width="1.1"/>
+    <text x="610" y="618" class="st">«servicio externo»</text>
+    <text x="610" y="635" class="n">Auth0</text>
+    <text x="610" y="652" class="s">Universal Login (SPA)</text>
+    <text x="610" y="667" class="s">JWKS · Management API</text>
+    <text x="610" y="682" class="s">(backend)</text>
+
+    <rect x="600" y="730" width="160" height="80" fill="#f3f1ec" stroke="#24313f" stroke-width="1.1"/>
+    <text x="610" y="748" class="st">«servicio externo»</text>
+    <text x="610" y="765" class="n">Cloudflare Turnstile</text>
+    <text x="610" y="782" class="s">widget (navegador)</text>
+    <text x="610" y="797" class="s">siteverify (backend)</text>
+
+    <!-- ═════════════ Subsistema backend ═════════════ -->
+    <rect x="840" y="60" width="620" height="790" fill="#eef6ee" stroke="#24313f" stroke-width="1.4"/>
+    <use xlink:href="#ic" x="1436" y="66" width="14" height="14"/>
+    <text x="856" y="80" class="st">«subsistema»</text>
+    <text x="856" y="98" class="g">Backend API · NestJS 11</text>
+    <text x="1428" y="98" class="s" text-anchor="end">Node.js 22 · TypeScript</text>
+    <!-- el puerto de la API se dibuja de nuevo encima del borde -->
+    <rect x="835" y="145" width="10" height="10" fill="#ffffff" stroke="#24313f" stroke-width="1.1"/>
+
+    <rect x="870" y="110" width="560" height="80" class="caja"/>
+    <use xlink:href="#ic" x="1410" y="116" width="14" height="14"/>
+    <text x="880" y="131" class="n">Canal de cada petición (common)</text>
+    <text x="880" y="149" class="s">GuardJwt (token) → GuardRoles (matriz RBAC) → GuardLimite (envíos) → GuardCaptcha</text>
+    <text x="880" y="164" class="s">→ ValidationPipe → controlador → InterceptorRespuesta · FiltroExcepciones</text>
+    <text x="880" y="180" class="m">rutas @Publico() abiertas al visitante · el resto exige token y permiso</text>
+
+    <path class="dep" d="M1150,190 V212"/>
+
+    <rect x="860" y="212" width="580" height="318" fill="#f8fbf7" stroke="#7b8a7a" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="872" y="232" class="n">Módulos de dominio (15)<tspan class="s" font-weight="normal"> · controlador + servicio + entidades + DTO</tspan></text>
+
+    <!-- fila A -->
+    <rect x="870" y="244" width="128" height="56" class="caja"/><use xlink:href="#ic" x="978" y="250" width="14" height="14"/>
+    <text x="880" y="266" class="n">Usuarios</text><text x="880" y="286" class="m">/api/usuarios</text>
+    <rect x="1014" y="244" width="128" height="56" class="caja"/><use xlink:href="#ic" x="1122" y="250" width="14" height="14"/>
+    <text x="1024" y="266" class="n">Workshops</text><text x="1024" y="286" class="m">/api/workshops</text>
+    <rect x="1158" y="244" width="128" height="56" class="caja"/><use xlink:href="#ic" x="1266" y="250" width="14" height="14"/>
+    <text x="1168" y="266" class="n">Expositores</text><text x="1168" y="286" class="m">/api/exposiciones</text>
+    <rect x="1302" y="244" width="128" height="56" class="caja"/><use xlink:href="#ic" x="1410" y="250" width="14" height="14"/>
+    <text x="1312" y="266" class="n">Talleres</text><text x="1312" y="286" class="m">/api/talleres</text>
+    <!-- fila B -->
+    <rect x="870" y="316" width="128" height="56" class="caja"/><use xlink:href="#ic" x="978" y="322" width="14" height="14"/>
+    <text x="880" y="338" class="n">Cronograma</text><text x="880" y="358" class="m">/api/cronograma</text>
+    <rect x="1014" y="316" width="128" height="56" class="caja"/><use xlink:href="#ic" x="1122" y="322" width="14" height="14"/>
+    <text x="1024" y="338" class="n">Postulaciones</text><text x="1024" y="358" class="m">/api/postulaciones</text>
+    <rect x="1158" y="316" width="128" height="56" class="caja"/><use xlink:href="#ic" x="1266" y="322" width="14" height="14"/>
+    <text x="1168" y="338" class="n">Contenido</text><text x="1168" y="358" class="m">/api/contenido</text>
+    <rect x="1302" y="316" width="128" height="56" class="caja"/><use xlink:href="#ic" x="1410" y="322" width="14" height="14"/>
+    <text x="1312" y="338" class="n">Repositorio</text><text x="1312" y="358" class="m">/api/repositorio</text>
+    <!-- fila C -->
+    <rect x="870" y="388" width="128" height="56" class="caja"/><use xlink:href="#ic" x="978" y="394" width="14" height="14"/>
+    <text x="880" y="410" class="n">Auth</text><text x="880" y="430" class="m">/api/auth</text>
+    <rect x="1014" y="388" width="128" height="56" class="caja"/><use xlink:href="#ic" x="1122" y="394" width="14" height="14"/>
+    <text x="1024" y="410" class="n">Archivos</text><text x="1024" y="430" class="m">/api/archivos</text>
+    <rect x="1158" y="388" width="128" height="56" class="caja"/><use xlink:href="#ic" x="1266" y="394" width="14" height="14"/>
+    <text x="1168" y="410" class="n">Medios</text><text x="1168" y="430" class="m">/api/medios</text>
+    <rect x="1302" y="388" width="128" height="56" class="caja"/><use xlink:href="#ic" x="1410" y="394" width="14" height="14"/>
+    <text x="1312" y="410" class="n">Estadísticas</text><text x="1312" y="430" class="m">/api/estadisticas</text>
+    <!-- fila D -->
+    <rect x="870" y="460" width="128" height="56" class="caja"/><use xlink:href="#ic" x="978" y="466" width="14" height="14"/>
+    <text x="880" y="482" class="n">Captcha</text><text x="880" y="502" class="s">sin rutas propias</text>
+    <rect x="1014" y="460" width="128" height="56" class="caja"/><use xlink:href="#ic" x="1122" y="466" width="14" height="14"/>
+    <text x="1024" y="482" class="n">Sala en vivo</text><text x="1024" y="502" class="m">/api/vivo</text>
+    <rect x="1158" y="460" width="128" height="56" class="caja"/><use xlink:href="#ic" x="1266" y="466" width="14" height="14"/>
+    <text x="1168" y="482" class="n">Organización</text><text x="1168" y="502" class="m">/api/organizacion</text>
+    <text x="1304" y="474" class="st">Cada servicio comprueba</text>
+    <text x="1304" y="487" class="st">el alcance del permiso:</text>
+    <text x="1304" y="500" class="st">su edición, su actividad</text>
+    <text x="1304" y="513" class="st">o su equipo.</text>
+
+    <path class="dep" d="M1118,530 V570"/>
+    <path class="dep" d="M1334,530 V570"/>
+
+    <rect x="870" y="570" width="128" height="80" class="caja"/>
+    <use xlink:href="#ic" x="978" y="576" width="14" height="14"/>
+    <text x="880" y="591" class="n">Configuración</text>
+    <text x="880" y="609" class="s">ConfigModule</text>
+    <text x="880" y="624" class="s">valida el .env</text>
+    <text x="880" y="639" class="s">y el modo local</text>
+
+    <rect x="1014" y="570" width="208" height="80" class="caja"/>
+    <use xlink:href="#ic" x="1202" y="576" width="14" height="14"/>
+    <text x="1024" y="591" class="n">Persistencia · TypeORM</text>
+    <text x="1024" y="609" class="s">17 entidades y sus repositorios</text>
+    <text x="1024" y="624" class="s">32 migraciones, al arrancar</text>
+    <text x="1024" y="639" class="s">restricciones CHECK y únicas</text>
+
+    <rect x="1238" y="570" width="192" height="80" class="caja"/>
+    <use xlink:href="#ic" x="1410" y="576" width="14" height="14"/>
+    <text x="1248" y="591" class="n">Almacenamiento</text>
+    <text x="1248" y="609" class="s">documentos · fotos · medios</text>
+    <text x="1248" y="624" class="s">archivos de los equipos</text>
+    <text x="1248" y="639" class="s">miniaturas WebP (sharp)</text>
+
+    <!-- ═════════════ Datos ═════════════ -->
+    <path class="dep" d="M1118,650 V880"/>
+    <text x="1126" y="770" class="st">SQL (pg)</text>
+    <path class="dep" d="M1334,650 V880"/>
+    <text x="1342" y="770" class="st">lectura y escritura</text>
+
+    <rect x="1014" y="880" width="208" height="70" fill="#fbf4e6" stroke="#24313f" stroke-width="1.1"/>
+    <text x="1024" y="898" class="st">«base de datos»</text>
+    <text x="1024" y="915" class="n">PostgreSQL 16</text>
+    <text x="1024" y="932" class="s">workshop_db · TZ America/Santiago</text>
+
+    <rect x="1238" y="880" width="192" height="70" fill="#fbf4e6" stroke="#24313f" stroke-width="1.1"/>
+    <text x="1248" y="898" class="st">«volumen»</text>
+    <text x="1248" y="915" class="n">Sistema de archivos</text>
+    <text x="1248" y="932" class="m">/app/almacenamiento</text>
+  </g>
+
+  <!-- ═════════════ Leyenda ═════════════ -->
+  <rect x="40" y="868" width="500" height="94" fill="#ffffff" stroke="#9aa5b0" stroke-width="1"/>
+  <text x="52" y="886" class="n" font-size="11.5">Leyenda</text>
+  <path class="dep" d="M54,904 H98"/>
+  <text x="108" y="908" class="s">dependencia (usa)</text>
+  <path class="lin" d="M232,904 H246"/>
+  <path class="lin" d="M257,893 A11,11 0 0 0 257,915"/>
+  <circle cx="257" cy="904" r="6" fill="#ffffff" stroke="#24313f" stroke-width="1.2"/>
+  <path class="lin" d="M263,904 H276"/>
+  <text x="284" y="908" class="s">interfaz provista (círculo) y requerida (semicírculo)</text>
+  <rect x="54" y="921" width="10" height="10" fill="#ffffff" stroke="#24313f" stroke-width="1.1"/>
+  <text x="72" y="930" class="s">puerto del subsistema</text>
+  <use xlink:href="#ic" x="232" y="919" width="14" height="14"/>
+  <text x="252" y="930" class="s">componente</text>
+  <rect x="340" y="921" width="14" height="10" fill="#ffffff" stroke="#24313f" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="360" y="930" class="s">solo en desarrollo</text>
+  <rect x="54" y="942" width="14" height="10" fill="#eef4fb" stroke="#24313f" stroke-width="0.8"/>
+  <text x="72" y="951" class="s">navegador</text>
+  <rect x="140" y="942" width="14" height="10" fill="#eef6ee" stroke="#24313f" stroke-width="0.8"/>
+  <text x="158" y="951" class="s">servidor</text>
+  <rect x="220" y="942" width="14" height="10" fill="#f3f1ec" stroke="#24313f" stroke-width="0.8"/>
+  <text x="238" y="951" class="s">servicio externo</text>
+  <rect x="336" y="942" width="14" height="10" fill="#fbf4e6" stroke="#24313f" stroke-width="0.8"/>
+  <text x="354" y="951" class="s">datos persistentes</text>
+</svg>

@@ -1,0 +1,101 @@
+<section class="seccion" [attr.aria-labelledby]="'bloque-' + bloque()">
+  <header class="seccion__cabecera">
+    <h3 class="seccion__titulo" [id]="'bloque-' + bloque()">
+      {{ nombre() }}
+      <span class="seccion__total">{{ total() }} {{ total() === 1 ? 'foto' : 'fotos' }}</span>
+    </h3>
+
+    @if (editando()) {
+      <button mat-flat-button color="primary" type="button" class="seccion__subir"
+              (click)="entrada.click()" [disabled]="guardando()">
+        Subir Fotos
+      </button>
+      <input #entrada type="file" multiple hidden
+             accept="image/png,image/jpeg" (change)="alElegir($event)" />
+    }
+  </header>
+
+  @if (!casillas().length) {
+    <p class="ws-aviso">{{ cargando() ? 'Cargando las fotos…' : 'Sin fotos' }}</p>
+  } @else if (!editando()) {
+
+    <!-- El mosaico: la primera en grande y cuatro pequeñas; con más, la quinta dice cuántas quedan. -->
+    <div class="mosaico" [class]="'mosaico--' + mosaico().length">
+      @for (casilla of mosaico(); track casilla.clave; let i = $index; let ultima = $last) {
+        @let conMas = ultima && fuera() > 0;
+        <figure class="foto" [class.foto--grande]="i === 0">
+          <button type="button" class="foto__abrir" (click)="abrir.emit(casilla)"
+                  [attr.aria-label]="conMas
+                    ? 'Ver las ' + (fuera() + 1) + ' fotos restantes de ' + nombre()
+                    : 'Ver en grande la foto ' + (i + 1) + ' de ' + nombre()">
+            @if (casilla.nueva; as nueva) {
+              <img [src]="nueva.url" [alt]="alt()" loading="lazy" />
+            } @else if (casilla.guardada; as foto) {
+              <img [appFotoArchivo]="foto.id" [protegida]="protegida()" [alt]="alt()" loading="lazy" />
+            }
+            @if (conMas) {
+              <span class="foto__mas" aria-hidden="true">
+                <span class="foto__mas-cifra">+{{ fuera() }}</span>
+                <span class="foto__mas-texto">{{ fuera() === 1 ? 'foto más' : 'fotos más' }}</span>
+              </span>
+            }
+          </button>
+        </figure>
+      }
+    </div>
+
+  } @else {
+
+    <!-- En modo edición, todas, para ordenarlas, moverlas de bloque o borrarlas. -->
+    <div class="rejilla" cdkDropList cdkDropListOrientation="mixed"
+         [cdkDropListDisabled]="guardando()"
+         (cdkDropListDropped)="reordenar.emit($event)">
+
+      @for (casilla of mostradas(); track casilla.clave; let i = $index) {
+        <figure class="foto" [class.foto--eliminar]="casilla.marcada"
+                [class.foto--nueva]="casilla.nueva || casilla.movida"
+                cdkDrag cdkDragPreviewContainer="parent" [cdkDragDisabled]="!!casilla.nueva">
+          <button type="button" class="foto__abrir" (click)="abrir.emit(casilla)"
+                  [attr.aria-label]="'Ver en grande la foto ' + (i + 1) + ' de ' + nombre()">
+            @if (casilla.nueva; as nueva) {
+              <img [src]="nueva.url" [alt]="alt()" loading="lazy" />
+            } @else if (casilla.guardada; as foto) {
+              <img [appFotoArchivo]="foto.id" [protegida]="protegida()" [alt]="alt()" loading="lazy" />
+            }
+          </button>
+
+          @if (casilla.nueva || casilla.movida) {
+            <span class="foto__sin-guardar">Sin guardar</span>
+          }
+          @if (!casilla.nueva) {
+            <span class="manija" cdkDragHandle matTooltip="Arrastra para cambiar el orden"
+                  matTooltipPosition="right" aria-hidden="true">
+              <mat-icon>drag_indicator</mat-icon>
+            </span>
+          }
+
+          <div class="foto__acciones">
+            @if (casilla.guardada) {
+              <button mat-icon-button type="button" class="ws-boton-redondo ws-boton-redondo--pequeno foto__mover"
+                      (click)="mover.emit(casilla)" [disabled]="guardando() || casilla.marcada"
+                      [attr.aria-pressed]="casilla.movida"
+                      [matTooltip]="ayudaMover(casilla)" [attr.aria-label]="ayudaMover(casilla)">
+                <mat-icon>swap_vert</mat-icon>
+              </button>
+            }
+            <button mat-icon-button type="button" class="ws-boton-redondo ws-boton-redondo--pequeno"
+                    (click)="alternar.emit(casilla)" [disabled]="guardando()"
+                    [attr.aria-pressed]="casilla.guardada ? casilla.marcada : null"
+                    [matTooltip]="ayudaPapelera(casilla)" [attr.aria-label]="ayudaPapelera(casilla)">
+              <mat-icon svgIcon="papelera" />
+            </button>
+          </div>
+        </figure>
+      }
+    </div>
+
+    @if (quedanMas()) {
+      <div #centinela class="centinela" aria-hidden="true"></div>
+    }
+  }
+</section>

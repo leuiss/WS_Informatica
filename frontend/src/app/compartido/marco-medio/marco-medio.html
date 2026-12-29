@@ -1,0 +1,66 @@
+<figure class="marco"
+        [class.marco--video]="tipo() === 'video'"
+        [class.marco--fondo]="fondo()"
+        [class.marco--edicion]="enEdicion()"
+        [class.marco--circular]="circular()"
+        [class.marco--vacio]="!medio()">
+
+  @if (medio(); as medio) {
+    @if (medio.tipo === 'video') {
+      <video #video class="marco__contenido" [src]="medio.url" playsinline autoplay loop
+             [muted]="true"></video>
+    } @else {
+      <img class="marco__contenido" [src]="src()" [alt]="medio.nombre" />
+    }
+  } @else if (tipo() === 'video') {
+    <span class="marco__marcador">[ Video ]</span>
+  } @else {
+    <mat-icon class="marco__marcador marco__sin-imagen" svgIcon="sin-foto" role="img" aria-label="Sin imagen" />
+  }
+
+  @if (enEdicion()) {
+    <div class="controles">
+      <button mat-icon-button type="button" class="ws-boton-redondo"
+              [class.ws-boton-redondo--pequeno]="circular()"
+              (click)="entrada.click()" [disabled]="cargando()"
+              [matTooltip]="medio() ? 'Reemplazar' : 'Subir'"
+              [attr.aria-label]="medio() ? 'Reemplazar' : 'Subir'">
+        <mat-icon [svgIcon]="tipo() === 'video' ? 'video' : 'foto'" />
+      </button>
+
+      @if (esPropio()) {
+        <button mat-icon-button type="button" class="controles__quitar ws-boton-redondo" (click)="quitar()"
+                [class.ws-boton-redondo--pequeno]="circular()"
+                [matTooltip]="tienePorDefecto()
+                  ? 'Restaurar el original'
+                  : (tipo() === 'video' ? 'Quitar el video' : 'Quitar la imagen')">
+          @if (tienePorDefecto()) {
+            <mat-icon>settings_backup_restore</mat-icon>
+          } @else {
+            <mat-icon [svgIcon]="tipo() === 'video' ? 'quitar-video' : 'quitar-foto'" class="controles__quitar-medio" />
+          }
+        </button>
+      }
+
+      <input #entrada type="file" hidden [accept]="aceptar()" (change)="alSeleccionar($event)" />
+    </div>
+
+    @if (error() || !circular()) {
+      <figcaption class="marco__pie">
+        @if (error()) {
+          <span class="marco__pie-error"><mat-icon>error_outline</mat-icon> {{ error() }}</span>
+        } @else if (medio(); as medio) {
+          <span class="marco__pie-dato">
+            @if (medio.nombre) {
+              {{ medio.nombre }} · {{ medio.pesoMb }} MB{{ esPropio() ? '' : ' · original' }}
+            } @else {
+              Archivo guardado{{ medio.pesoMb !== null ? ' · ' + medio.pesoMb + ' MB' : '' }}
+            }
+          </span>
+        } @else {
+          <span class="marco__pie-dato">{{ tipo() === 'video' ? '16:9' : '4:3' }} · máximo {{ limite() }}</span>
+        }
+      </figcaption>
+    }
+  }
+</figure>

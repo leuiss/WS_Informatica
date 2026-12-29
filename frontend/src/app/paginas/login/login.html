@@ -1,0 +1,26 @@
+<div class="pantalla">
+  <div class="tarjeta">
+    <h2>Inicio de sesión</h2>
+
+    <p class="explicacion">
+      @if (modoLocal) {
+        Modo local: eliges con qué cuenta entrar, sin Auth0
+      } @else {
+        El acceso se verificará mediante Auth0
+      }
+    </p>
+
+    @if (auth.aviso()) {
+      <p class="error">{{ auth.aviso() }}</p>
+    }
+
+    <button mat-flat-button color="primary" type="button" (click)="auth.iniciarSesion()">
+      <mat-icon>login</mat-icon> Iniciar sesión
+    </button>
+
+    <p class="nota">
+      Si necesitas una cuenta con un rol específico<br>
+      contacta con los administradores
+    </p>
+  </div>
+</div>

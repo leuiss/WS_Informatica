@@ -1,0 +1,33 @@
+.pagina { padding: 40px 24px 64px; }
+
+.volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: top;
+  margin: 32px 0 0 32px;
+  font-family: var(--ws-fuente-base);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ws-negro-total);
+}
+
+// Los dos bloques, uno sobre otro, separados solo por espacio
+.bloques {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.sin-edicion { text-align: center; margin: 60px auto; }
+
+.vacio {
+  text-align: center;
+  color: var(--ws-gris-tenue);
+  padding: 60px 0;
+}
+
+@media (max-width: 640px) {
+  .bloques { gap: 28px; }
+}

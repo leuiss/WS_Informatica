@@ -1,0 +1,16 @@
+:host { display: block; }
+
+.campo {
+  width: 100%;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+input.campo {
+  height: auto;
+  min-height: 46px;
+  padding-block: 8px;
+}

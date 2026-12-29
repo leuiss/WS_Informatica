@@ -1,0 +1,37 @@
+<div class="visor" (click)="alHacerClic($event)"
+     (pointerdown)="alTocar($event)" (pointerup)="alSoltar($event)" (pointercancel)="alCancelar()">
+
+  <p class="visor__contador" aria-live="polite">{{ actual() + 1 }} / {{ datos.fotos.length }}</p>
+
+  <button mat-icon-button type="button" class="visor__cerrar" mat-dialog-close aria-label="Cerrar">
+    <mat-icon>close</mat-icon>
+  </button>
+
+  <div class="visor__pista" [class.visor__pista--animada]="animar()" [style.transform]="'translateX(' + -100 * actual() + '%)'">
+    @for (foto of datos.fotos; track foto.clave; let i = $index) {
+      <div class="visor__diapositiva" [attr.aria-hidden]="i !== actual()">
+        @if (cerca(i)) {
+          @if (foto.url) {
+            <img class="visor__foto" [src]="foto.url" [alt]="datos.alt" draggable="false" />
+          } @else if (foto.id !== null) {
+            <img class="visor__foto" [appFotoArchivo]="foto.id" [protegida]="datos.protegida"
+                 [alt]="datos.alt" draggable="false" />
+          }
+        }
+      </div>
+    }
+  </div>
+
+  @if (hayAnterior()) {
+    <button type="button" class="visor__flecha visor__flecha--anterior" (click)="anterior()"
+            aria-label="Foto anterior">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+  }
+  @if (haySiguiente()) {
+    <button type="button" class="visor__flecha visor__flecha--siguiente" (click)="siguiente()"
+            aria-label="Foto siguiente">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+  }
+</div>

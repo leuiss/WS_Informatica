@@ -1,0 +1,544 @@
+// Marca de los textos editables en modo edición (todos los bloques)
+.editable {
+  outline: 2px dashed var(--ws-rojo-oscuro);
+  outline-offset: 4px;
+  background: var(--ws-blanco-fondo);
+}
+
+// La separación entre bloques es solo el relleno de arriba de cada uno
+.ws-seccion:not(:last-child) { padding-bottom: 0; }
+
+
+// ─── Portada ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+.portada {
+  position: relative;
+  isolation: isolate;
+  min-height: 750px;
+  display: flex;
+  align-items: stretch;
+  background: var(--ws-gris-tenue);
+  padding: 0 7vw; // Los lados
+  overflow: hidden;
+}
+
+// Los logos en modo edición
+.portada--edicion .portada__marcas { padding-top: 56px; }
+
+// Velo que difumina la imagen de fondo, de izq a derecha
+.portada__velo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--ws-azul-oscuro-2) 100%, transparent) 0%,
+    color-mix(in srgb, var(--ws-azul-oscuro-2) 50%, transparent) 45%,
+    color-mix(in srgb, var(--ws-azul-oscuro-2) 0%, transparent) 65%,
+  );
+}
+
+// Los logos en la parte de arriba y los textos en la de abajo, que empieza justo en la mitad
+.portada__contenido {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  color: var(--ws-blanco);
+}
+
+// Los dos logos (panel-logos.scss), arriba de su mitad
+.portada__marcas {
+  display: block;
+  padding-top: 50px;
+  padding-bottom: 30px;
+  --marcas-alto-logo: 85px;
+}
+
+// El título, desde la mitad
+.portada__texto { padding-bottom: 80px; }
+
+.portada__titulo {
+  position: relative;
+  margin: -0.19em 0 0;
+  padding-left: 31px; // El sitio de la barra verde (9 px) y su hueco hasta el texto (22 px)
+  font-family: var(--ws-fuente-portada);
+  font-size: 4vw;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.05em;
+  color: var(--ws-blanco);
+  text-shadow: 3px 3px 0 color-mix(in srgb, var(--ws-negro-total) 75%, transparent);
+  transform: none;
+}
+
+// Linea vertical al lado izquierdo del titulo de portada
+.portada__titulo::before {
+  content: '';
+  position: absolute;
+  top: 0.19em;
+  bottom: 0.26em;
+  left: 0;
+  width: 9px;
+  background: var(--ws-verde-suave);
+}
+.portada__titulo-final { display: block; color: var(--ws-verde-suave); font-size: 5.25vw; }
+
+.portada__lema {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 30px 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ws-blanco);
+  text-shadow: 2px 2px 0 color-mix(in srgb, var(--ws-negro-total) 60%, transparent);
+}
+
+.portada__flecha {
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  font-size: 1.5em;
+  line-height: 1;
+  color: var(--ws-verde-suave);
+}
+
+.portada__resaltado { color: var(--ws-verde-suave); }
+
+.portada__cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 6px;
+  vertical-align: -0.18em;
+  background: var(--ws-verde-suave);
+  animation: parpadeo-cursor 1.06s steps(1, end) infinite;
+}
+
+@keyframes parpadeo-cursor {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portada__cursor { animation: none; }
+}
+
+@media (max-width: 900px) {
+  .portada { min-height: 320px; padding: 0 20px; }
+  // En edición, los botones de la imagen (arriba a la derecha) necesitan su propia franja: si no, se montan sobre los logos
+  .portada--edicion .portada__marcas { padding-top: 96px; }
+
+  // Los textos ocupan todo el ancho: el velo, de abajo arriba, cubre toda la imagen.
+  .portada__velo {
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--ws-azul-oscuro-2) 100%, transparent) 0%,
+      color-mix(in srgb, var(--ws-azul-oscuro-2) 55%, transparent) 45%,
+      color-mix(in srgb, var(--ws-azul-oscuro-2) 35%, transparent) 65%,
+      color-mix(in srgb, var(--ws-azul-oscuro-2) 55%, transparent) 100%,
+    );
+  }
+
+  .portada__contenido {
+    --portada-titulo: calc(min(2.3rem, calc((100cqi - 20px) / 10)) * 0.8);
+    container-type: inline-size;
+    flex: 1;
+    min-width: 0;
+  }
+  .portada__marcas {
+    --marcas-alto-logo: min(58px, calc((7.4 * var(--portada-titulo) - 41px) / 4.17));
+    max-width: calc(7.4 * var(--portada-titulo));
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+  .portada__texto { padding-bottom: 36px; }
+  .portada__titulo { font-size: var(--portada-titulo); padding-left: 20px; }
+  .portada__titulo-final { font-size: calc(1em * 5.25 / 4); }
+  .portada__titulo::before { width: 6px; border-radius: 3px; }
+  .portada__lema {
+    max-width: calc(20px + 8 * var(--portada-titulo));
+    margin-top: 20px;
+    font-size: calc(var(--portada-titulo) / 2.3);
+  }
+  .portada__lema br { display: none; }
+  .portada__flecha { display: none; }
+}
+
+@media (max-width: 640px) {
+  .portada + .ws-panel-base > .ws-contenedor > .ws-seccion:first-child { padding-top: 57.5px; }
+}
+
+
+// ─── Bloques principales ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+// Paneles de texto
+.panel-texto {
+  margin-top: 30px;
+  padding: 36px 40px;
+  border-radius: 16px;
+  background: var(--ws-blanco);
+}
+
+// El video y las fotos, fuera de los paneles
+.que-es__video,
+.invitacion__imagen,
+.razon__imagen {
+  display: block;
+  --marco-borde: none;
+  --marco-sombra: none;
+  --marco-radio: 12px;
+}
+
+.que-es__texto {
+  margin: 0;
+  line-height: 1.75;
+  text-align: justify;
+  color: var(--ws-negro-leve);
+}
+
+@media (max-width: 900px) {
+  .panel-texto { margin-top: 20px; padding: 22px 20px; }
+}
+
+
+// ─── Franjas oscuras a todo el ancho ─────────────────────────────────────────────────────────────────────────────────────────────
+
+.ws-contenedor:has(+ .franja) .ws-seccion { padding-bottom: 0; }
+
+.franja {
+  margin-top: 115px;
+  color: var(--ws-blanco);
+}
+
+.franja:last-child { border-radius: 0 0 var(--panel-base-radio) var(--panel-base-radio); }
+
+.franja .editable { background: color-mix(in srgb, var(--ws-blanco) 8%, transparent); }
+
+.franja__antetitulo {
+  margin: 0 0 24px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ws-verde-suave);
+}
+
+.franja__titulo {
+  margin: 0 0 36px;
+  font-size: clamp(2.8rem, 5vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--ws-blanco);
+}
+
+
+// ─── ¿En qué consiste? ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+// «¿En qué consiste el workshop?» y «¿Por qué participar?», en negro total
+.ws-seccion__titulo--izquierda { color: var(--ws-negro-total); }
+
+// El texto a la izquierda y, a la derecha, el video
+.que-es__contenido {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 65%;
+  column-gap: 35px; // espacio entre el texto y el video
+  align-items: center;
+}
+
+.que-es__video { grid-column: 2; grid-row: 1; }
+
+.que-es {
+  --que-es-letra: 1rem;
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  row-gap: calc(var(--que-es-letra) * 1.125);
+  margin-top: 0;
+  padding: 0;
+}
+
+.que-es .que-es__texto { font-size: var(--que-es-letra); }
+.que-es__texto strong { color: var(--ws-negro-total); }
+
+// En un teléfono, el video arriba, a todo el ancho, y el texto debajo.
+@media (max-width: 900px) {
+  .que-es__contenido { grid-template-columns: minmax(0, 1fr); }
+  .que-es__video,
+  .que-es { grid-column: 1; grid-row: auto; }
+  .que-es { margin-top: 20px; row-gap: 14px; padding: 0; }
+}
+
+
+// ─── Invitación abierta ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+.invitaciones {
+  margin-top: 69px;
+  overflow-x: clip;
+  background: var(--ws-blanco);
+  color: var(--ws-negro-total);
+}
+
+.invitaciones + .ws-contenedor > .ws-seccion:first-child { padding-top: 69px; }
+
+.invitaciones .editable { background: var(--ws-blanco-fondo); }
+
+.invitaciones__interior {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  column-gap: 22px;
+  padding-block: 60px 66px;
+}
+
+.invitaciones__texto { grid-column: 3; grid-row: 1; align-self: center; padding-left: 40px; }
+
+.invitaciones .franja__titulo { font-size: clamp(2.3rem, 3.5vw, 3.35rem); color: var(--ws-negro-total); }
+
+// Párrafo largo
+.invitaciones__bajada {
+  margin: 0;
+  font-size: var(--que-es-letra, 1rem);
+  line-height: 1.75;
+  text-align: justify;
+  color: var(--ws-negro-leve);
+  overflow-wrap: anywhere;
+}
+
+.invitacion { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+.invitacion--baja { margin-top: 70px; }
+
+.invitacion__imagen { --marco-radio: 18px; }
+
+.invitacion__titulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  // Como los títulos de «¿Por qué participar?» (`.razon__titulo`)
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ws-negro-total);
+  overflow-wrap: anywhere;
+}
+
+.invitacion__titulo::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ws-blanco);
+}
+
+@media (max-width: 1100px) {
+  .invitaciones__interior { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 48px; padding-block: 48px; }
+  .invitaciones__texto { grid-column: 1 / -1; grid-row: auto; padding-left: 0; }
+}
+
+@media (max-width: 640px) {
+  .invitaciones__interior { grid-template-columns: minmax(0, 1fr); row-gap: 36px; padding-block: 34px; }
+  .invitacion--baja { margin-top: 0; }
+}
+
+
+// ─── ¿Por qué participar? ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+// Cada razón, la imagen y, debajo, su panel con el título y el texto
+.razones .ws-grilla-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.razon { display: flex; flex-direction: column; min-width: 0; }
+
+// El panel de cada razón, al ancho de su imagen
+.razon__cuerpo {
+  flex: 1;
+  margin-top: 26px;
+  padding: 26px 24px;
+}
+
+.razon__titulo { margin: 0 0 10px; font-size: 1.4rem; overflow-wrap: anywhere; }
+// Como el párrafo de «Invitación abierta» (`.invitaciones__bajada`): su letra la copia inicio.ts
+.razon__texto {
+  margin: 0;
+  font-size: var(--que-es-letra, 1rem);
+  line-height: 1.75;
+  text-align: justify;
+  color: var(--ws-negro-leve);
+  overflow-wrap: anywhere;
+}
+
+// En un teléfono, una razón bajo otra, cada una con su texto debajo
+@media (max-width: 900px) {
+  .razones .ws-grilla-3 { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .razon__cuerpo { margin-top: 24px; padding: 22px 20px; }
+  .invitaciones .franja__titulo { font-size: 1.4rem; }
+  .razon__titulo { font-size: 1.2rem; text-align: center; }
+  .invitacion__titulo { font-size: 1.2rem; }
+}
+
+
+// ─── ¡Años de historia! ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+.historia {
+  margin-top: 115px;
+  background:
+    radial-gradient(circle at 92% 6%, color-mix(in srgb, var(--ws-verde) 26%, transparent), transparent 30%),
+    var(--ws-azul-oscuro);
+}
+
+.historia__interior {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 80px;
+  padding-block: 110px;
+}
+
+.historia__bajada {
+  margin: 0 0 44px;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--ws-blanco);
+  text-align: justify;
+  max-width: 90%;
+  overflow-wrap: anywhere;
+}
+
+.historia__acciones { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.historia__boton.mat-mdc-button-base {
+  --mat-button-filled-container-height: 56px;
+  --mat-button-filled-horizontal-padding: 26px;
+  --mat-button-outlined-container-height: 56px;
+  --mat-button-outlined-horizontal-padding: 26px;
+  font-size: 1rem !important;
+  font-weight: 700;
+}
+
+.historia__boton--principal {
+  background: var(--ws-verde-suave) !important;
+  color: var(--ws-azul-oscuro) !important;
+}
+
+.historia__boton--borde {
+  background: transparent !important;
+  border-color: color-mix(in srgb, var(--ws-blanco) 35%, transparent) !important;
+  color: var(--ws-blanco) !important;
+}
+
+// Se aclaran al pasar el cursor (o al llegar con el teclado), como «Ver
+// detalles del taller». El de borde es transparente y no se puede aclarar con
+// un filtro: se le da un velo blanco y un borde más visible.
+.historia__boton {
+  transition: filter 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.historia__boton--principal:hover,
+.historia__boton--principal:focus-visible {
+  filter: brightness(1.1);
+}
+
+.historia__boton--borde:hover,
+.historia__boton--borde:focus-visible {
+  background: color-mix(in srgb, var(--ws-blanco) 12%, transparent) !important;
+  border-color: color-mix(in srgb, var(--ws-blanco) 70%, transparent) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .historia__boton { transition: none; }
+}
+
+.cifras { display: flex; flex-direction: column; }
+
+.cifra {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 0;
+}
+
+.cifra:not(:last-child) { border-bottom: 1px solid color-mix(in srgb, var(--ws-blanco) 15%, transparent); }
+.cifra:first-child { padding-top: 0; }
+.cifra:last-child { padding-bottom: 0; }
+
+.cifra__valor {
+  font-size: clamp(3.1rem, 6.4vw, 6.3rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: var(--ws-blanco);
+}
+
+.cifra__valor--icono { letter-spacing: 0; }
+
+.cifra__etiqueta {
+  padding-bottom: 8px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-align: right;
+  color: var(--ws-blanco);
+}
+
+@media (max-width: 1100px) {
+  .historia__interior { grid-template-columns: minmax(0, 1fr); gap: 64px; padding-block: 80px; }
+}
+
+@media (max-width: 640px) {
+  .historia__interior { padding-block: 56px; }
+  .cifra { padding: 20px 0; }
+  .cifra__valor { font-size: calc(3.1rem * 0.85); }
+  .cifra__etiqueta { font-size: calc(1.75rem * 0.85); }
+}
+
+
+// ─── Auspiciadores destacados ────────────────────────────────────
+
+// carrusel-auspiciadores.scss
+
+.auspiciadores {
+  display: grid;
+  grid-template-columns: calc((100% - 44px) / 4 + 10px) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 22px;
+}
+
+.auspiciadores__cabecera { container-type: inline-size; padding-right: 40px; }
+
+.auspiciadores__titulo {
+  margin: 0;
+  font-size: min(calc(100cqi / 6.45), 3.45rem);
+  color: var(--ws-negro-leve);
+}
+
+.auspiciadores__titulo span { display: block; white-space: nowrap; }
+
+.auspiciadores__titulo span + span {
+  margin: 1.2em -0.264em 0 0;
+  font-size: 0.36em;
+  font-weight: 500;
+  letter-spacing: 0.264em;
+  text-transform: uppercase;
+}
+
+.auspiciadores__carrusel { grid-column: 2 / -1; min-width: 0; }
+
+@media (max-width: 1100px) {
+  .auspiciadores { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+  .auspiciadores__cabecera { padding-right: 0; }
+  .auspiciadores__titulo { font-size: min(calc(100cqi / 6.45 * 0.75), 3.45rem); }
+  .auspiciadores__carrusel { grid-column: auto; }
+}
+
+@media (max-width: 900px) {
+  .auspiciadores__titulo { text-align: center; }
+}
+
+.postulacion {
+  margin: 0 var(--ws-panel-base-margen-lateral);
+  padding: var(--ws-panel-base-margen) 0;
+}

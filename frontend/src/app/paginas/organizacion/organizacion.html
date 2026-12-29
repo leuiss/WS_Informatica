@@ -1,0 +1,256 @@
+<div class="ws-contenedor pagina">
+
+  <div class="cabecera">
+    <div>
+      <h2 class="cabecera__titulo ws-titulo-pagina">Organización previa</h2>
+      @if (datos(); as edicion) {
+        <p class="cabecera__bajada">{{ etiquetaEdicion(edicion) }} · {{ diaDelEvento() }}</p>
+      }
+    </div>
+    @if (eligeEdicion()) {
+      <mat-select class="ws-campo ws-campo--lista selector" [value]="workshopId()" aria-label="Edición"
+                  (selectionChange)="cambiarEdicion($event.value)">
+        @for (otra of workshops.todasLasEdiciones(); track otra.id) {
+          <mat-option [value]="otra.id">{{ etiquetaEdicion(otra) }}</mat-option>
+        }
+      </mat-select>
+    }
+  </div>
+
+  @if (error()) {
+    <p class="aviso aviso--error" role="alert">{{ error() }}</p>
+  } @else if (!datos()) {
+    <p class="aviso" role="status">Cargando la organización…</p>
+  } @else {
+
+    @if (auth.tieneRol('colaborador') && auth.equipoPropio() === null) {
+      <aside class="ws-nota nota">
+        Todavía no estás en ningún equipo: pídele a un organizador de tu edición que te asigne uno.
+      </aside>
+    }
+
+    <!-- ===================== Progreso global ===================== -->
+    <section class="tarjeta global" aria-labelledby="titulo-global">
+      @let total = global();
+      <div class="global__cabecera">
+        <h3 id="titulo-global" class="tarjeta__titulo">Progreso global</h3>
+        <span class="global__porcentaje">{{ total.porcentaje }}%</span>
+      </div>
+      <div class="barra" role="progressbar" aria-labelledby="titulo-global"
+           aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="total.porcentaje">
+        <span class="barra__relleno" [style.width.%]="total.porcentaje"></span>
+      </div>
+      <ul class="cifras">
+        <li><strong>{{ total.completadas }}</strong> de <strong>{{ total.total }}</strong> tareas completadas</li>
+        <li><strong>{{ total.enCurso }}</strong> en curso</li>
+        <li [class.cifras--alerta]="total.atrasadas > 0"><strong>{{ total.atrasadas }}</strong> atrasadas</li>
+        <li>Próximo plazo: <strong>{{ total.proximoPlazo ? textoPlazo(total.proximoPlazo) : 'ninguno' }}</strong></li>
+      </ul>
+    </section>
+
+    <!-- ===================== Hitos globales ===================== -->
+    @if (hitos().length || gestionaHitos()) {
+      <section class="tarjeta hitos" aria-labelledby="titulo-hitos">
+        <h3 id="titulo-hitos" class="tarjeta__titulo">
+          Hitos globales <small>{{ hitos().length }} de {{ maximoHitos }}</small>
+        </h3>
+        <p class="ayuda">Los plazos comunes a todos los equipos, con las tareas que apuntan a cada uno.</p>
+        <ol class="hitos__lista">
+          @for (hito of hitos(); track hito.id) {
+            @let avance = progresosHitos().get(hito.id)!;
+            <li class="hito" [class.hito--cumplido]="avance.cumplido" [class.hito--vencido]="avance.vencido">
+              <span class="hito__marca" aria-hidden="true"><mat-icon>flag</mat-icon></span>
+              <div class="hito__cuerpo">
+                <div class="hito__cabecera">
+                  @if (gestionaHitos()) {
+                    <input #campoFecha type="date" class="ws-campo ws-campo--edicion hito__fecha-campo" [value]="hito.fecha"
+                           max="9999-12-31" aria-label="Fecha del hito" [class.ws-campo--falta]="!esPlazoValido(hito.fecha)"
+                           [attr.title]="esPlazoValido(hito.fecha) ? null : 'Obligatorio: el día del hito'"
+                           (change)="cambiarFechaHito(hito, campoFecha.value)" (blur)="alSalirDeFechaHito(hito, campoFecha)" />
+                  } @else {
+                    <span class="hito__fecha">{{ textoPlazo(hito.fecha) }}</span>
+                  }
+                  <span class="hito__estado">{{ estadoHito(avance) }}</span>
+                </div>
+                <app-campo-editable class="hito__titulo" [valor]="hito.titulo" marcador="Título del hito"
+                                    [editable]="gestionaHitos()" [minimo]="minimosHito.titulo" [maximo]="maximosHito.titulo"
+                                    (valorChange)="organizacion.actualizarHito(hito.id, { titulo: $event })" />
+                @if (gestionaHitos() || hito.descripcion) {
+                  <app-campo-editable class="hito__descripcion" [valor]="hito.descripcion ?? ''"
+                                      marcador="Descripción (opcional)" [editable]="gestionaHitos()"
+                                      [maximo]="maximosHito.descripcion" (valorChange)="cambiarDescripcionHito(hito, $event)" />
+                }
+                @if (avance.total) {
+                  <span class="hito__tareas">{{ avance.completadas }} de {{ avance.total }} tareas completadas</span>
+                }
+              </div>
+              @if (gestionaHitos()) {
+                <button mat-icon-button type="button" class="ws-boton-redondo ws-boton-redondo--pequeno ws-quitar"
+                        (click)="organizacion.quitarHito(hito.id)" [disabled]="borrador.guardando()"
+                        matTooltip="Quitar hito (sus tareas siguen, sin hito)" aria-label="Quitar hito">
+                  <mat-icon svgIcon="papelera" />
+                </button>
+              }
+            </li>
+          } @empty {
+            <li class="vacio">Esta edición todavía no tiene hitos.</li>
+          }
+        </ol>
+        @if (gestionaHitos()) {
+          <button class="ws-agregar ws-agregar--ancho" type="button" (click)="agregarHito()"
+                  [disabled]="hitos().length >= maximoHitos">
+            <mat-icon>add_circle</mat-icon>
+            {{ hitos().length >= maximoHitos ? 'Ya hay ' + maximoHitos + ' hitos, el máximo' : 'Agregar hito' }}
+          </button>
+        }
+      </section>
+    }
+
+    <!-- ===================== Equipos ===================== -->
+    <section aria-labelledby="titulo-equipos">
+      <h3 id="titulo-equipos" class="seccion__titulo">
+        Equipos <small>{{ equipos().length }} de {{ maximoEquipos }}</small>
+      </h3>
+
+      <!-- Una organización vacía puede empezar con la de otra edición. -->
+      @if (puedeCopiar() && otrasEdiciones().length) {
+        <div class="tarjeta copia">
+          <p class="copia__texto">
+            <strong>¿Empezar con la organización de otra edición?</strong>
+            Se copian sus equipos, sus tareas y sus hitos, con las fechas movidas tanto como el día del evento.
+          </p>
+          <div class="copia__controles">
+            <mat-select class="ws-campo ws-campo--lista copia__edicion" placeholder="Elige una edición"
+                        aria-label="Edición de la que copiar" [value]="copiaDesde()"
+                        (selectionChange)="copiaDesde.set($event.value)">
+              @for (otra of otrasEdiciones(); track otra.id) {
+                <mat-option [value]="otra.id">{{ etiquetaEdicion(otra) }}</mat-option>
+              }
+            </mat-select>
+            <button mat-flat-button color="primary" type="button" (click)="copiar()"
+                    [disabled]="copiaDesde() === null || copiando() || borrador.guardando()">
+              {{ copiando() ? 'Copiando…' : 'Copiar' }}
+            </button>
+          </div>
+        </div>
+      }
+
+      <div class="equipos">
+        @for (equipo of equipos(); track equipo.id) {
+          @let progreso = progresos().get(equipo.id)!;
+          <article class="tarjeta equipo" [class.equipo--propio]="esPropio(equipo)">
+            @if (gestiona()) {
+              <app-campo-editable class="equipo__nombre" [valor]="equipo.nombre" marcador="Nombre del equipo"
+                                  [minimo]="minimos.nombre" [maximo]="maximos.nombre"
+                                  (valorChange)="organizacion.actualizarEquipo(equipo.id, { nombre: $event })" />
+              <app-campo-editable class="equipo__descripcion" [valor]="equipo.descripcion"
+                                  marcador="De qué se encarga (opcional)" [multilinea]="true"
+                                  [maximo]="maximos.descripcion" (valorChange)="cambiarDescripcion(equipo, $event)" />
+              <button mat-icon-button type="button"
+                      class="ws-boton-redondo ws-boton-redondo--pequeno ws-quitar ws-quitar--flotante"
+                      (click)="organizacion.quitarEquipo(equipo.id)" [disabled]="borrador.guardando()"
+                      matTooltip="Quitar equipo (se confirma al guardar)" aria-label="Quitar equipo">
+                <mat-icon svgIcon="papelera" />
+              </button>
+            } @else {
+              <h4 class="equipo__nombre">
+                {{ equipo.nombre }}
+                @if (esPropio(equipo)) { <span class="insignia">Tu equipo</span> }
+              </h4>
+              @if (equipo.descripcion) {
+                <p class="equipo__descripcion">{{ equipo.descripcion }}</p>
+              }
+            }
+
+            <div class="equipo__progreso">
+              <div class="barra barra--chica" role="progressbar" [attr.aria-label]="'Progreso de ' + equipo.nombre"
+                   aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="progreso.porcentaje">
+                <span class="barra__relleno" [style.width.%]="progreso.porcentaje"></span>
+              </div>
+              <span class="equipo__porcentaje">{{ progreso.porcentaje }}%</span>
+            </div>
+
+            <ul class="equipo__datos">
+              <li>{{ progreso.completadas }} de {{ progreso.total }} tareas</li>
+              @if (progreso.atrasadas) {
+                <li class="alerta"><mat-icon aria-hidden="true">error_outline</mat-icon>{{ progreso.atrasadas }} atrasada(s)</li>
+              }
+              <li><mat-icon svgIcon="persona" aria-hidden="true" />{{ organizacion.miembrosDe(equipo) }} colaborador(es)</li>
+              @if (progreso.proximoPlazo) {
+                <li><mat-icon svgIcon="calendario" aria-hidden="true" />Próximo plazo: {{ textoPlazo(progreso.proximoPlazo) }}</li>
+              }
+            </ul>
+
+            @if (equipo.id > 0) {
+              <a mat-flat-button color="primary" class="equipo__enlace"
+                 [routerLink]="['/organizacion', workshopId(), 'equipos', equipo.id]">
+                Ver tareas
+              </a>
+            } @else {
+              <span class="equipo__nuevo">Sus tareas se agregan después de guardarlo</span>
+            }
+          </article>
+        } @empty {
+          @if (!gestiona()) {
+            <aside class="ws-nota sin-equipos">Esta edición todavía no tiene equipos</aside>
+          }
+        }
+
+        @if (gestiona()) {
+          <button class="ws-agregar ws-agregar--tarjeta" type="button" (click)="agregarEquipo()"
+                  [disabled]="equipos().length >= maximoEquipos">
+            <mat-icon>add_circle</mat-icon>
+            {{ equipos().length >= maximoEquipos ? 'Ya hay ' + maximoEquipos + ' equipos, el máximo' : 'Agregar equipo' }}
+          </button>
+        }
+      </div>
+    </section>
+
+    <!-- ===================== Colaboradores ===================== -->
+    @if (veColaboradores()) {
+      <section class="tarjeta colaboradores" aria-labelledby="titulo-colaboradores">
+        <h3 id="titulo-colaboradores" class="tarjeta__titulo">
+          Colaboradores de esta edición <small>{{ colaboradores().length }}</small>
+        </h3>
+        @if (colaboradores().length) {
+          <ul class="colaboradores__lista">
+            @for (colaborador of colaboradores(); track colaborador.id) {
+              <li class="colaborador" [class.colaborador--inactivo]="!colaborador.estado">
+                <span class="colaborador__nombre">
+                  {{ colaborador.nombreApellido }}
+                  @if (!colaborador.estado) { <small>(cuenta inactiva)</small> }
+                </span>
+                @if (gestiona()) {
+                  <mat-select class="ws-campo ws-campo--lista ws-campo--edicion colaborador__equipo"
+                              [value]="colaborador.fkEquipo" placeholder="Sin equipo"
+                              [aria-label]="'Equipo de ' + colaborador.nombreApellido"
+                              (selectionChange)="organizacion.asignar(colaborador.id, $event.value)">
+                    <mat-option [value]="null">Sin equipo</mat-option>
+                    @for (equipo of equipos(); track equipo.id) {
+                      <mat-option [value]="equipo.id">{{ equipo.nombre || 'Equipo sin nombre' }}</mat-option>
+                    }
+                  </mat-select>
+                } @else {
+                  <span class="colaborador__equipo-texto" [class.sin-equipo]="colaborador.fkEquipo === null">
+                    {{ nombreEquipo(colaborador.fkEquipo) }}
+                  </span>
+                }
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="vacio">
+            Todavía no hay colaboradores vinculados a esta edición. Sus cuentas las crea el administrador, en
+            «Gestionar Usuarios», con el rol de colaborador.
+          </p>
+        }
+      </section>
+    }
+
+    <!-- ===================== Conversación global ===================== -->
+    <app-conversacion class="conversacion-global" [workshopId]="workshopId()" titulo="Conversación global"
+                      bajada="La lee toda la organización de esta edición."
+                      [puedeEscribir]="auth.puedeEn('organizacion.conversar', workshopId())"
+                      [puedeModerar]="auth.puedeEn('organizacion.moderar', workshopId())" />
+  }
+</div>

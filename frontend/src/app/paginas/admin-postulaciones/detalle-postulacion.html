@@ -1,0 +1,74 @@
+<h3 mat-dialog-title class="titulo">Postulación a workshop</h3>
+
+<mat-dialog-content class="contenido">
+  <p class="destino">
+    <mat-icon svgIcon="calendario" />
+    {{ postulacion.workshop?.titulo ?? 'Edición ' + postulacion.fkWorkshop }}
+    <span class="insignia" [class]="'insignia--' + postulacion.estado">
+      {{ etiquetaEstado(postulacion.estado) }}
+    </span>
+  </p>
+
+  <!-- El mismo formulario que se envió, en solo lectura -->
+  <div class="formulario">
+    <label class="campo ancho-completo">
+      <span class="ws-campo__etiqueta">Nombres y Apellidos</span>
+      <input class="ws-campo" readonly [value]="postulacion.nombreApellido" />
+    </label>
+
+    <label class="campo">
+      <span class="ws-campo__etiqueta">Correo</span>
+      <input class="ws-campo" readonly [value]="postulacion.correo" />
+    </label>
+
+    <label class="campo">
+      <span class="ws-campo__etiqueta">Teléfono / WhatsApp</span>
+      <input class="ws-campo" readonly [value]="postulacion.fono ?? '—'" />
+    </label>
+
+    <label class="campo ancho-completo">
+      <span class="ws-campo__etiqueta">Empresa, institución o «Tesista»</span>
+      <input class="ws-campo" readonly [value]="postulacion.organizacion" />
+    </label>
+
+    <label class="campo">
+      <span class="ws-campo__etiqueta">Modalidad</span>
+      <input class="ws-campo" readonly [value]="etiquetaModalidad(postulacion.modalidad)" />
+    </label>
+
+    <label class="campo">
+      <span class="ws-campo__etiqueta">Título de la propuesta</span>
+      <input class="ws-campo" readonly [value]="postulacion.titulo" />
+    </label>
+
+    <label class="campo campo--resumen ancho-completo">
+      <span class="ws-campo__etiqueta">Resumen</span>
+      <textarea class="ws-campo ws-campo--area" readonly>{{ postulacion.resumen }}</textarea>
+    </label>
+
+    <!-- Solo tiene sentido en los talleres, y puede venir vacío -->
+    @if (postulacion.modalidad === 'taller') {
+      <label class="campo campo--requisitos ancho-completo">
+        <span class="ws-campo__etiqueta">Requisitos o material necesario</span>
+        <textarea class="ws-campo ws-campo--area" readonly>{{ postulacion.requisitos ?? '—' }}</textarea>
+      </label>
+    }
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions class="acciones">
+  <button mat-stroked-button type="button" mat-dialog-close>Cerrar</button>
+
+  @if (puedeDecidir) {
+    <div class="acciones__decision">
+      <button mat-flat-button type="button" class="rechazar"
+              [disabled]="decidiendo()" (click)="decidir('rechazada')">
+        RECHAZAR
+      </button>
+      <button mat-flat-button type="button" class="aceptar"
+              [disabled]="decidiendo()" (click)="decidir('aceptada')">
+        ACEPTAR
+      </button>
+    </div>
+  }
+</mat-dialog-actions>

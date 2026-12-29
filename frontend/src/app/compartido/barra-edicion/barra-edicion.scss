@@ -1,0 +1,47 @@
+// El amarillo, la letra y el icono son los de la cinta de arriba "cinta-edicion.scss"
+.barra {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 24px;
+  background: var(--ws-amarillo);
+}
+
+.barra__estado {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ws-fuente-base);
+  font-size: 0.9rem;
+  font-weight: 600;
+  Color: var(--ws-negro-leve);
+}
+
+// Rojo oscuro: sobre el amarillo de la barra se lee, y avisa de por qué no se puede guardar
+.barra__falta { color: var(--ws-rojo-oscuro); font-weight: 700; }
+
+.barra__acciones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+// «Descartar todo»: fondo blanco y sin el borde del botón contorneado.
+// `!important` porque el borde de todos los botones contorneados lo pone, con
+// `!important`, la hoja global de estilos.
+.barra__acciones .mat-mdc-outlined-button {
+  background: var(--ws-blanco);
+  border: 0 !important;
+}
+
+@media (max-width: 620px) {
+  .barra { justify-content: center; }
+}

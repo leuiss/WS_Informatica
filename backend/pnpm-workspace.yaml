@@ -1,0 +1,14 @@
+# Ajustes de pnpm para el backend.
+# Desde pnpm 10 los scripts de instalación de las dependencias no se ejecutan
+# salvo que se autoricen aquí; desde pnpm 11 este archivo es su único lugar.
+allowBuilds:
+  # Vigilancia de archivos que usa `nest start --watch`.
+  '@parcel/watcher': true
+  # Resolutor nativo que arrastra la cadena de TypeScript.
+  unrs-resolver: true
+  # Solo envía telemetría de instalación: no necesita compilarse.
+  '@scarf/scarf': false
+  sharp: false
+overrides:
+  multer: ^2.5.0
+  js-yaml: ^5.4.1

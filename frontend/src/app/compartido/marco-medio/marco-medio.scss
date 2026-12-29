@@ -1,0 +1,144 @@
+/* Lo que pueden afinar las páginas, con propiedades CSS en su contenedor:
+   "--marco-fondo", "--marco-borde", "--marco-radio",
+   "--marco-sombra", "--marco-filtro" (apagar la imagen sin tocar los botones)
+   y, en la foto redonda, "--marco-anillo" y "--marco-anillo-grosor". */
+
+:host { display: block; }
+
+// ─── Recuadro ────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+.marco {
+  position: relative;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--marco-fondo, var(--ws-gris-tenue));
+  border: var(--marco-borde, 4px solid var(--ws-negro-total));
+  border-radius: var(--marco-radio, 10px);
+  box-shadow: var(--marco-sombra, var(--ws-sombra));
+  color: var(--ws-negro-total);
+  aspect-ratio: 4 / 3;
+}
+
+.marco--video { aspect-ratio: 16 / 9; }
+
+.marco--edicion {
+  outline: 2px dashed var(--ws-rojo-oscuro);
+  outline-offset: 4px;
+}
+
+.marco--vacio { background: var(--ws-gris-tenue); }
+
+.marco__marcador {
+  color: var(--ws-negro-total);
+  font-family: var(--ws-fuente-base);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 12px;
+}
+
+.marco__sin-imagen.mat-icon {
+  width: min(30%, 96px);
+  height: auto;
+  aspect-ratio: 1;
+  padding: 0;
+}
+
+.marco__contenido {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: var(--marco-filtro, none);
+}
+
+// ─── Modo edición: botones y pie ─────────────────────────────────────────────────────────────────────────────────────────────
+
+.controles {
+  position: absolute;
+  inset: auto 8px 8px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  z-index: 5;
+}
+
+.controles__quitar { color: var(--ws-rojo-oscuro); }
+
+.controles__quitar .controles__quitar-medio { color: var(--ws-rojo-fuerte); }
+
+.marco__pie {
+  position: absolute;
+  inset: 8px 8px auto 8px;
+  margin: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+}
+
+.marco__pie-dato,
+.marco__pie-error {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: color-mix(in srgb, var(--ws-blanco) 94%, transparent);
+  border: 2px solid var(--ws-negro-total);
+  padding: 3px 8px;
+  font-size: 0.76rem;
+  max-width: 100%;
+}
+
+.marco__pie-error { border-color: var(--ws-rojo-oscuro); color: var(--ws-rojo-oscuro); }
+.marco__pie-error mat-icon { font-size: 16px; width: 16px; height: 16px; }
+
+// ─── "fondo": la portada del inicio ──────────────────────────────────────────────────────────────────────────────────────────
+
+:host(.marco-medio--fondo) {
+  position: absolute;
+  inset: 0;
+}
+
+// De borde a borde: sin marco, sin sombra y con las esquinas rectas
+.marco--fondo {
+  aspect-ratio: auto;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.marco--fondo.marco--edicion { outline-offset: -6px; }
+
+.marco--fondo .controles { inset: 8px 8px auto auto; }
+.marco--fondo .marco__pie { inset: 8px auto auto 8px; justify-content: flex-start; }
+
+// ─── "circular" fotos de expositores y talleristas ────────────────────────────────────────────────────────────────────────────────────
+
+.marco--circular {
+  aspect-ratio: 1;
+  border: var(--marco-anillo-grosor, 3px) solid var(--marco-anillo, var(--ws-negro-total));
+  border-radius: 50%;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.marco--circular .marco__contenido { border-radius: 50%; }
+.marco--circular .marco__marcador { font-size: 0.7rem; }
+.marco--circular.marco--edicion .marco__marcador { visibility: hidden; }
+
+// Los botones, pequeños y juntos, en el centro de la foto.
+.marco--circular .controles { inset: 0; gap: 3px; }
+
+// El aviso de un error, bajo la foto y centrado con ella.
+.marco--circular .marco__pie {
+  inset: calc(100% + 6px) auto auto 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 240px;
+}

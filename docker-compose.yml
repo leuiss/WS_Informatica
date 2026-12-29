@@ -1,0 +1,114 @@
+# ============================================================================
+#  Plataforma Web Permanente · Workshop de Informática UACh
+#  Levanta todo el entorno de desarrollo:  docker compose up --build
+# ============================================================================
+
+# Fijo, para que los volúmenes (la base de datos y los archivos locales) no
+# dependan del nombre de la carpeta: sin esto, al cambiarla parecerían vacíos.
+name: workshop
+
+services:
+
+  # ─── Base de datos ────────────────────────────────────────────────────────
+  workshop-db:
+    image: postgres:16-alpine
+    container_name: workshop-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USUARIO:-workshop}
+      POSTGRES_PASSWORD: ${DB_CLAVE:-workshop}
+      POSTGRES_DB: ${DB_NOMBRE:-workshop_db}
+      TZ: America/Santiago
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - datos-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USUARIO:-workshop} -d ${DB_NOMBRE:-workshop_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [red-workshop]
+
+  # ─── Administración visual de la base de datos ────────────────────────────
+  workshop-pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: workshop-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_CORREO:-admin@workshop.cl}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_CLAVE:-admin}
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    ports:
+      - "127.0.0.1:5050:80"
+    depends_on:
+      workshop-db:
+        condition: service_healthy
+    volumes:
+      - datos-pgadmin:/var/lib/pgadmin
+    networks: [red-workshop]
+
+  # ─── API NestJS ───────────────────────────────────────────────────────────
+  workshop-backend:
+    build:
+      context: ./backend
+      target: desarrollo
+    container_name: workshop-backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      PUERTO: 3000
+      DB_HOST: workshop-db
+      DB_PUERTO: 5432
+      DB_USUARIO: ${DB_USUARIO:-workshop}
+      DB_CLAVE: ${DB_CLAVE:-workshop}
+      DB_NOMBRE: ${DB_NOMBRE:-workshop_db}
+      DB_REGISTRO: "false"
+      CORS_ORIGEN: http://localhost:4200,http://127.0.0.1:4200
+      ARCHIVOS_DIRECTORIO: /app/almacenamiento
+      AUTH0_DOMINIO: ${AUTH0_DOMINIO:-}
+      AUTH0_AUDIENCIA: ${AUTH0_AUDIENCIA:-}
+      AUTH0_M2M_CLIENTE_ID: ${AUTH0_M2M_CLIENTE_ID:-}
+      AUTH0_M2M_CLIENTE_SECRETO: ${AUTH0_M2M_CLIENTE_SECRETO:-}
+      AUTH0_CONEXION: ${AUTH0_CONEXION:-Username-Password-Authentication}
+      CAPTCHA_SECRETO: ${CAPTCHA_SECRETO:-}
+      MODO_LOCAL: ${MODO_LOCAL:-true}
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./backend/src:/app/src
+      - ./backend/test:/app/test
+      - archivos-workshop:/app/almacenamiento
+    depends_on:
+      workshop-db:
+        condition: service_healthy
+    networks: [red-workshop]
+
+  # ─── Frontend Angular ─────────────────────────────────────────────────────
+  workshop-frontend:
+    build:
+      context: ./frontend
+      target: desarrollo
+    container_name: workshop-frontend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+    ports:
+      - "127.0.0.1:4200:4200"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+      - ./frontend/angular.json:/app/angular.json
+    depends_on:
+      - workshop-backend
+    networks: [red-workshop]
+
+volumes:
+  datos-postgres:
+  datos-pgadmin:
+  archivos-workshop:
+
+networks:
+  red-workshop:
+    driver: bridge

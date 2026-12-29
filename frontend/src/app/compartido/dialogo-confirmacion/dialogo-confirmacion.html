@@ -1,0 +1,20 @@
+<h3 mat-dialog-title class="titulo">{{ datos.titulo }}</h3>
+
+<mat-dialog-content class="contenido">
+  <p class="mensaje">{{ datos.mensaje }}</p>
+
+  @if (datos.elementos?.length) {
+    <ul class="elementos">
+      @for (elemento of datos.elementos; track $index) {
+        <li>{{ elemento }}</li>
+      }
+    </ul>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions class="acciones">
+  <button mat-stroked-button type="button" mat-dialog-close>Cancelar</button>
+  <button mat-flat-button type="button" class="confirmar" [mat-dialog-close]="true">
+    {{ datos.confirmar }}
+  </button>
+</mat-dialog-actions>

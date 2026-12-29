@@ -1,0 +1,30 @@
+<h3 mat-dialog-title class="titulo">Entrar en modo local</h3>
+
+<mat-dialog-content>
+  <p class="mensaje">Sin Auth0 ni contraseña: elige con qué cuenta entrar. Las demás se crean desde la pantalla de usuarios.</p>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  } @else if (cuentas(); as lista) {
+    @if (lista.length) {
+      <ul class="cuentas">
+        @for (cuenta of lista; track cuenta.id) {
+          <li>
+            <button type="button" class="cuenta" [class.actual]="cuenta.correo === actual" [mat-dialog-close]="cuenta.correo">
+              <span class="nombre">{{ cuenta.nombreApellido }}</span>
+              <span class="detalle">{{ etiqueta(cuenta.rol) }} · {{ cuenta.correo }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="error">No hay cuentas activas. Crea el administrador con la semilla, como explica «Puesta en marcha» en el README.</p>
+    }
+  } @else {
+    <p class="mensaje">Cargando cuentas…</p>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions class="acciones">
+  <button mat-stroked-button type="button" mat-dialog-close>Cancelar</button>
+</mat-dialog-actions>

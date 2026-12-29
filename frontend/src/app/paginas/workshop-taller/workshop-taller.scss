@@ -1,0 +1,234 @@
+:host { overflow-wrap: anywhere; }
+
+.detalle {
+  padding: 40px 24px 48px;
+}
+
+.volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: top;
+  margin: 32px 0 0 32px;
+  font-family: var(--ws-fuente-base);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ws-negro-total);
+}
+
+app-tarjeta-taller {
+  --escala-foto: 1.5;
+  // Sin borde y con la sombra suave, como la tarjeta de una exposición
+  --taller-sombra: var(--ws-sombra-suave);
+  width: 80%;
+  margin-inline: auto;
+}
+
+
+// ─── Requisitos y contacto: una caja de texto ────────────────────────────────────────────────────────────────────────────────
+
+.caja {
+  margin: 0;
+  padding: 18px 24px;
+  background: var(--ws-blanco);
+  border: 1px solid var(--ws-gris-tenue);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ws-negro-total);
+}
+
+.caja--parrafo { white-space: pre-line; }
+
+.requisitos { margin: 90px 0 30px; } // 90px = Gap entre la tarjeta y el titulo
+.requisitos__titulo { width: 80%; margin-inline: auto; font-size: 1.15rem; text-align: left; margin-bottom: 20px; }
+.requisitos app-campo-editable { --campo-lineas: 3; }
+.requisitos .caja { width: 80%; margin-inline: auto; }
+
+.contacto { display: flex; align-items: center; gap: 8px; margin-top: 22px; max-width: 560px; }
+.contacto__titulo { flex: none; margin: 0; font-size: 1rem; }
+
+.caja--contacto { flex: 1; min-width: 0; padding: 10px 16px; border: 0; }
+
+// Fuera de edición, el correo y el teléfono van cada uno en su píldora, como
+// los contadores (`.titulo__dato` en `workshop.scss`), una junto a la otra y,
+// si no caben, una debajo de la otra. Lo repite `workshop-exposicion.scss`.
+.contacto__pildoras { display: flex; flex-wrap: wrap; gap: 6px 8px; min-width: 0; }
+
+.contacto__pildora {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0.25em 0.8em;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ws-gris-tenue) 35%, transparent);
+  color: var(--ws-negro-leve);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.contacto__pildora--vacia { color: var(--ws-gris-tenue-2); }
+
+.contacto__campos { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+.contacto__campos app-campo-editable { flex: 1 1 200px; }
+
+
+// ─── Paneles: cupos y documentos ───────────────────────────────────────────────────────────────────────────────────────────────────
+
+.paneles {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: flex-start;
+  gap: 24px;
+  width: 80%;
+  margin-inline: auto;
+}
+
+.panel {
+  flex: 1 1 460px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 24px;
+  background: var(--ws-blanco);
+  border: 1px solid var(--ws-gris-tenue);
+  border-radius: 12px;
+}
+
+.panel__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.panel__titulo { margin: 0; font-size: 1.05rem; }
+.panel__cifra { margin-left: 4px; font-weight: 400; color: var(--ws-negro-total); }
+
+.panel__botones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+
+.panel__acciones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.panel__acciones button { height: 40px; }
+
+.boton-blanco { background: var(--ws-blanco) !important; }
+
+// Abrir o cerrar las inscripciones del taller
+.alternar { background: var(--ws-rojo-oscuro) !important; color: var(--ws-blanco) !important; }
+.alternar--abrir { background: var(--ws-azul) !important; }
+
+.panel__acciones:has(.cupos__campo) { align-items: center; }
+.cupos__campo { width: 90px; }
+
+.inscripcion__boton { height: 40px; }
+
+// ─── Bloque de inscritos ───────────────────────────────────────────────────────────────────────────────────────────────────
+
+.inscritos { width: 85%; margin: 120px auto; }
+
+.inscritos__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 50px;
+}
+
+.inscritos__textos { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; flex: 1 1 320px; min-width: 0; }
+.inscritos__titulo { margin: 0; }
+.inscritos__total { margin: 0; font-size: 1rem; white-space: nowrap; color: var(--ws-negro-leve); }
+.inscritos__herramientas { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.inscritos__buscador { min-width: 240px; }
+
+.tabla-envoltorio { overflow-x: auto; border-radius: 8px; background: var(--ws-blanco); }
+.tabla { width: 100%; min-width: 900px; border-collapse: collapse; }
+
+.tabla th {
+  text-align: left;
+  font-family: var(--ws-fuente-base);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ws-blanco);
+  background: var(--ws-azul);
+  padding: 12px 10px;
+}
+
+.tabla td {
+  padding: calc(11px + 0.05lh) 10px;
+  font-size: 1rem;
+  white-space: nowrap;
+  color: var(--ws-negro-leve);
+}
+
+.tabla .tabla__nombre { white-space: normal; }
+.tabla th:first-child,
+.tabla .tabla__nombre { padding-left: 20px; }
+.tabla .tabla__partible { white-space: normal; }
+.tabla .tabla__fecha { white-space: normal; }
+.tabla__dia { white-space: nowrap; }
+.tabla__hora { font-size: 0.7rem; }
+.tabla__sin-dato { color: var(--ws-gris-tenue); }
+.tabla .tabla__vacio { text-align: center; color: var(--ws-gris-tenue-2); }
+.tabla .tabla__acciones { width: 1%; padding-block: 0; padding-right: 12px; text-align: right; }
+.borrar mat-icon { width: 26px; height: 26px; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 640px) {
+  app-tarjeta-taller, .requisitos__titulo, .requisitos .caja, .paneles { width: 100%; }
+  .inscritos__herramientas, .inscritos__buscador { width: 100%; }
+  .inscritos__buscador { min-width: 0; }
+}
+
+.inscripcion__aviso {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--ws-gris-tenue);
+}
+
+// Con las inscripciones cerradas, el aviso (`.ws-aviso`, en styles.scss) ocupa
+// el panel entero, en lugar de los cupos
+.inscripcion__cerrada { flex: 1; }
+
+// Lista de documentos, bajo los botones ───────────────────────────────────────────────────────────────────────────────────────────────────
+.documentos {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+
+.documentos__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--ws-blanco-fondo);
+  // Transparente y no ausente: el que está por subir lo pinta de amarillo
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.documentos__item mat-icon { flex: 0 0 auto; font-size: 19px; width: 19px; height: 19px; }
+.documentos__nombre { min-width: 0; overflow-wrap: anywhere; }
+.documentos__item small { margin-left: auto; white-space: nowrap; color: var(--ws-negro-leve); }
+
+.documentos__item--nuevo {
+  background: color-mix(in srgb, var(--ws-amarillo) 18%, transparent);
+  border-color: var(--ws-amarillo-oscuro);
+}
+.documentos__item--nuevo small { color: var(--ws-negro-leve); }
+
+
+.vacio { text-align: center; padding: 60px 0; color: var(--ws-gris-tenue); }

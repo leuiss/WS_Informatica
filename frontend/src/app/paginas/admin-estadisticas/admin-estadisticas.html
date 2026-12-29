@@ -1,0 +1,288 @@
+<div class="ws-contenedor pagina" [class.pagina--actualizando]="datos.cargando() && datos.panel()">
+
+  <div class="cabecera">
+    <div class="cabecera__textos">
+      <h2 class="cabecera__titulo ws-titulo-pagina">Panel de estadísticas</h2>
+      <p class="cabecera__bajada">
+        Recuentos de toda la plataforma, calculados a partir de la base de datos. Los filtros de cada
+        bloque cambian solo ese bloque.
+      </p>
+    </div>
+    <div class="cabecera__herramientas">
+      @if (actualizado()) {
+        <span class="actualizado">Actualizado a las {{ actualizado() }}</span>
+      }
+      <button mat-flat-button color="primary" type="button" (click)="datos.cargar()" [disabled]="datos.cargando()">
+        <mat-icon>refresh</mat-icon> Actualizar
+      </button>
+    </div>
+  </div>
+
+  @if (!datos.panel()) {
+    <div class="aviso" [attr.role]="datos.error() ? 'alert' : 'status'">
+      @if (datos.error()) {
+        <p>{{ datos.error() }}</p>
+        <button mat-flat-button color="primary" type="button" (click)="datos.cargar()">Reintentar</button>
+      } @else {
+        <p>Cargando estadísticas…</p>
+      }
+    </div>
+  } @else {
+    @if (datos.error()) {
+      <p class="aviso aviso--error" role="alert">{{ datos.error() }}</p>
+    }
+
+    <nav class="indicadores" aria-label="Resumen de la plataforma">
+      @for (indicador of indicadores(); track indicador.etiqueta) {
+        <button type="button" class="indicador" (click)="irA(indicador.seccion)"
+                [attr.aria-label]="indicador.etiqueta + ': ' + enCifras(indicador.valor) + '. Ir al detalle'">
+          <span class="indicador__icono" aria-hidden="true">
+            @if (indicador.propio) {
+              <mat-icon [svgIcon]="indicador.icono" />
+            } @else {
+              <mat-icon>{{ indicador.icono }}</mat-icon>
+            }
+          </span>
+          <span class="indicador__valor">{{ enCifras(indicador.valor) }}</span>
+          <span class="indicador__etiqueta">{{ indicador.etiqueta }}</span>
+          <span class="indicador__detalle">{{ indicador.detalle }}</span>
+        </button>
+      }
+    </nav>
+
+    <div class="tarjetas">
+
+      <section class="tarjeta tarjeta--ancha" id="estadistica-abiertas" aria-labelledby="titulo-abiertas">
+        <header class="tarjeta__cabecera">
+          <span class="tarjeta__icono" aria-hidden="true"><mat-icon>campaign</mat-icon></span>
+          <div class="tarjeta__textos">
+            <h3 id="titulo-abiertas" class="tarjeta__titulo">Convocatorias abiertas</h3>
+            <p class="tarjeta__bajada">Workshops que hoy reciben postulaciones o inscripciones</p>
+          </div>
+        </header>
+        <div class="abiertas">
+          @for (grupo of abiertas(); track grupo.titulo) {
+            <div class="abiertas__grupo">
+              <h4 class="abiertas__titulo">
+                @if (grupo.propio) {
+                  <mat-icon aria-hidden="true" [svgIcon]="grupo.icono" />
+                } @else {
+                  <mat-icon aria-hidden="true">{{ grupo.icono }}</mat-icon>
+                }
+                {{ grupo.titulo }}
+                <span class="abiertas__cuenta">{{ enCifras(grupo.ediciones.length) }}</span>
+              </h4>
+              <ul class="ediciones">
+                @for (edicion of grupo.ediciones; track edicion.id) {
+                  <li class="edicion">
+                    <span class="edicion__titulo">{{ edicion.titulo }}</span>
+                    <span class="edicion__estado" [class.edicion__estado--privada]="!edicion.estado">
+                      <mat-icon aria-hidden="true">{{ edicion.estado ? 'visibility' : 'visibility_off' }}</mat-icon>
+                      {{ edicion.estado ? 'Pública' : 'Privada' }}
+                    </span>
+                  </li>
+                } @empty {
+                  <li class="ediciones__vacio">{{ grupo.vacio }}</li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      </section>
+
+      <section class="tarjeta" id="estadistica-inscripciones" aria-labelledby="titulo-inscripciones">
+        <header class="tarjeta__cabecera">
+          <span class="tarjeta__icono" aria-hidden="true"><mat-icon>assignment_turned_in</mat-icon></span>
+          <div class="tarjeta__textos">
+            <h3 id="titulo-inscripciones" class="tarjeta__titulo">Inscripciones a las ediciones</h3>
+            <p class="tarjeta__bajada">Personas inscritas en cada workshop</p>
+          </div>
+          <p class="tarjeta__total"><strong>{{ enCifras(totalInscripciones()) }}</strong><span>en total</span></p>
+        </header>
+        <div class="tarjeta__filtros">
+          <app-filtro-estadistica etiqueta="Género" [opciones]="opcionesGenero" [(valor)]="generoInscripcion" />
+          <app-filtro-estadistica etiqueta="Ocupación" [opciones]="opcionesOcupacion" [(valor)]="ocupacionInscripcion" />
+        </div>
+        <app-barras-estadistica [filas]="inscripcionesPorEdicion()" [unidad]="unidades.inscripciones" />
+      </section>
+
+      <section class="tarjeta" id="estadistica-postulaciones" aria-labelledby="titulo-postulaciones">
+        <header class="tarjeta__cabecera">
+          <span class="tarjeta__icono" aria-hidden="true"><mat-icon svgIcon="portapapeles" /></span>
+          <div class="tarjeta__textos">
+            <h3 id="titulo-postulaciones" class="tarjeta__titulo">Postulaciones</h3>
+            <p class="tarjeta__bajada">Propuestas recibidas por workshop</p>
+          </div>
+          <p class="tarjeta__total"><strong>{{ enCifras(totalPostulaciones()) }}</strong><span>en total</span></p>
+        </header>
+        <div class="tarjeta__filtros">
+          <app-filtro-estadistica etiqueta="Modalidad" [opciones]="opcionesModalidad" [(valor)]="modalidad" />
+        </div>
+        <app-barras-estadistica [filas]="postulacionesPorEdicion()" [unidad]="unidades.postulaciones" />
+      </section>
+
+      <section class="tarjeta" id="estadistica-exposiciones" aria-labelledby="titulo-exposiciones">
+        <header class="tarjeta__cabecera">
+          <span class="tarjeta__icono" aria-hidden="true"><mat-icon svgIcon="exposicion" /></span>
+          <div class="tarjeta__textos">
+            <h3 id="titulo-exposiciones" class="tarjeta__titulo">Exposiciones</h3>
+            <p class="tarjeta__bajada">Charlas de cada workshop</p>
+          </div>
+          <p class="tarjeta__total"><strong>{{ enCifras(totalExposiciones()) }}</strong><span>en total</span></p>
+        </header>
+        <app-barras-estadistica [filas]="exposicionesPorEdicion()" [unidad]="unidades.exposiciones"
+                                vacio="Todavía no hay exposiciones" />
+      </section>
+
+      <section class="tarjeta" id="estadistica-talleres" aria-labelledby="titulo-talleres">
+        <header class="tarjeta__cabecera">
+          <span class="tarjeta__icono" aria-hidden="true"><mat-icon svgIcon="taller" /></span>
+          <div class="tarjeta__textos">
+            <h3 id="titulo-talleres" class="tarjeta__titulo">Talleres</h3>
+            <p class="tarjeta__bajada">Talleres de cada workshop</p>
+          </div>
+          <p class="tarjeta__total"><strong>{{ enCifras(totalTalleres()) }}</strong><span>en total</span></p>
+        </header>
+        <app-barras-estadistica [filas]="talleresPorEdicion()" [unidad]="unidades.talleres"
+                                vacio="Todavía no hay talleres" />
+      </section>
+
+      <section class="tarjeta tarjeta--ancha" id="estadistica-inscripciones-taller" aria-labelledby="titulo-inscripciones-taller">
+        <header class="tarjeta__cabecera">
+          <span class="tarjeta__icono" aria-hidden="true"><mat-icon>chair_alt</mat-icon></span>
+          <div class="tarjeta__textos">
+            <h3 id="titulo-inscripciones-taller" class="tarjeta__titulo">Inscripciones por taller</h3>
+            <p class="tarjeta__bajada">Los talleres con más inscritos, primero</p>
+          </div>
+          <p class="tarjeta__total"><strong>{{ enCifras(totalInscripcionesTaller()) }}</strong><span>en total</span></p>
+        </header>
+        <div class="tarjeta__filtros">
+          <app-filtro-estadistica etiqueta="Género" [opciones]="opcionesGenero" [(valor)]="generoTaller" />
+          <app-filtro-estadistica etiqueta="Ocupación" [opciones]="opcionesOcupacion" [(valor)]="ocupacionTaller" />
+          <label class="filtro-lista">
+            <span class="filtro-lista__etiqueta">Edición</span>
+            <mat-select class="ws-campo ws-campo--lista filtro-lista__campo" aria-label="Edición de los talleres"
+                        [value]="edicionTaller()" (selectionChange)="edicionTaller.set($event.value)">
+              <mat-option value="">Todas las ediciones</mat-option>
+              @for (edicion of ediciones(); track edicion.id) {
+                <mat-option [value]="'' + edicion.id">{{ edicion.titulo }}</mat-option>
+              }
+            </mat-select>
+          </label>
+        </div>
+        <app-barras-estadistica [filas]="inscripcionesPorTaller()" [unidad]="unidades.inscripciones" [limite]="10"
+                                vacio="Ningún taller tiene inscripciones con estos filtros" />
+      </section>
+
+      <section class="tarjeta" id="estadistica-usuarios" aria-labelledby="titulo-usuarios">
+        <header class="tarjeta__cabecera">
+          <span class="tarjeta__icono" aria-hidden="true"><mat-icon>manage_accounts</mat-icon></span>
+          <div class="tarjeta__textos">
+            <h3 id="titulo-usuarios" class="tarjeta__titulo">Usuarios</h3>
+            <p class="tarjeta__bajada">Cuentas con acceso a la plataforma, por rol</p>
+          </div>
+          <p class="tarjeta__total"><strong>{{ enCifras(totalUsuarios()) }}</strong><span>en total</span></p>
+        </header>
+        <div class="tarjeta__filtros">
+          <app-filtro-estadistica etiqueta="Rol" [opciones]="opcionesRol" [(valor)]="rol" />
+          <app-filtro-estadistica etiqueta="Cuenta" [opciones]="opcionesEstado" [(valor)]="estadoCuenta" />
+          <label class="filtro-lista">
+            <span class="filtro-lista__etiqueta">Edición vinculada</span>
+            <mat-select class="ws-campo ws-campo--lista filtro-lista__campo" aria-label="Edición vinculada"
+                        [value]="edicionUsuario()" (selectionChange)="edicionUsuario.set($event.value)">
+              <mat-option value="">Todas</mat-option>
+              <mat-option value="ninguna">Sin vincular</mat-option>
+              @for (edicion of ediciones(); track edicion.id) {
+                <mat-option [value]="'' + edicion.id">{{ edicion.titulo }}</mat-option>
+              }
+            </mat-select>
+          </label>
+        </div>
+        <app-barras-estadistica [filas]="usuariosPorRol()" [unidad]="unidades.usuarios"
+                                vacio="Ninguna cuenta con estos filtros" />
+      </section>
+
+      <section class="tarjeta" id="estadistica-ediciones" aria-labelledby="titulo-ediciones">
+        <header class="tarjeta__cabecera">
+          <span class="tarjeta__icono" aria-hidden="true"><mat-icon svgIcon="calendario" /></span>
+          <div class="tarjeta__textos">
+            <h3 id="titulo-ediciones" class="tarjeta__titulo">Ediciones</h3>
+            <p class="tarjeta__bajada">Workshops creados en la plataforma</p>
+          </div>
+          <p class="tarjeta__total"><strong>{{ enCifras(edicionesFiltradas().length) }}</strong><span>en total</span></p>
+        </header>
+        <div class="tarjeta__filtros">
+          <app-filtro-estadistica etiqueta="Visibilidad" [opciones]="opcionesVisibilidad" [(valor)]="visibilidad" />
+        </div>
+        <ul class="ediciones">
+          @for (edicion of edicionesFiltradas(); track edicion.id) {
+            <li class="edicion">
+              <span class="edicion__titulo">{{ edicion.titulo }}</span>
+              <span class="edicion__estado" [class.edicion__estado--privada]="!edicion.estado">
+                <mat-icon aria-hidden="true">{{ edicion.estado ? 'visibility' : 'visibility_off' }}</mat-icon>
+                {{ edicion.estado ? 'Pública' : 'Privada' }}
+              </span>
+            </li>
+          } @empty {
+            <li class="ediciones__vacio">Ninguna edición con estos filtros</li>
+          }
+        </ul>
+      </section>
+
+      <section class="tarjeta" id="estadistica-archivos" aria-labelledby="titulo-archivos">
+        <header class="tarjeta__cabecera">
+          <span class="tarjeta__icono" aria-hidden="true"><mat-icon>description</mat-icon></span>
+          <div class="tarjeta__textos">
+            <h3 id="titulo-archivos" class="tarjeta__titulo">Archivos del repositorio</h3>
+            <p class="tarjeta__bajada">Documentos de talleres y exposiciones, por workshop</p>
+          </div>
+          <p class="tarjeta__total"><strong>{{ enCifras(totalArchivos()) }}</strong><span>en total</span></p>
+        </header>
+        <div class="tarjeta__filtros">
+          <app-filtro-estadistica etiqueta="Actividad" [opciones]="opcionesActividad" [(valor)]="actividad" />
+        </div>
+        <app-barras-estadistica [filas]="archivosPorEdicion()" [unidad]="unidades.archivos" />
+      </section>
+
+      <section class="tarjeta" id="estadistica-fotos" aria-labelledby="titulo-fotos">
+        <header class="tarjeta__cabecera">
+          <span class="tarjeta__icono" aria-hidden="true"><mat-icon>photo_library</mat-icon></span>
+          <div class="tarjeta__textos">
+            <h3 id="titulo-fotos" class="tarjeta__titulo">Fotos de galería</h3>
+            <p class="tarjeta__bajada">Fotos subidas a la galería de cada workshop</p>
+          </div>
+          <p class="tarjeta__total"><strong>{{ enCifras(totalFotos()) }}</strong><span>en total</span></p>
+        </header>
+        <app-barras-estadistica [filas]="fotosPorEdicion()" [unidad]="unidades.fotos"
+                                vacio="Todavía no hay fotos en las galerías" />
+      </section>
+
+      <section class="tarjeta tarjeta--ancha" id="estadistica-vivo" aria-labelledby="titulo-vivo">
+        <header class="tarjeta__cabecera">
+          <span class="tarjeta__icono" aria-hidden="true"><mat-icon>live_tv</mat-icon></span>
+          <div class="tarjeta__textos">
+            <h3 id="titulo-vivo" class="tarjeta__titulo">Participación en vivo</h3>
+            <p class="tarjeta__bajada">Preguntas y estrellas del público en cada exposición, las de más participación primero</p>
+          </div>
+          <p class="tarjeta__total"><strong>{{ enCifras(totalVivo()) }}</strong><span>{{ unidadVivo().varias }}</span></p>
+        </header>
+        <div class="tarjeta__filtros">
+          <app-filtro-estadistica etiqueta="Cuenta" [opciones]="opcionesMedidaVivo" [(valor)]="medidaVivo" />
+          <label class="filtro-lista">
+            <span class="filtro-lista__etiqueta">Edición</span>
+            <mat-select class="ws-campo ws-campo--lista filtro-lista__campo" aria-label="Edición de las exposiciones"
+                        [value]="edicionVivo()" (selectionChange)="edicionVivo.set($event.value)">
+              <mat-option value="">Todas las ediciones</mat-option>
+              @for (edicion of ediciones(); track edicion.id) {
+                <mat-option [value]="'' + edicion.id">{{ edicion.titulo }}</mat-option>
+              }
+            </mat-select>
+          </label>
+        </div>
+        <app-barras-estadistica [filas]="vivoPorExposicion()" [unidad]="unidadVivo()" [limite]="10"
+                                vacio="Ninguna exposición tiene participación en vivo con estos filtros" />
+      </section>
+
+    </div>
+  }
+</div>

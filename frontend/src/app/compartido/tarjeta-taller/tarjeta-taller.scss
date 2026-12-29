@@ -1,0 +1,301 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+// La tarjeta de la página de una exposición copia este aspecto (workshop-exposicion.scss).
+.taller {
+  --foto: calc(44px * var(--escala-foto, 1));
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--ws-blanco);
+  color: var(--ws-negro-total);
+  border: var(--taller-borde, none);
+  box-shadow: var(--taller-sombra, none);
+  border-radius: 12px;
+}
+
+.taller--con-panel { grid-template-columns: 190px minmax(0, 1fr) 300px; }
+
+.taller--edicion {
+  --foto: calc(100px * var(--escala-foto, 1));
+
+  outline: 2px dashed var(--ws-rojo-oscuro);
+  outline-offset: 4px;
+}
+
+.taller .ws-quitar.ws-quitar--flotante { top: 10px; right: 10px; z-index: 1; }
+
+
+// ─── Agenda: la fecha, la hora y el lugar ────────────────────────────────────────────────────────────────────────
+
+.taller__agenda {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 28px 24px;
+  background-color: var(--ws-azul);
+  background-size: 12px 12px;
+  color: var(--ws-blanco);
+  transition: filter 0.2s ease;
+}
+
+// Con el cursor sobre «Ver detalles del taller», el panel azul se aclara como
+// la franja de las tarjetas de expositores (workshop.scss)
+.taller:has(a.taller__detalles:hover, a.taller__detalles:focus-visible) .taller__agenda {
+  filter: brightness(1.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .taller__agenda { transition: none; }
+}
+
+.taller__fecha { display: flex; flex-direction: column; gap: 2px; }
+
+.taller__semana {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.20em;
+  color: var(--ws-blanco);
+}
+
+.taller__dia {
+  font-size: 60px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.taller__mes { font-size: 16px; font-weight: 700; letter-spacing: 0.12em; }
+
+.taller__sin-fecha { font-size: 22px; font-weight: 800; line-height: 1.15; }
+
+.taller__hora-lugar { display: flex; flex-direction: column; gap: 8px; }
+
+.taller__hora {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: var(--ws-blanco);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ws-azul);
+}
+
+.taller__lugar { font-size: 13px; font-weight: 600; line-height: 1.35; }
+.taller__lugar span { display: block; }
+
+
+// ─── Contenido ───────────────────────────────────────────────────────────────────────────────────────────────────
+
+.taller__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 32px 36px;
+}
+
+.taller__titulo {
+  display: block;
+  margin: 0;
+  font-family: var(--ws-fuente-base);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  transform: none;
+  color: var(--ws-negro-total);
+}
+
+// Fotos y nombre de los talleristas
+.taller__autor { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.taller__fotos { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+
+.taller__foto {
+  --marco-anillo-grosor: 0;
+  width: var(--foto);
+}
+
+.taller__nombre { margin: 0; font-size: 20px; font-weight: 700; color: var(--ws-azul-claro); }
+
+app-campo-editable.taller__nombre {
+  flex: 1;
+  min-width: 160px;
+  font-size: calc(20px * var(--escala-nombre-edicion, 1));
+}
+
+.taller__desc {
+  --campo-lineas: 3;
+  display: block;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ws-negro-leve);
+  text-align: justify;
+  text-wrap: pretty;
+}
+
+// Temas: píldoras azules
+.taller__temas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+// En edición
+.taller__temas .ws-etiqueta-editable { width: min(200px, 100%); }
+
+.taller__tema {
+  padding: 4px 11px;
+  border: 1px solid var(--ws-azul-claro);
+  background: var(--ws-blanco);
+  color: var(--ws-azul-claro);
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+// En edición, nombre y asignación comparten fila si caben
+.taller__fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 20px;
+}
+
+.taller__fila .taller__autor { flex: 2 1 260px; }
+
+// Selector de la cuenta asignada (en el listado de la edición y en la página del taller)
+.asignacion {
+  flex: 1 1 200px;
+  font-size: 0.78rem;
+  text-align: left;
+  color: var(--ws-negro-leve);
+}
+
+// El desplegable
+.asignacion .ws-campo { width: 100%; margin-top: 4px; }
+
+// En edición, la fecha y el lugar en una línea, si caben
+.taller__datos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  font-size: 0.9rem;
+  color: var(--ws-negro-leve);
+}
+
+.taller__dato { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+
+.taller__dato mat-icon { flex: none; width: 1.25em; height: 1.25em; }
+
+.taller__dato--lugar { flex: 1 1 220px; }
+.taller__dato--lugar app-campo-editable { flex: 1; min-width: 160px; }
+.taller__dato small { font-size: 0.75rem; }
+
+
+// ─── Panel de cupos ──────────────────────────────────────────────────────────────────────────────────────────────
+
+.taller__lado { display: flex; align-items: center; padding: 24px 24px 24px 0; }
+
+.taller__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 22px;
+  border: 0px solid var(--ws-gris-oscuro);
+  border-radius: 12px;
+  background: var(--ws-blanco);
+}
+
+.taller__cupos {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+}
+
+.taller__cupos-etiqueta { font-size: 20px; font-weight: 500; }
+
+.taller__contador {
+  font-size: 22px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ws-azul);
+}
+
+.taller__contador small { font-size: 15px; color: var(--ws-gris-oscuro); }
+
+.taller__contador--lleno { color: var(--ws-rojo-oscuro); }
+
+.taller__barra {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--ws-gris-tenue);
+}
+
+.taller__barra-relleno { height: 100%; background: var(--ws-azul); }
+
+.taller__nota {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--ws-gris-oscuro);
+}
+
+// Solo bajo la barra de cupos: solo, el botón queda centrado en el panel.
+.taller__barra + .taller__detalles { margin-top: 4px; }
+
+// Se aclara al pasar el cursor (o al llegar con el teclado); el apagado, no
+a.taller__detalles {
+  transition: filter 0.2s ease;
+}
+
+a.taller__detalles:hover,
+a.taller__detalles:focus-visible {
+  filter: brightness(1.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.taller__detalles { transition: none; }
+}
+
+
+// ─── Anchos ──────────────────────────────────────────────────────────────────────────────────────────────────────
+
+@container (max-width: 899px) {
+  .taller--con-panel { grid-template-columns: 190px minmax(0, 1fr); }
+  .taller--con-panel .taller__agenda { grid-row: span 2; }
+  .taller__lado { grid-column: 2; padding: 0 36px 28px; }
+  // Sitio para la papelera, en la esquina de arriba.
+  .taller--quitable .taller__cuerpo { padding-right: 64px; }
+}
+
+@container (max-width: 600px) {
+  .taller,
+  .taller--con-panel { grid-template-columns: minmax(0, 1fr); }
+
+  .taller--con-panel .taller__agenda { grid-row: auto; }
+
+  .taller__agenda {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding: 20px 24px;
+    border-right: none;
+    border-bottom: 2px solid var(--ws-negro-total);
+  }
+
+  .taller--quitable .taller__agenda { padding-right: 64px; }
+  .taller__cuerpo,
+  .taller--quitable .taller__cuerpo { padding: 24px; }
+  .taller__lado { grid-column: auto; padding: 0 24px 24px; }
+}

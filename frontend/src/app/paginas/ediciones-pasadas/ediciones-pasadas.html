@@ -1,0 +1,33 @@
+<app-encabezado-2 titulo="Ediciones pasadas" />
+
+<div class="ws-panel-base">
+<div class="ws-contenedor pagina">
+
+  <div class="panel">
+    <div class="grilla">
+      @for (edicion of workshops.edicionesPasadasPublicas(); track edicion.id) {
+        <article class="edicion">
+          @if (puedeEditar(edicion)) {
+            <app-marco-medio class="edicion__imagen"
+                             [clave]="'workshop.' + edicion.id + '.portada'"
+                             tipo="imagen" />
+          } @else {
+            <a [routerLink]="['/workshop', edicion.slug]" class="edicion__enlace"
+               [attr.aria-label]="etiquetaEdicion(edicion)">
+              <app-marco-medio class="edicion__imagen"
+                               [clave]="'workshop.' + edicion.id + '.portada'"
+                               tipo="imagen" [editable]="false" />
+            </a>
+          }
+        </article>
+      } @empty {
+        @if (workshops.edicionesListas()) {
+          <aside class="ws-nota sin-ediciones">Sin ediciones</aside>
+        } @else {
+          <p class="vacio">Cargando ediciones…</p>
+        }
+      }
+    </div>
+  </div>
+</div>
+</div>

@@ -1,0 +1,42 @@
+.pantalla {
+  display: grid;
+  place-items: center;
+  padding: 65px 25px;
+  min-height: 60vh;
+}
+
+.tarjeta {
+  width: 100%;
+  max-width: 500px;
+  background: var(--ws-blanco);
+  border-radius: 12px;
+  padding: 50px 50px; // Arriba/Abajo y Lados
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+h1 { margin-bottom: 20px; }
+
+// Bajo el título
+.explicacion {
+  margin: 0 0 20px;
+  color: var(--ws-negro-leve);
+}
+
+.error {
+  margin: 0 0 20px;
+  background: color-mix(in srgb, var(--ws-rojo-oscuro) 15%, transparent);
+  border: 2px solid var(--ws-rojo-oscuro);
+  border-radius: 12px;
+  padding: 20px 20px;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.nota {
+  margin: 20px 0 0;
+  padding: 0px 20px; // Arriba/Abajo y Lados
+  color: var(--ws-negro-leve);
+  font-size: 1rem;
+}

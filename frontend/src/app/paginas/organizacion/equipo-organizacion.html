@@ -1,0 +1,192 @@
+<div class="ws-contenedor pagina">
+
+  <a class="volver" [routerLink]="['/organizacion', workshopId()]">
+    <mat-icon aria-hidden="true">arrow_back</mat-icon> Volver a la organización
+  </a>
+
+  @if (error()) {
+    <p class="aviso aviso--error" role="alert">{{ error() }}</p>
+  } @else if (!actual()) {
+    <p class="aviso" role="status">{{ cargando() ? 'Cargando el equipo…' : 'Ese equipo no existe en esta edición.' }}</p>
+  } @else {
+    @let equipo = actual()!;
+    @let avance = progreso();
+
+    <header class="tarjeta cabecera">
+      <h2 class="cabecera__titulo ws-titulo-pagina">
+        {{ equipo.nombre }}
+        @if (esPropio()) { <span class="insignia">Tu equipo</span> }
+      </h2>
+      @if (equipo.descripcion) {
+        <p class="cabecera__descripcion">{{ equipo.descripcion }}</p>
+      }
+      <div class="progreso">
+        <div class="barra" role="progressbar" [attr.aria-label]="'Progreso de ' + equipo.nombre"
+             aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="avance.porcentaje">
+          <span class="barra__relleno" [style.width.%]="avance.porcentaje"></span>
+        </div>
+        <span class="progreso__porcentaje">{{ avance.porcentaje }}%</span>
+      </div>
+      <ul class="cifras">
+        <li><strong>{{ avance.completadas }}</strong> de <strong>{{ avance.total }}</strong> tareas completadas</li>
+        <li><strong>{{ avance.enCurso }}</strong> en curso</li>
+        <li [class.cifras--alerta]="avance.atrasadas > 0"><strong>{{ avance.atrasadas }}</strong> atrasadas</li>
+      </ul>
+    </header>
+
+    <div class="cuerpo">
+
+      <!-- ===================== Tareas ===================== -->
+      <section class="tarjeta tareas" aria-labelledby="titulo-tareas">
+        <h3 id="titulo-tareas" class="tarjeta__titulo">Tareas</h3>
+        @if (avanza()) {
+          <p class="ayuda">El estado y el responsable de cada tarea se guardan al momento.</p>
+        }
+
+        <ol class="lista">
+          @for (tarea of tareas(); track tarea.id) {
+            @let retrasada = atrasada(tarea);
+            <li class="tarea tarea--{{ tarea.estado }}" [class.tarea--atrasada]="retrasada">
+              <div class="tarea__estado">
+                @if (avanza() && tarea.id > 0) {
+                  <mat-select class="ws-campo ws-campo--lista estado" [value]="tarea.estado"
+                              [disabled]="enCamino().has(tarea.id) || borrador.guardando()"
+                              [aria-label]="'Estado de ' + tarea.titulo"
+                              (selectionChange)="cambiarEstado(tarea, $event.value)">
+                    @for (estado of estados; track estado) {
+                      <mat-option [value]="estado">{{ etiquetas[estado] }}</mat-option>
+                    }
+                  </mat-select>
+                } @else {
+                  <span class="chip chip--{{ tarea.estado }}">{{ etiquetas[tarea.estado] }}</span>
+                }
+              </div>
+
+              <div class="tarea__cuerpo">
+                <app-campo-editable class="tarea__titulo" [valor]="tarea.titulo" marcador="Título de la tarea"
+                                    [editable]="define()" [minimo]="minimos.titulo" [maximo]="maximos.titulo"
+                                    (valorChange)="cambiarTitulo(tarea, $event)" />
+                @if (espacio() && (define() || tarea.descripcion)) {
+                  <app-campo-editable class="tarea__descripcion" [valor]="tarea.descripcion ?? ''"
+                                      marcador="Descripción (opcional)" [multilinea]="true" [editable]="define()"
+                                      [maximo]="maximos.descripcion" (valorChange)="cambiarDescripcion(tarea, $event)" />
+                }
+
+                <div class="tarea__datos">
+                  <span class="dato" [class.dato--alerta]="retrasada">
+                    <mat-icon svgIcon="calendario" aria-hidden="true" />
+                    @if (define()) {
+                      <input #campoPlazo type="date" class="ws-campo ws-campo--edicion plazo" [value]="tarea.plazo"
+                             max="9999-12-31" aria-label="Plazo" [class.ws-campo--falta]="!esPlazoValido(tarea.plazo)"
+                             [attr.title]="esPlazoValido(tarea.plazo) ? null : 'Obligatorio: el día en que tiene que estar completada'"
+                             (change)="cambiarPlazo(tarea, campoPlazo.value)" (blur)="alSalirDelPlazo(tarea, campoPlazo)" />
+                    } @else {
+                      <span class="dato__texto">{{ textoPlazo(tarea.plazo) }}</span>
+                    }
+                    @if (retrasada) { <span class="atrasada">Atrasada</span> }
+                  </span>
+
+                  @if (define() && hitos().length) {
+                    <span class="dato">
+                      <mat-icon aria-hidden="true">flag</mat-icon>
+                      <mat-select class="ws-campo ws-campo--lista ws-campo--edicion hito" [value]="tarea.fkHito"
+                                  placeholder="Sin hito" [aria-label]="'Hito de ' + (tarea.titulo || 'la tarea')"
+                                  (selectionChange)="cambiarHito(tarea, $event.value)">
+                        <mat-option [value]="null">Sin hito</mat-option>
+                        @for (hito of hitos(); track hito.id) {
+                          <mat-option [value]="hito.id">{{ hito.titulo || 'Hito sin título' }}</mat-option>
+                        }
+                      </mat-select>
+                    </span>
+                  } @else if (nombreHito(tarea.fkHito); as hito) {
+                    <span class="dato dato--hito">
+                      <mat-icon aria-hidden="true">flag</mat-icon>
+                      <span>{{ hito }}</span>
+                    </span>
+                  }
+
+                  @if (espacio()) {
+                    <span class="dato">
+                      <mat-icon svgIcon="persona" aria-hidden="true" />
+                      @if (avanza() && tarea.id > 0) {
+                        <mat-select class="ws-campo ws-campo--lista responsable" [value]="tarea.fkResponsable ?? null"
+                                    placeholder="Sin responsable" [aria-label]="'Responsable de ' + tarea.titulo"
+                                    [disabled]="enCamino().has(tarea.id) || borrador.guardando()"
+                                    (selectionChange)="cambiarResponsable(tarea, $event.value)">
+                          <mat-option [value]="null">Sin responsable</mat-option>
+                          @for (persona of integrantes() ?? []; track persona.id) {
+                            <mat-option [value]="persona.id">{{ persona.nombreApellido }}</mat-option>
+                          }
+                        </mat-select>
+                      } @else {
+                        <span class="dato__texto">{{ nombreResponsable(tarea.fkResponsable) }}</span>
+                      }
+                    </span>
+                  }
+
+                  @if (tarea.estado === 'completada' && tarea.fechaCompletada) {
+                    <span class="dato dato--hecha">
+                      <mat-icon aria-hidden="true">check_circle</mat-icon>
+                      Completada el {{ textoCompletada(tarea.fechaCompletada) }}
+                    </span>
+                  }
+                </div>
+              </div>
+
+              @if (define()) {
+                <button mat-icon-button type="button" class="ws-boton-redondo ws-boton-redondo--pequeno ws-quitar"
+                        (click)="quitarTarea(tarea)" [disabled]="borrador.guardando()"
+                        matTooltip="Quitar tarea" aria-label="Quitar tarea">
+                  <mat-icon svgIcon="papelera" />
+                </button>
+              }
+            </li>
+          } @empty {
+            <li class="vacio">Este equipo todavía no tiene tareas.</li>
+          }
+        </ol>
+
+        @if (define()) {
+          <button class="ws-agregar ws-agregar--ancho" type="button" (click)="agregarTarea()">
+            <mat-icon>add_circle</mat-icon> Agregar tarea
+          </button>
+        }
+      </section>
+
+      <!-- ===================== Integrantes ===================== -->
+      <aside class="tarjeta integrantes" aria-labelledby="titulo-integrantes">
+        <h3 id="titulo-integrantes" class="tarjeta__titulo">Integrantes <small>{{ miembros() }}</small></h3>
+        @if (integrantes(); as lista) {
+          @if (lista.length) {
+            <ul class="integrantes__lista">
+              @for (persona of lista; track persona.id) {
+                <li [class.inactiva]="!persona.estado">
+                  <mat-icon svgIcon="persona" aria-hidden="true" />
+                  {{ persona.nombreApellido }}
+                  @if (!persona.estado) { <small>(cuenta inactiva)</small> }
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="vacio">Todavía no tiene colaboradores: se asignan desde el tablero de la organización.</p>
+          }
+        } @else {
+          <p class="vacio">
+            Quiénes lo forman, el detalle de sus tareas, sus archivos y su conversación solo los ven sus integrantes
+            y quienes organizan la edición.
+          </p>
+        }
+      </aside>
+    </div>
+
+    <!-- Los archivos y la conversación del equipo: solo para quien entra en su espacio. -->
+    @if (espacio()) {
+      <app-archivos-equipo class="archivos-equipo" [equipoId]="equipo.id"
+                           [puedeModerar]="auth.puedeEn('organizacion.moderar', workshopId())" />
+      <app-conversacion class="conversacion-equipo" [workshopId]="workshopId()" [equipoId]="equipo.id"
+                        titulo="Conversación del equipo" bajada="Solo la leen sus integrantes y quienes organizan la edición."
+                        [puedeEscribir]="true"
+                        [puedeModerar]="auth.puedeEn('organizacion.moderar', workshopId())" />
+    }
+  }
+</div>

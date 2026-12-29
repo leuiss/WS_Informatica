@@ -1,0 +1,78 @@
+<div class="ws-contenedor pagina">
+  <div class="cabecera">
+    <h2 class="cabecera__titulo ws-titulo-pagina">Inscripciones a workshops</h2>
+    <span class="resumen">
+      {{ total() }} {{ total() === 1 ? 'Inscripción' : 'Inscripciones en total' }}
+      · {{ totalEdiciones() }} {{ totalEdiciones() === 1 ? 'edición' : 'ediciones' }}
+    </span>
+
+    <div class="cabecera__herramientas">
+      <label class="buscador ws-campo ws-campo--buscador">
+        <mat-icon>search</mat-icon>
+        <input type="search" placeholder="Buscar" aria-label="Buscar por nombre y apellido"
+               [value]="busqueda()" (input)="buscar($event)" />
+      </label>
+      <button mat-flat-button color="primary" type="button" (click)="exportar()"
+              [disabled]="!encontradas()">
+        Exportar
+      </button>
+    </div>
+  </div>
+
+  <div class="ediciones">
+    @for (edicion of ediciones(); track edicion.id) {
+      @let abierta = !plegadas().has(edicion.id);
+      <app-acordeon [nombre]="edicion.nombre" [total]="edicion.total"
+                    [etiqueta]="edicion.total === 1 ? 'inscrito' : 'inscritos'"
+                            [abierta]="abierta" (alternar)="alternar(edicion.id)">
+        @if (abierta) {
+          <!-- En pantallas estrechas la tabla se desliza de lado aquí dentro, sin ensanchar la página. -->
+          <div class="tabla-envoltorio">
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>Nombre y Apellido</th>
+                <th>Edad</th>
+                <th>Género</th>
+                <th>Ocupación</th>
+                <th>Fecha de inscripción</th>
+                @if (puedeEliminar()) {
+                  <th class="tabla__acciones"><span class="oculto">Eliminar</span></th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (fila of edicion.filas; track fila.inscripcion.id) {
+                <tr>
+                  <td class="tabla__nombre">{{ fila.inscripcion.nombreApellido }}</td>
+                  <td>{{ fila.inscripcion.edad }} años</td>
+                  <td>{{ fila.inscripcion.genero }}</td>
+                  <td class="tabla__ocupacion">{{ ocupaciones[fila.inscripcion.ocupacion] }}</td>
+                  <td>{{ fila.fecha }} <span class="tabla__hora">{{ fila.hora }}</span></td>
+                  @if (puedeEliminar()) {
+                    <td class="tabla__acciones">
+                      <button mat-icon-button type="button" class="borrar" (click)="quitar(edicion.nombre, fila.inscripcion)"
+                              [disabled]="borrador.guardando()" matTooltip="Eliminar al guardar"
+                              [attr.aria-label]="'Eliminar la inscripción de ' + fila.inscripcion.nombreApellido">
+                        <mat-icon svgIcon="papelera" />
+                      </button>
+                    </td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+          </div>
+        }
+      </app-acordeon>
+    } @empty {
+      @if (cargando()) {
+        <p class="vacio">Cargando inscripciones…</p>
+      } @else if (busqueda().trim()) {
+        <aside class="ws-nota sin-resultados">Ninguna inscripción coincide con «{{ busqueda().trim() }}»</aside>
+      } @else {
+        <aside class="ws-nota sin-resultados">Todavía no hay inscripciones en ninguna edición</aside>
+      }
+    }
+  </div>
+</div>

@@ -1,0 +1,100 @@
+@if (inscrito()) {
+  <div #aviso class="aviso" [style.height.px]="altoAviso()" tabindex="-1">
+    <button mat-icon-button type="button" class="inscripcion__cerrar" mat-dialog-close aria-label="Cerrar">
+      <mat-icon>close</mat-icon>
+    </button>
+    <span class="aviso__icono" aria-hidden="true"><mat-icon svgIcon="portapapeles" /></span>
+    <h3 class="aviso__texto" [id]="tituloId">
+      Te has inscrito correctamente<br>en este taller
+    </h3>
+  </div>
+} @else {
+  <div class="inscripcion">
+    <div class="boleto">
+      <span class="boleto__etiqueta">Entrada liberada</span>
+      <span class="boleto__fecha">
+        @if (boleto; as fecha) {
+          <span class="boleto__dia">{{ fecha.dia }}</span>
+          <span class="boleto__mes">{{ fecha.mes }} {{ fecha.anio }}</span>
+          <span class="boleto__hora">{{ fecha.hora }} h</span>
+        } @else {
+          <span class="boleto__mes boleto__mes--pendiente">Fecha por definir</span>
+        }
+      </span>
+      <span class="boleto__lugar">{{ datos.lugar ?? 'Lugar por definir' }}</span>
+    </div>
+
+    <form class="formulario" [formGroup]="formulario" (ngSubmit)="enviar()">
+      <button mat-icon-button type="button" class="inscripcion__cerrar" mat-dialog-close aria-label="Cerrar">
+        <mat-icon>close</mat-icon>
+      </button>
+
+      <h3 class="formulario__titulo" [id]="tituloId">
+        <span class="formulario__antetitulo">Inscripción al taller</span>
+        {{ datos.titulo }}
+      </h3>
+
+      <input class="ws-campo" formControlName="nombre" placeholder="Nombre y Apellido"
+             aria-label="Nombre y apellido" autocomplete="name" required
+             [attr.maxlength]="maximos.nombreApellido" />
+
+      <div class="formulario__fila">
+        <mat-select class="ws-campo ws-campo--lista" formControlName="genero" placeholder="Género"
+                    aria-label="Género" required>
+          @for (genero of generos; track genero) {
+            <mat-option [value]="genero">{{ genero }}</mat-option>
+          }
+        </mat-select>
+        <input class="ws-campo" type="text" inputmode="numeric" formControlName="edad" placeholder="Edad"
+               aria-label="Edad" required [attr.maxlength]="cifrasEdad" (input)="alEscribirEdad($any($event.target))" />
+      </div>
+
+      <div class="formulario__fila formulario__fila--apilada">
+        <input class="ws-campo" type="email" formControlName="correo" placeholder="Correo electrónico"
+               aria-label="Correo electrónico" autocomplete="email" required [attr.maxlength]="maximoCorreo" />
+        <input class="ws-campo" type="tel" formControlName="fono" placeholder="WhatsApp (opcional)"
+               aria-label="WhatsApp, opcional" autocomplete="tel" [attr.maxlength]="largoFono.maximo" />
+      </div>
+
+      <div class="formulario__grupo" role="radiogroup" aria-labelledby="titulo-ocupacion-taller">
+        <span id="titulo-ocupacion-taller" class="formulario__grupo-titulo">Soy:</span>
+        <div class="formulario__perfil">
+          @for (ocupacion of ocupaciones; track ocupacion) {
+            <label class="ws-opcion">
+              <input type="radio" formControlName="ocupacion" [value]="ocupacion" /> {{ etiquetasOcupacion[ocupacion] }}
+            </label>
+          }
+        </div>
+      </div>
+
+      <div class="formulario__grupo" role="radiogroup" aria-labelledby="titulo-requisitos-taller">
+        <span id="titulo-requisitos-taller" class="formulario__grupo-titulo">Respecto a los requisitos:</span>
+        <div class="formulario__perfil formulario__perfil--apilado">
+          @for (opcion of opcionesRequisitos; track opcion.valor) {
+            <label class="ws-opcion">
+              <input type="radio" formControlName="cumpleRequisitos" [value]="opcion.valor" /> {{ opcion.etiqueta }}
+            </label>
+          }
+        </div>
+      </div>
+
+      <app-captcha />
+
+      @if (error(); as mensaje) {
+        <p class="formulario__error" role="alert">{{ mensaje }}</p>
+      } @else if (intentado() && formulario.invalid) {
+        <p class="formulario__error" role="alert">Completa todos los campos requeridos</p>
+      }
+
+      <div class="formulario__pie">
+        <p class="formulario__aviso">
+          El Correo y el WhatsApp serán útiles para informarte sobre cualquier cambio o inconveniente con el taller
+        </p>
+        <button mat-flat-button color="primary" type="submit" class="formulario__enviar"
+                [disabled]="enviando()">
+          {{ enviando() ? 'Enviando…' : 'Enviar' }}
+        </button>
+      </div>
+    </form>
+  </div>
+}

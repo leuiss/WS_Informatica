@@ -1,0 +1,145 @@
+// Barra fija con el menú y los botones. "sticky" va en el propio componente y no en el <header>
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.encabezado * { scroll-margin-top: -54px; }
+
+.encabezado {
+  background-color: var(--ws-azul-oscuro);
+  transition: background-color 0.2s ease;
+}
+
+// Cuando la página se desplaza
+.encabezado--desplazado {
+  background-color: color-mix(in srgb, var(--ws-azul) 90%, transparent);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+// Todo a la derecha: los enlaces y, tras ellos, el usuario y el lápiz
+.encabezado__interior {
+  min-height: 70px;
+  padding: 0 50px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  column-gap: 20px;
+}
+
+// Las pildoras con los enlaces a las otras páginas
+.navegacion {
+  display: flex;
+  gap: 20px; // Distancia entre los enlaces
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.navegacion a {
+  font-family: var(--ws-fuente-base);
+  font-size: 0.85rem; // Tamaño del texto dentro de los botones
+  font-weight: 600;
+  line-height: 1; // Altura de los botones verdes
+  text-decoration: none;
+  color: var(--ws-blanco);
+  padding: 7px 13px; // Altura y Anchura de los botones
+  border-radius: 12px;
+}
+
+.navegacion a:hover { background: color-mix(in srgb, var(--ws-blanco) 15%, transparent); }
+
+.navegacion a:focus-visible,
+.hamburguesa:focus-visible {
+  outline: 2px solid var(--ws-verde);
+  outline-offset: 2px;
+}
+
+// El enlace de la página actual: sin fondo, con una raya verde suave debajo,
+// tan ancha como el botón
+.navegacion a { position: relative; }
+
+.navegacion a.activo::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--ws-verde-suave);
+}
+
+.acciones { display: flex; align-items: center; gap: 8px; }
+
+
+.avatar {
+  border: none !important;
+  background: transparent !important;
+  width: 40px; height: 40px;
+}
+
+.avatar mat-icon { color: var(--ws-blanco); }
+// Con sesión, del mismo verde suave que la raya del enlace de la página actual
+.avatar--conectado mat-icon { color: var(--ws-verde-suave); }
+
+// El lápiz, sin fondo mientras el modo edición está apagado
+.boton-edicion {
+  border: none !important;
+  border-radius: 50% !important;
+  color: var(--ws-blanco);
+}
+
+// Lápiz
+.boton-edicion--activo {
+  background: var(--ws-amarillo);
+  color: var(--ws-negro-total);
+}
+
+.avatar,
+.boton-edicion { --mat-icon-button-hover-state-layer-opacity: 0; }
+
+.avatar:hover,
+.boton-edicion:not(.boton-edicion--activo):hover {
+  background: color-mix(in srgb, var(--ws-blanco) 12%, transparent) !important;
+}
+
+.hamburguesa {
+  display: none;
+  background: transparent;
+  border: 0;
+  color: var(--ws-blanco);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburguesa mat-icon { display: block; }
+
+@media (max-width: 900px) {
+  .encabezado__interior {
+    min-height: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 12px;
+    padding: 2px 16px;
+  }
+
+  .hamburguesa { display: block; order: 1; }
+  .acciones { order: 2; }
+
+  // Los botones bajan a 32 px para caber en los 36 de la barra.
+  .avatar,
+  .boton-edicion { width: 32px; height: 32px; padding: 4px; }
+
+  .avatar { --mat-icon-button-icon-size: 14.4px; }
+  .boton-edicion { --mat-icon-button-icon-size: 16.6px; }
+  .avatar, .boton-edicion { display: inline-flex; align-items: center; justify-content: center; }
+  .avatar mat-icon, .boton-edicion mat-icon { width: auto; height: auto; }
+
+  // Los enlaces no van en la barra: los abre la hamburguesa en un menú flotante
+  // (`menu-navegacion`, en styles.scss), que no empuja la página.
+  .navegacion { display: none; }
+}

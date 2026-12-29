@@ -1,0 +1,94 @@
+:host { display: block; }
+
+.postular {
+  --postular-relleno: 44px;   // Arriba y abajo del texto
+  --bajada-letra: 1.1rem;
+  --bajada-interlineado: 1.6;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 30%);
+  width: 75%;
+  margin-inline: auto;
+  overflow: hidden;
+  background: var(--ws-blanco);
+  border-radius: 12px;
+}
+
+.postular__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: var(--postular-relleno) 48px;
+}
+
+// El estado de la convocatoria, en una etiqueta pequeña.
+.postular__estado {
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--ws-verde-oscuro);
+  color: var(--ws-blanco);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.postular__titulo {
+  margin: 0;
+  max-width: 560px;
+  font-family: var(--ws-fuente-base);
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: normal;
+  transform: none;
+  color: var(--ws-negro-total);
+}
+
+.postular__bajada {
+  margin: 0;
+  max-width: 520px;
+  font-size: var(--bajada-letra);
+  line-height: var(--bajada-interlineado);
+  color: var(--ws-negro-leve);
+}
+
+.postular__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 32px 24px calc(var(--postular-relleno) + var(--bajada-letra) * var(--bajada-interlineado) / 2 - 46px / 2);
+  background-color: var(--ws-blanco);
+  background-size: 12px 12px;
+}
+
+.postular--cerrada .postular__estado { background: var(--ws-gris-tenue); }
+
+.postular__ir { padding-inline: 44px; }
+
+// Se aclara al pasar el cursor (o al llegar con el teclado), como «Ver
+// detalles del taller»; el apagado de la convocatoria cerrada, no
+a.postular__ir { transition: filter 0.2s ease; }
+
+a.postular__ir:hover,
+a.postular__ir:focus-visible { filter: brightness(1.2); }
+
+@media (prefers-reduced-motion: reduce) {
+  a.postular__ir { transition: none; }
+}
+
+.postular__alternar { background: var(--ws-rojo-oscuro) !important; color: var(--ws-blanco) !important; }
+.postular__alternar--abrir { background: var(--ws-azul) !important; }
+
+@media (max-width: 760px) {
+  .postular { width: auto; grid-template-columns: minmax(0, 1fr); }
+  .postular__texto { padding: 28px 24px; }
+  .postular__bajada { font-size: 1rem; }
+  .postular__panel {
+    justify-content: center;
+    padding: 32px 24px;
+  }
+}

@@ -1,0 +1,507 @@
+:host { overflow-wrap: anywhere; }
+
+// La separación entre bloques es solo el relleno de arriba de cada uno ".ws-seccion" en "styles.scss"
+.ws-seccion:not(:last-child) { padding-bottom: 0; }
+
+// El primer bloque (expositores), un 20 % más cerca de la cabecera que el resto.
+.ws-contenedor > .ws-seccion:first-child { padding-top: calc(115px * 0.8); }
+
+// El dato de cada título (cuántas exposiciones o talleres, la fecha del
+// cronograma), en una insignia gris: más ligero y más pequeño que el título.
+// La letra mide 0,525 em del título (y con ella, en proporción, el relleno y el
+// icono). El margen suma otro espacio igual al que ya hay antes de ella (~0,29
+// em del título = 0,56 em del dato), así queda al doble de separación.
+.titulo__dato {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  margin-left: 0.56em;
+  padding: 0.25em 0.8em;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ws-gris-tenue) 35%, transparent);
+  color: var(--ws-negro-leve);
+  font-size: 0.525em;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+// El calendario de la fecha, del alto de la letra.
+.titulo__icono { width: 1.1em; height: 1.1em; font-size: 1.1em; }
+
+// Selector de la cuenta asignada
+.asignacion {
+  display: block;
+  width: 100%;
+  font-size: 0.78rem;
+  text-align: left;
+  color: var(--ws-negro-leve);
+}
+
+// El desplegable, el del modo edición "ws-campo--edicion" en "styles.scss"
+.asignacion .ws-campo { width: 100%; margin-top: 4px; }
+
+// Avisos de "todavía no ha expositores, talleres o cronogramas" y de "edición no encontrada"
+.vacio { text-align: center; color: var(--ws-gris-tenue); }
+.vacio--pagina { padding: 80px 0; }
+
+.sin-edicion { text-align: center; margin: 80px auto; }
+
+// Secciones sin contenido todavía (expositores, talleres, cronograma)
+.sin-contenido {
+  width: fit-content;
+  margin: 0 auto;
+  text-align: center;
+}
+
+
+// ─── Expositores, carrusel horizontal ────────────────────────────────────────────────────────────────────────────────
+
+// Sin barra de desplazamiento: se mueve con el dedo, la rueda o las flechas
+.expositores {
+  --marco-anillo: var(--ws-blanco);
+  display: flex;
+  gap: 32px;
+  overflow-x: auto;
+  // Hueco para la sombra suave de las tarjetas, que el desplazamiento recortaría
+  padding: 24px;
+  scroll-padding-inline: 24px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.expositores::-webkit-scrollbar { display: none; }
+
+// Difuminado de los bordes: el lado que corta una tarjeta "corteAntes" / "corteDespues" en "workshop.ts"
+@property --corte-antes {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --corte-despues {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.expositores {
+  --difuminado: 55px;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    var(--ws-negro-total) var(--corte-antes),
+    var(--ws-negro-total) calc(100% - var(--corte-despues)),
+    transparent
+  );
+  transition: --corte-antes 0.2s ease, --corte-despues 0.2s ease;
+}
+
+.expositores--corte-antes { --corte-antes: var(--difuminado); }
+.expositores--corte-despues { --corte-despues: var(--difuminado); }
+
+// Sube lo mismo que el hueco de arriba de las tarjetas (`padding` de
+// `.expositores`): así quedan a la misma distancia del título que los talleres.
+.carrusel { position: relative; margin-top: -24px; }
+
+// Las flechas de desplazamiento
+.carrusel__flecha.mat-mdc-icon-button {
+  --mat-icon-button-state-layer-size: 44px;
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  translate: 0 -50%;
+  background: var(--ws-blanco);
+  color: var(--ws-negro-total);
+}
+
+.carrusel__flecha--antes { left: -64px; }
+.carrusel__flecha--despues { right: -64px; }
+
+// En un teléfono el carrusel va a todo el ancho: las flechas, sobre su borde.
+@media (max-width: 900px) {
+  .carrusel__flecha--antes { left: -22px; }
+  .carrusel__flecha--despues { right: -22px; }
+}
+
+
+.expositores > :first-child { margin-left: auto; }
+.expositores > :last-child { margin-right: auto; }
+
+// Nombre del expositor
+.expositor {
+  flex: 0 0 280px;
+  display: flex;
+  color: var(--ws-negro-total);
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+
+// Sin sombra dura: una sombra suave alrededor la separa del panel, que también es blanco
+.expositor__cara {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--ws-blanco);
+  box-shadow: var(--ws-sombra-suave);
+  border-radius: 12px;
+}
+
+// Sin efecto al pasar el ratón; con el teclado, un contorno indica la tarjeta enfocada
+.expositor--enlace:focus-visible { outline: none; }
+
+.expositor--enlace:focus-visible .expositor__cara {
+  outline: 2px solid var(--ws-azul);
+  outline-offset: 4px;
+}
+
+.expositor--edicion .expositor__cara {
+  outline: 2px dashed var(--ws-rojo-oscuro);
+  outline-offset: 4px;
+}
+
+.expositor .ws-quitar.ws-quitar--flotante { top: 10px; right: 10px; }
+
+// Con su sala en vivo abierta, la tarjeta lo anuncia sobre la franja
+.expositor__vivo {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--ws-rojo-oscuro);
+  color: var(--ws-blanco);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.expositor__vivo-punto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ws-blanco);
+  animation: vivo-latido 1.4s ease-in-out infinite;
+}
+
+@keyframes vivo-latido {
+  50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expositor__vivo-punto { animation: none; }
+}
+
+.expositor__franja {
+  height: 96px;
+  border-radius: 8px 8px 0 0;
+  background-color: var(--ws-azul);
+  background-position: 4px 5px;
+  background-size: 12px 12px;
+  transition: filter 0.2s ease;
+}
+
+// Como «Ver detalles del taller»: la franja azul se aclara para indicar que la tarjeta se abre
+.expositor--enlace:hover .expositor__franja,
+.expositor--enlace:focus-visible .expositor__franja {
+  filter: brightness(1.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expositor__franja { transition: none; }
+}
+
+.expositor__cuerpo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 22px 28px;
+}
+
+// Fotos: una, o dos lado a lado
+.expositor__fotos {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin-top: -59px;
+}
+
+.expositor__foto { flex: 0 1 100px; min-width: 0; }
+
+.expositor__nombre {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.expositor__org {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ws-azul-claro);
+}
+
+/* La charla: una raya corta negra encima, el título en negrita en su propia
+   línea y debajo su contexto, en gris oscuro. */
+.expositor__charla {
+  display: block;
+  width: 100%;
+  margin: 22px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--ws-negro-leve);
+}
+
+.expositor__charla::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 2px;
+  margin-bottom: 18px;
+  background: var(--ws-negro-total);
+}
+
+.expositor__charla-titulo {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ws-negro-total);
+}
+
+.expositor--edicion .expositor__charla { display: flex; flex-direction: column; }
+
+.expositor--edicion :is(.expositor__nombre, .expositor__charla-titulo) { font-size: calc(1.2rem * 0.75); }
+.expositor--edicion .expositor__org { font-size: calc(1rem * 0.75); }
+
+.expositor__charla-desc { --campo-lineas: 2; text-align: justify; }
+
+.expositor__charla-texto { display: block; text-align: justify; }
+
+.expositor--edicion .asignacion { margin-top: 18px; }
+
+.agregar-expositor { flex: 0 0 280px; border-radius: 12px; }
+
+@media (max-width: 640px) {
+  .expositor,
+  .agregar-expositor { flex-basis: 250px; }
+}
+
+
+// ─── Talleres: una ficha por fila ────────────────────────────────────────────────────────────────────────────────
+
+// Cada ficha es un "app-tarjeta-taller" que trae sus propios estilos; la
+// sombra suave es la misma de las tarjetas de expositores
+.talleres {
+  --escala-nombre-edicion: 0.75;
+  --taller-sombra: var(--ws-sombra-suave);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+// ─── Cronograma ──────────────────────────────────────────────────────────────────────────────────────────────────────
+
+.cronograma {
+  --col-hora: 96px;
+  --col-punto: 28px;
+  --hueco: 18px;
+  --punto: 22px;
+  --eje: 1px;
+  --separacion: 22px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--separacion);
+  max-width: 850px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cronograma__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--col-hora) var(--col-punto) minmax(0, 1fr);
+  column-gap: var(--hueco);
+  align-items: center;
+}
+
+// El eje, por tramos
+.cronograma__item::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--separacion) / -2);
+  bottom: calc(var(--separacion) / -2);
+  left: calc(var(--col-hora) + var(--hueco) + var(--col-punto) / 2 - var(--eje) / 2);
+  width: var(--eje);
+  background: var(--ws-negro-total);
+}
+
+.cronograma__item:first-child::before { top: 50%; }
+.cronograma__item:last-child::before { bottom: 50%; }
+
+// La hora, a la derecha y con las cifras del mismo ancho
+.cronograma__lado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cronograma__hora {
+  width: 100%;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ws-negro-total);
+}
+
+// El punto, sobre el eje
+.cronograma__punto {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  width: var(--punto);
+  height: var(--punto);
+  border: 1px solid var(--ws-negro-total);
+  border-radius: 50%;
+  background: var(--ws-blanco);
+}
+
+// Tarjeta de evento normal
+.cronograma__tarjeta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px;
+  border-radius: 12px;
+}
+
+.cronograma__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.cronograma__titulo {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ws-negro-total);
+}
+
+// En edición, en un área de dos líneas (`ws-campo--area`)
+.cronograma__desc {
+  --campo-lineas: 2;
+  display: block;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ws-negro-total);
+  text-wrap: pretty;
+}
+
+// Hito "cronogramas.color" en rojo
+.cronograma__item--rojo .cronograma__hora { color: var(--ws-rojo-oscuro); }
+.cronograma__item--rojo .cronograma__punto { border: 0; background: var(--ws-rojo-oscuro); }
+.cronograma__item--rojo .cronograma__titulo,
+.cronograma__item--rojo .cronograma__desc { color: var(--ws-rojo-oscuro); }
+
+// ─── Cronograma en modo edición ────────────────────────────────────────────────────────────────────────────────
+
+.cronograma__item--edicion .cronograma__tarjeta {
+  align-items: start;
+  outline: 2px dashed var(--ws-rojo-oscuro);
+  outline-offset: 4px;
+}
+
+.cronograma__item--edicion .cronograma__titulo,
+.cronograma__item--edicion .cronograma__desc { color: var(--ws-negro-total); }
+
+// Asa para arrastrar el evento a otra posición. Ocupa todo el alto de la tarjeta para que sea fácil de agarrar
+.cronograma__asa {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  color: var(--ws-gris-tenue);
+  cursor: grab;
+}
+
+.cronograma__asa:hover { color: var(--ws-negro-total); }
+
+.cronograma__item.cdk-drag-placeholder { opacity: 0.35; }
+.cronograma__item.cdk-drag-preview::before { display: none; }
+
+.cronograma__item.cdk-drag-animating,
+.cronograma.cdk-drop-list-dragging .cronograma__item:not(.cdk-drag-placeholder) {
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+// Tipo del evento
+.cronograma__colores {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+// En modo edicion
+.cronograma__color {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--ws-negro-total);
+  border-radius: 50%;
+  background: var(--ws-blanco);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.cronograma__color--rojo { background: var(--ws-rojo-oscuro); }
+
+.cronograma__color:hover { transform: scale(1.15); }
+
+// El tipo de evento elegido, rodeado por un anillo negro separado del círculo
+.cronograma__color--elegido {
+  box-shadow: 0 0 0 2px var(--ws-blanco), 0 0 0 3px var(--ws-negro-total);
+}
+
+.cronograma__color:focus-visible {
+  outline: 2px solid var(--ws-negro-total);
+  outline-offset: 5px;
+}
+
+.agregar-evento { max-width: 844px; margin: 6px 0 0; }
+
+@media (max-width: 640px) {
+  .cronograma {
+    --col-hora: 56px;
+    --col-punto: 22px;
+    --hueco: 10px;
+    --punto: 18px;
+  }
+
+  .cronograma__hora { font-size: 16px; }
+  .cronograma__tarjeta { padding: 16px; }
+  .cronograma__item--edicion { --col-hora: 72px; }
+}

@@ -1,0 +1,40 @@
+<div class="marcas">
+  @for (lado of lados; track lado) {
+    <div class="marca" [class.marca--derecha]="lado === 'derecha'">
+      <a class="marca__enlace" [href]="enlaces[lado]" target="_blank" rel="noopener noreferrer">
+        @if (logo(lado); as logo) {
+          <img class="marca__logo"
+               [src]="src(logo.url)" [alt]="texto(lado, 1) + ' ' + texto(lado, 2)" />
+        } @else {
+          <span class="marca__texto">
+            <span>{{ texto(lado, 1) }}</span>
+            <span class="marca__linea2">{{ texto(lado, 2) }}</span>
+          </span>
+        }
+      </a>
+
+      @if (editando()) {
+        <span class="marca__botones">
+          <button mat-icon-button type="button" class="ws-boton-redondo" (click)="entrada.click()"
+                  [attr.aria-label]="logo(lado) ? 'Reemplazar logo' : 'Subir logo'"
+                  [matTooltip]="(logo(lado) ? 'Reemplazar logo' : 'Subir logo')
+                    + ' · en versión clara, el fondo es oscuro · máx. ' + limiteLogo">
+            <mat-icon svgIcon="foto" />
+          </button>
+          @if (logoPropio(lado)) {
+            <button mat-icon-button type="button" class="ws-boton-redondo marca__boton--quitar"
+                    (click)="quitarLogo(lado)" matTooltip="Restaurar el logo original"
+                    aria-label="Restaurar el logo original">
+              <mat-icon>settings_backup_restore</mat-icon>
+            </button>
+          }
+          <input #entrada type="file" hidden accept="image/*" (change)="subirLogo(lado, $event)" />
+        </span>
+      }
+    </div>
+  }
+</div>
+
+@if (error()) {
+  <p class="error-logo"><mat-icon>error_outline</mat-icon> {{ error() }}</p>
+}

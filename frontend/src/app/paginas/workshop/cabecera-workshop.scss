@@ -1,0 +1,333 @@
+
+$circuito: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 40H60L80 60H140M200 40H240M180 0V20M180 240V205L160 185H120M0 150H40L55 135M240 150H215L190 125'/%3E%3Cpath stroke-width='1' d='M110 110L150 95L190 125L160 150ZM110 110L85 140M150 95L160 150'/%3E%3Cg fill='black' stroke='none'%3E%3Ccircle cx='140' cy='60' r='3'/%3E%3Ccircle cx='180' cy='20' r='3'/%3E%3Ccircle cx='120' cy='185' r='3'/%3E%3Ccircle cx='55' cy='135' r='3'/%3E%3Ccircle cx='110' cy='110' r='4'/%3E%3Ccircle cx='150' cy='95' r='4'/%3E%3Ccircle cx='190' cy='125' r='4'/%3E%3Ccircle cx='160' cy='150' r='4'/%3E%3Ccircle cx='85' cy='140' r='4'/%3E%3C/g%3E%3Ccircle cx='200' cy='40' r='4'/%3E%3C/svg%3E";
+
+:host { display: block; }
+
+.cabecera {
+  position: relative;
+  overflow: hidden;
+  background: var(--ws-portada-fondo);
+}
+
+// El difuminado va en el contenedor y el dibujo en su `::before`: en un mismo
+// elemento el `filter` se aplica antes que la máscara, y no tocaría las líneas.
+.circuitos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.6;
+  filter: blur(2px);
+}
+
+.circuitos::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, var(--ws-portada-azul), var(--ws-portada-verde));
+  --mascara: linear-gradient(
+    90deg,
+    var(--ws-negro-total),
+    color-mix(in srgb, var(--ws-negro-total) 55%, transparent) 30%,
+    color-mix(in srgb, var(--ws-negro-total) 12.5%, transparent) 60%,
+    color-mix(in srgb, var(--ws-negro-total) 50%, transparent)
+  );
+  -webkit-mask: url($circuito) 0 0 / 288px 288px repeat, var(--mascara);
+  -webkit-mask-composite: source-in;
+  mask: url($circuito) 0 0 / 288px 288px repeat, var(--mascara);
+  mask-composite: intersect;
+}
+
+.cabecera__contenido {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, calc((100% - 56px) * 43 / 95)) minmax(0, max-content);
+  justify-content: center;
+  column-gap: 56px;
+  row-gap: 36px;
+  align-items: center;
+  padding-top: 64px;
+  padding-bottom: 64px;
+  max-width: calc((100% - 2 * var(--ws-panel-base-margen-lateral) / var(--escala-cabecera, 1)) * 0.8 * var(--aumento-cabecera, 1));
+}
+
+// ─── Portada ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+.cabecera__portada { order: -1; }
+
+.cabecera__imagen {
+  --marco-borde: none;
+  --marco-radio: 20px;
+  --marco-sombra: 0 2px 10px color-mix(in srgb, var(--ws-azul) 12%, transparent);
+
+  display: block;
+}
+
+// ─── Título ──────────────────────────────────────────────────────
+
+.cabecera__titulo {
+  margin: 0 0 26px;
+  font-family: var(--ws-fuente-base);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ws-azul);
+  transform: none;
+}
+
+.cabecera__titulo-fijo {
+  display: block;
+  font-size: calc(2.5rem * 1.1);
+  font-weight: 800;
+  white-space: pre-line;
+}
+
+.cabecera__titulo-nombre {
+  display: block;
+  font-size: calc(3.1rem * 1.1);
+  font-weight: 800;
+  color: var(--ws-azul-claro);
+}
+
+app-campo-editable.cabecera__titulo-nombre { font-size: calc(3.1rem * 1.1 * 0.75); }
+
+@media (min-width: 901px) {
+  .cabecera__texto {
+    --escala-bloque: 0.850;
+    --escala-botones: 0.85;
+
+    padding-top: calc(
+      ((26px + 42px + 12px + 46px) - (24px + 46px)) * var(--escala-bloque) * var(--escala-botones)
+    );
+  }
+
+  .cabecera__bloque { zoom: var(--escala-bloque); }
+
+  .cabecera__acciones {
+    --ws-sombra:
+      calc(4px / (var(--escala-cabecera, 1) * var(--escala-bloque) * var(--escala-botones)))
+      calc(4px / (var(--escala-cabecera, 1) * var(--escala-bloque) * var(--escala-botones)))
+      0 var(--ws-negro-total);
+
+    zoom: var(--escala-botones);
+  }
+}
+
+// ─── Tarjeta de la fecha y el lugar ───────────────────────────────────────────────────────────────────────────────────
+
+.cabecera__datos {
+  display: flex;
+  max-width: 500px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--ws-blanco);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--ws-azul) 12%, transparent);
+}
+
+// El día, grande y en blanco, y el mes, en amarillo
+.cabecera__dia {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 78px;
+  padding: 12px 8px;
+  background: var(--ws-azul);
+}
+
+.cabecera__dia-numero { font-size: 1.9rem; font-weight: 800; line-height: 1; color: var(--ws-blanco); }
+
+.cabecera__dia-mes {
+  font-family: var(--ws-fuente-base);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ws-amarillo);
+}
+
+.cabecera__detalle {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: 14px 18px;
+}
+
+// La fecha completa y el lugar, cada uno con su icono
+.dato {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--ws-negro-total);
+}
+
+.dato__icono { flex: none; width: 18px; height: 18px; font-size: 18px; color: var(--ws-azul); }
+
+.dato app-campo-editable { flex: 1; min-width: 0; }
+
+// El enlace a ytb en modo edición
+.dato--enlace { flex-wrap: wrap; align-items: center; margin-top: 18px; }
+.dato__etiqueta { font-size: 0.85rem; }
+.dato .dato__enlace { flex: 1 1 240px; font-size: 0.9rem; --campo-marcador: var(--ws-gris-tenue-2); }
+
+// Edición Oculta
+.aviso-privado {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 18px 0 0;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--ws-amarillo);
+  color: var(--ws-negro-total);
+  font-family: var(--ws-fuente-base);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+// ─── Botones ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+// Los tres en una fila
+.cabecera__acciones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: max-content;
+  max-width: 100%;
+  gap: 30px;
+  padding-top: 24px;
+}
+
+.cabecera__envoltorio { position: relative; display: flex; }
+.cabecera__envoltorio > a { flex: 1; }
+
+// La onda roja que sale del botón mientras se transmite, sin borde fijo alrededor.
+.cabecera__envoltorio--en-vivo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  pointer-events: none;
+  animation: en-vivo 1.6s ease-out infinite;
+}
+
+@keyframes en-vivo {
+  from { box-shadow: 0 0 0 2px color-mix(in srgb, var(--ws-rojo-fuerte) 70%, transparent); }
+  to { box-shadow: 0 0 0 16px transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cabecera__envoltorio--en-vivo::after { animation: none; }
+}
+
+.cabecera__boton.mat-mdc-button-base {
+  --mat-button-filled-container-height: 46px;
+  --mat-button-filled-horizontal-padding: 30px;
+  --mat-button-outlined-container-height: 46px;
+  --mat-button-outlined-horizontal-padding: 30px;
+  border-radius: 12px !important;
+  font-size: 0.95rem !important;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cabecera__boton.mat-mdc-outlined-button { --mat-button-outlined-icon-offset: 0px; }
+
+.cabecera__boton mat-icon { width: 18px; height: 18px; font-size: 18px; }
+
+@media (max-width: 1279px) {
+  .cabecera__boton.mat-mdc-button-base {
+    --mat-button-filled-horizontal-padding: 19px;
+    --mat-button-outlined-horizontal-padding: 19px;
+  }
+}
+
+@media (max-width: 1149px) {
+  .cabecera__acciones { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .cabecera__inscribirse { grid-column: 1 / -1; }
+}
+
+// «Galería», «Transmisión» e «Inscribirse»: el degradado de los botones azules (styles.scss).
+$degradado-botones: var(--ws-degradado-azul);
+
+.cabecera__inscribirse.mat-mdc-unelevated-button:not(.mat-mdc-button-disabled) {
+  background: $degradado-botones !important;
+}
+
+// «Galería» y «Transmisión», como «Inscribirse»: el mismo degradado, texto
+// blanco, sin borde ni sombra, y al pasar el cursor o pulsarlos, el mismo velo
+// blanco que Material pone en un botón relleno (`mat-flat-button`).
+.cabecera__boton.mat-mdc-outlined-button {
+  --mat-button-outlined-state-layer-color: var(--ws-blanco);
+  --mat-button-outlined-ripple-color: color-mix(in srgb, var(--ws-blanco) 10%, transparent);
+  border: 0 !important;
+  background: $degradado-botones !important;
+  box-shadow: none;
+}
+
+.cabecera__boton.mat-mdc-outlined-button:not(.mat-mdc-button-disabled) { color: var(--ws-blanco) !important; }
+
+// «Transmisión» sin enlace, apagada como «Inscribirse» con las inscripciones cerradas.
+.cabecera__boton.mat-mdc-outlined-button.mat-mdc-button-disabled {
+  background: var(--ws-gris-tenue) !important;
+  color: var(--ws-blanco) !important;
+}
+
+// «Transmisión» en vivo: rojo con el texto blanco, dentro de su onda roja. Sin
+// enlace sigue desactivado, en blanco: no lleva a ninguna parte.
+.cabecera__envoltorio--en-vivo .cabecera__boton.mat-mdc-outlined-button:not(.mat-mdc-button-disabled) {
+  background: var(--ws-rojo-oscuro) !important;
+  color: var(--ws-blanco) !important;
+}
+
+.cabecera__alternar {
+  grid-column: -2 / -1;
+  background: var(--ws-rojo-oscuro) !important;
+  color: var(--ws-blanco) !important;
+}
+
+// «Abrir Postulaciones» y «Abrir Inscripciones»
+.cabecera__alternar--abrir { background: var(--ws-verde-oscuro) !important; }
+
+// El de las postulaciones, bajo «Galería»
+.cabecera__alternar.cabecera__alternar--postulaciones { grid-column: 1; }
+
+// «Activar En Vivo»; activo, «Desactivar En Vivo» en rojo
+.cabecera__en-vivo {
+  grid-column: 2;
+  background: var(--ws-verde-oscuro) !important;
+  color: var(--ws-blanco) !important;
+}
+
+.cabecera__en-vivo--activo { background: var(--ws-rojo-oscuro) !important; }
+
+@media (max-width: 1149px) {
+  .cabecera__alternar,
+  .cabecera__alternar.cabecera__alternar--postulaciones,
+  .cabecera__en-vivo { grid-column: 1 / -1; }
+}
+
+// ─── Pantallas estrechas ──────────────────────────────────────────────────────────────────────────────────────────────
+
+@media (max-width: 900px) {
+  .cabecera__contenido {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 40px;
+    padding-bottom: 48px;
+    max-width: calc(100% - 2 * var(--ws-panel-base-margen-lateral));
+  }
+
+  .cabecera__titulo-fijo { font-size: calc(2rem * 1.1); }
+  .cabecera__titulo-nombre { font-size: calc(2.4rem * 1.1); }
+  .cabecera__datos { max-width: none; }
+}
+
+@media (max-width: 600px) {
+  .cabecera__acciones { grid-template-columns: minmax(0, 1fr); width: 100%; }
+}

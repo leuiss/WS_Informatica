@@ -1,0 +1,98 @@
+:host { display: block; }
+
+.barras {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barra {
+  display: grid;
+  grid-template-columns: minmax(120px, 34%) minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  border-radius: 6px;
+  padding: 2px 0;
+}
+
+.barra:hover .barra__relleno:not(.barra__relleno--cero) { background: var(--ws-azul); }
+
+.barra__nombre { display: grid; min-width: 0; line-height: 1.25; }
+
+.barra__etiqueta {
+  overflow: hidden;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ws-negro-leve);
+}
+
+.barra__detalle {
+  overflow: hidden;
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ws-gris-tenue-2);
+}
+
+.barra__pista {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 18px;
+  padding-right: 3.5rem;
+}
+
+.barra__relleno {
+  flex: none;
+  height: 14px;
+  border-radius: 0 4px 4px 0;
+  background: var(--ws-azul-claro);
+  transition: width 0.35s ease-out, background-color 0.15s;
+}
+
+.barra__relleno--cero {
+  width: 2px !important;
+  background: var(--ws-gris-tenue);
+}
+
+.barra__valor {
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ws-negro-total);
+}
+
+.vacio {
+  margin: 0;
+  padding: 26px 0;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--ws-gris-tenue-2);
+}
+
+.ver-todas {
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--ws-fuente-base);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ws-azul-claro);
+  cursor: pointer;
+}
+
+.ver-todas:hover { text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .barra__relleno { transition: none; }
+}
+
+@media (max-width: 600px) {
+  .barra { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}

@@ -1,0 +1,41 @@
+<footer class="pie">
+  <div class="pie__interior">
+
+    <!-- ── Contacto ───────────────────────────────────────────────── -->
+    <section>
+      <h4>{{ texto('pie.contacto.titulo') }}</h4>
+      @for (linea of lineasContacto; track linea.n) {
+        <p class="pie__dato">
+          <mat-icon class="pie__icono" [svgIcon]="linea.icono" aria-hidden="true" />
+          {{ texto('pie.contacto.linea' + linea.n) }}
+        </p>
+      }
+    </section>
+
+    <!-- ── Redes ──────────────────────────────────────────────────── -->
+    <section>
+      <h4>{{ texto('pie.redes.titulo') }}</h4>
+      @for (red of redes(); track $index) {
+        <p>
+          <a class="pie__red" [href]="red.url" target="_blank" rel="noopener">
+            <mat-icon class="pie__icono" [svgIcon]="iconoDe(red.url)" aria-hidden="true" />
+            {{ red.nombre }}
+          </a>
+        </p>
+      }
+    </section>
+
+    <!-- ── Workshop ───────────────────────────────────────────────── -->
+    <section>
+      <h4>{{ texto('pie.workshop.titulo') }}</h4>
+      @for (n of lineasWorkshop; track n) {
+        <p>{{ texto('pie.workshop.linea' + n) }}</p>
+      }
+    </section>
+
+  </div>
+
+  <div class="pie__legal">
+    <span>© {{ anio }} - {{ texto('pie.legal') }}</span>
+  </div>
+</footer>

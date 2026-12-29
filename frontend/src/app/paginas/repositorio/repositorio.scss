@@ -1,0 +1,141 @@
+.pagina { padding: var(--ws-espacio-titulo) 24px 64px; }
+
+.herramientas,
+.ediciones { width: 75%; margin-inline: auto; }
+
+// ─── Herramientas ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+.herramientas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 50px;
+}
+
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+
+// El resumen de todo el repositorio, en pequeño junto a los filtros
+.resumen { margin: 0; font-size: 1rem; white-space: nowrap; color: var(--ws-negro-leve); }
+
+// Píldoras filtro
+.filtro {
+  padding: 5px 12px;
+  border: 1px solid var(--ws-gris-tenue);
+  border-radius: 12px;
+  background: var(--ws-blanco);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ws-gris-tenue-2);
+  cursor: pointer;
+}
+
+.filtro:hover:not(.filtro--activo) { background: color-mix(in srgb, var(--ws-gris-tenue) 35%, transparent); }
+.filtro:focus-visible { outline: 2px solid var(--ws-azul-claro); outline-offset: 2px; }
+
+.filtro--activo {
+  background: var(--ws-azul);
+  color: var(--ws-blanco);
+  border: none;
+}
+
+.buscador {
+  flex: 1 1 120px;
+  max-width: 240px;
+  margin-left: auto;
+}
+
+// ─── Acordeón "app-acordeon" ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+.ediciones { display: grid; gap: 20px; }
+
+.lista { display: grid; }
+
+// Cada fila
+.documento {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  min-height: 80px;
+  padding: 15px 22px;
+}
+
+// El icono del tipo de archivo sin recuadro, del tamaño de la columna
+.documento__icono {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.documento__icono mat-icon {
+  width: 44px;
+  height: 44px;
+  font-size: 44px;
+  color: var(--ws-gris-tenue-2);
+}
+
+.documento__info { display: grid; gap: 4px; min-width: 0; }
+.documento__titulo { font-size: 1.05rem; font-weight: 600; line-height: 1.3; color: var(--ws-negro-leve); }
+.documento__detalle { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; min-width: 0; }
+// Un nombre de archivo largo no tiene espacios donde partir: sin esto se saldría de su fila
+.documento__archivo { min-width: 0; font-size: 0.9rem; color: var(--ws-negro-leve); overflow-wrap: anywhere; }
+
+// Píldoras de etiqueta (taller/expo)
+.etiqueta {
+  flex: none;
+  padding: 0 8px;
+  border: 1px solid var(--ws-azul);
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ws-azul);
+}
+
+.etiqueta--taller { border-color: var(--ws-rojo-oscuro); color: var(--ws-rojo-oscuro); }
+
+.documento__acciones { display: flex; align-items: center; gap: 14px; }
+
+.peso {
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ws-gris-tenue-2);
+}
+
+// Icono "Descargar"
+.descargar.mat-mdc-icon-button {
+  --mat-icon-button-state-layer-size: 38px;
+  --mat-icon-button-icon-size: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--ws-negro-total);
+}
+
+.descargar mat-icon { width: 20px; height: 20px; }
+
+.borrar mat-icon { width: 26px; height: 26px; }
+
+// Sin documentos
+.vacio { text-align: center; color: var(--ws-gris-tenue); padding: 40px 0; }
+.sin-documentos { text-align: center; margin: 40px auto; }
+
+// ─── Pantallas estrechas ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+@media (max-width: 640px) {
+  // A todo el ancho, como `/admin/postulaciones`: al 75 % el acordeón quedaba en unos 240 px.
+  .herramientas,
+  .ediciones { width: auto; }
+  .resumen { white-space: normal; }
+  .buscador { flex-basis: 100%; max-width: none; margin-left: 0; }
+  // A los 16 px del encabezado del acordeón en un teléfono.
+  .documento { grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding-inline: 16px; }
+  // Las acciones pasan a la fila de abajo, alineadas a la derecha.
+  .documento__acciones { grid-column: 1 / -1; justify-content: flex-end; }
+}

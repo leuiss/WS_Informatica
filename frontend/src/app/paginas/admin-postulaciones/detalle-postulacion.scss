@@ -1,0 +1,61 @@
+.titulo { text-align: center; }
+
+.contenido { padding-top: 8px; }
+
+// Edición a la que se postuló y en qué punto está la revisión
+.destino {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 20px;
+  font-size: 0.95rem;
+  color: var(--ws-negro-leve);
+}
+
+.destino mat-icon { font-size: 20px; width: 20px; height: 20px; color: var(--ws-negro-leve); }
+
+// Píldora con el estado, como en el listado
+.insignia {
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 2px 12px;
+}
+
+.insignia--pendiente { background: var(--ws-negro-leve); color: var(--ws-blanco);}
+.insignia--aceptada { background: var(--ws-verde); color: var(--ws-blanco); }
+.insignia--rechazada { background: var(--ws-rojo-oscuro); color: var(--ws-blanco); }
+
+// Dos columnas, como el formulario público
+.formulario {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px 18px;
+}
+
+.ancho-completo { grid-column: 1 / -1; }
+
+.campo { display: block; }
+.campo .ws-campo { width: 100%; }
+.campo--resumen { --campo-lineas: 6; }
+.campo--requisitos { --campo-lineas: 3; }
+
+.acciones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 24px 20px;
+}
+
+.acciones__decision { display: flex; gap: 12px; }
+
+.aceptar { background: var(--ws-azul) !important; color: var(--ws-blanco) !important; }
+.rechazar { background: var(--ws-rojo-oscuro) !important; color: var(--ws-blanco) !important; }
+
+@media (max-width: 640px) {
+  .formulario { grid-template-columns: 1fr; }
+  .acciones { flex-direction: column-reverse; align-items: stretch; }
+  .acciones__decision button { flex: 1; }
+}

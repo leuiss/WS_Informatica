@@ -1,0 +1,129 @@
+@if (estado.panelVisible()) {
+  @let sala = estado.sala()!;
+  <section class="sala" aria-labelledby="titulo-sala">
+    <div class="sala__cabecera">
+      <h3 id="titulo-sala" class="sala__titulo">
+        Preguntas del público
+        <span class="sala__estado" [class.sala__estado--abierta]="sala.salaAbierta">
+          @if (sala.salaAbierta) {
+            <span class="sala__punto" aria-hidden="true"></span>
+          }
+          {{ sala.salaAbierta ? 'En vivo' : 'Cerradas' }}
+        </span>
+      </h3>
+
+      @if (estado.puedeModerar()) {
+        <button mat-flat-button type="button" [color]="sala.salaAbierta ? undefined : 'primary'"
+                [class.boton-cerrar]="sala.salaAbierta"
+                (click)="estado.alternarSala()" [disabled]="estado.cambiandoSala()">
+          <mat-icon>{{ sala.salaAbierta ? 'lock' : 'live_tv' }}</mat-icon>
+          {{ sala.salaAbierta ? 'Cerrar sala' : 'Abrir sala' }}
+        </button>
+      }
+    </div>
+
+    <!-- Lo que se lee: las preguntas, en orden cronológico. -->
+    <div class="zona zona--lista">
+      <h4 class="zona__titulo">
+        Preguntas realizadas <span class="zona__cuenta">({{ preguntasVisibles() }})</span>
+      </h4>
+      @if (sala.preguntas.length) {
+        <ol #lista class="preguntas" [attr.aria-label]="'Preguntas: ' + preguntasVisibles()"
+            (scroll)="alDesplazar(lista)">
+          @for (pregunta of sala.preguntas; track pregunta.id) {
+            <li class="pregunta" [class.pregunta--oculta]="pregunta.estado === 'oculta'">
+              <div class="pregunta__cabecera">
+                <strong class="pregunta__autor">{{ pregunta.nombre || 'Anónimo' }}</strong>
+                <small class="pregunta__hora">{{ hora(pregunta) }}</small>
+                <!-- Quien modera lo ve en el botón «Respondida»; el público, aquí. -->
+                @if (pregunta.estado === 'respondida' && !estado.puedeModerar()) {
+                  <span class="pregunta__marca"><mat-icon aria-hidden="true">check_circle</mat-icon> Respondida</span>
+                } @else if (pregunta.estado === 'oculta') {
+                  <span class="pregunta__marca pregunta__marca--oculta">
+                    <mat-icon aria-hidden="true">visibility_off</mat-icon> Oculta al público
+                  </span>
+                }
+              </div>
+              <p class="pregunta__texto">{{ pregunta.texto }}</p>
+
+              @if (estado.puedeModerar()) {
+                <div class="pregunta__acciones">
+                  <button mat-stroked-button type="button" class="boton-blanco"
+                          [class.boton-respondida]="pregunta.estado === 'respondida'"
+                          [attr.aria-pressed]="pregunta.estado === 'respondida'"
+                          [matTooltip]="pregunta.estado === 'respondida' ? 'Quitar la marca de respondida' : 'Marcar como respondida'"
+                          (click)="alternarRespondida(pregunta)"
+                          [disabled]="estado.moderando().has(pregunta.id) || pregunta.estado === 'oculta'">
+                    <mat-icon>check_circle</mat-icon> Respondida
+                  </button>
+                  <button mat-stroked-button type="button" class="boton-blanco"
+                          (click)="alternarOculta(pregunta)" [disabled]="estado.moderando().has(pregunta.id)">
+                    <mat-icon>{{ pregunta.estado === 'oculta' ? 'visibility' : 'visibility_off' }}</mat-icon>
+                    {{ pregunta.estado === 'oculta' ? 'Mostrar' : 'Ocultar' }}
+                  </button>
+                </div>
+              }
+            </li>
+          }
+        </ol>
+      } @else {
+        <!-- El mismo aviso que los bloques vacíos del taller y de los documentos (`.ws-aviso`). -->
+        <p class="ws-aviso">
+          {{ sala.salaAbierta ? 'Todavía no hay preguntas: ¡sé la primera persona en preguntar!' : 'No se hicieron preguntas durante la exposición' }}
+        </p>
+      }
+    </div>
+
+    @if (sala.salaAbierta) {
+      <!-- Lo que se escribe: el formulario, en la franja gris del pie del panel. -->
+      <div class="zona zona--escribir">
+        <div class="zona__fila">
+          <h4 class="zona__titulo">Haz tu pregunta</h4>
+          @if (sala.preguntasRestantes > 0) {
+            <span class="restantes">
+              Te {{ sala.preguntasRestantes === 1 ? 'queda' : 'quedan' }}
+              <strong>{{ sala.preguntasRestantes }}</strong>
+              {{ sala.preguntasRestantes === 1 ? 'pregunta' : 'preguntas' }}
+            </span>
+          }
+        </div>
+
+        @if (sala.preguntasRestantes > 0) {
+          <form class="formulario" [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+            @let texto = formulario.controls.texto;
+            <div class="campo">
+              <textarea class="ws-campo ws-campo--area" formControlName="texto"
+                        placeholder="Escribe tu pregunta para la exposición" aria-label="Tu pregunta"
+                        [maxlength]="maximos.texto"></textarea>
+              <!-- Sin contador a la vista: el límite lo pone el propio campo (`maxlength`). -->
+              @if (texto.invalid && texto.touched) {
+                <small class="campo__pie"><span class="ws-campo__error">Escribe tu pregunta</span></small>
+              }
+            </div>
+
+            <div class="formulario__fila">
+              <input class="ws-campo formulario__nombre" formControlName="nombre" placeholder="Tu nombre (opcional)"
+                     aria-label="Tu nombre, opcional" [maxlength]="maximos.nombre" />
+              <button mat-flat-button color="primary" type="submit" class="formulario__enviar" [disabled]="enviando()">
+                <mat-icon>send</mat-icon> {{ enviando() ? 'Enviando…' : 'Enviar' }}
+              </button>
+            </div>
+
+            <!-- También la usa la estrella de la tarjeta. -->
+            <app-captcha />
+
+            @if (error(); as mensaje) {
+              <p class="ws-campo__error" role="alert">{{ mensaje }}</p>
+            }
+          </form>
+        } @else {
+          <p class="caja caja--blanca">Ya enviaste las {{ maximoPorPersona }} preguntas que admite cada persona en esta exposición.</p>
+          <!-- La estrella de la tarjeta también pide la verificación. -->
+          @if (!sala.miEstrella) {
+            <app-captcha />
+          }
+        }
+      </div>
+    }
+  </section>
+}

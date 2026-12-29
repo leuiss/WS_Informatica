@@ -1,0 +1,35 @@
+<article class="postular" [class.postular--cerrada]="!abiertas()"
+         aria-labelledby="titulo-postular">
+  <div class="postular__texto">
+    <span class="postular__estado">
+      {{ abiertas() ? 'Convocatoria abierta' : 'Convocatoria cerrada' }}
+    </span>
+    <h2 id="titulo-postular" class="postular__titulo">
+      ¿Quieres ser expositor o tallerista en el {{ nombre() }}?
+    </h2>
+    <p class="postular__bajada">
+      Envía tu propuesta explicándonos a detalle el conocimiento que deseas compartir y la modalidad del mismo
+    </p>
+  </div>
+
+  <div class="postular__panel">
+    @if (abiertas()) {
+      <a class="postular__ir ws-boton-azul" routerLink="/postulacion">
+        Postular
+      </a>
+    } @else {
+      <span class="postular__ir ws-boton-azul ws-boton-azul--apagado"
+            aria-disabled="true" tabindex="0"
+            matTooltip="Las postulaciones están cerradas">
+        Postular
+      </span>
+    }
+    @if (puedeAlternarPostulaciones()) {
+      <button mat-flat-button type="button" class="postular__alternar"
+              [class.postular__alternar--abrir]="!abiertas()"
+              (click)="alternarPostulaciones()">
+        {{ abiertas() ? 'Cerrar Postulaciones' : 'Abrir Postulaciones' }}
+      </button>
+    }
+  </div>
+</article>

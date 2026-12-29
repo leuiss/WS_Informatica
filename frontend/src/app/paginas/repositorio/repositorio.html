@@ -1,0 +1,84 @@
+<app-encabezado-2 titulo="Repositorio Digital" />
+
+<!-- Lo demás, sin panel base: directamente sobre el fondo -->
+<div class="ws-contenedor pagina">
+  <div class="herramientas">
+    <div class="filtros" role="group" aria-label="Filtrar por tipo de actividad">
+      @for (opcion of filtros; track opcion.valor) {
+        <button type="button" class="filtro" [class.filtro--activo]="filtro() === opcion.valor"
+                [attr.aria-pressed]="filtro() === opcion.valor" (click)="filtrar(opcion.valor)">
+          {{ opcion.etiqueta }}
+        </button>
+      }
+    </div>
+
+    <p class="resumen">
+      {{ documentos().length }} {{ documentos().length === 1 ? 'archivo' : 'archivos' }} en total
+      · {{ pesoTotal() }}
+      · {{ totalEdiciones() }} {{ totalEdiciones() === 1 ? 'edición' : 'ediciones' }}
+    </p>
+    <label class="buscador ws-campo ws-campo--buscador">
+      <mat-icon>search</mat-icon>
+      <input type="search" placeholder="Buscar" aria-label="Buscar por charla, taller o archivo"
+             [value]="busqueda()" (input)="buscar($event)" />
+    </label>
+  </div>
+
+  <!-- Los archivos, agrupados por su edición: cada una, un acordeón con forma de carpeta -->
+  <div class="ediciones">
+    @for (grupo of grupos(); track grupo.id) {
+      @let abierta = !plegadas().has(grupo.id);
+      <app-acordeon [nombre]="grupo.nombre" [total]="grupo.archivos.length"
+                            [etiqueta]="grupo.archivos.length === 1 ? 'archivo' : 'archivos'"
+                            [abierta]="abierta" (alternar)="alternar(grupo.id)">
+        @if (abierta) {
+          <div class="lista">
+            @for (documento of grupo.archivos; track documento.id) {
+              @let origen = documento.origen;
+              <article class="documento">
+                <span class="documento__icono" aria-hidden="true">
+                  <mat-icon>{{ iconoDe(documento.extension) }}</mat-icon>
+                </span>
+                <div class="documento__info">
+                  <span class="documento__titulo">{{ tituloDe(documento) }}</span>
+                  <span class="documento__detalle">
+                    @if (origen.tipo) {
+                      <span class="etiqueta" [class.etiqueta--taller]="origen.tipo === 'taller'">
+                        {{ origen.tipo === 'taller' ? 'Taller' : 'Exposición' }}
+                      </span>
+                    }
+                    <span class="documento__archivo">{{ documento.nombre }}.{{ documento.extension }}</span>
+                  </span>
+                </div>
+
+                <div class="documento__acciones">
+                  <span class="peso">{{ textoDePeso(documento.pesoBytes) }}</span>
+                  <a mat-icon-button class="descargar"
+                     [appDescargaArchivo]="documento" [protegida]="protegido(documento)"
+                     download matTooltip="Descargar"
+                     [attr.aria-label]="'Descargar ' + documento.nombre + '.' + documento.extension">
+                    <mat-icon svgIcon="descarga" />
+                  </a>
+                  @if (puedeEliminar(documento)) {
+                    <button mat-icon-button type="button" class="borrar"
+                            (click)="quitar(documento)" aria-label="Eliminar">
+                      <mat-icon svgIcon="papelera" />
+                    </button>
+                  }
+                </div>
+              </article>
+            }
+          </div>
+        }
+      </app-acordeon>
+    } @empty {
+      @if (repositorio.cargando()) {
+        <p class="vacio">Cargando documentos…</p>
+      } @else if (documentos().length) {
+        <aside class="ws-nota sin-documentos">Ningún archivo coincide con la búsqueda / filtro</aside>
+      } @else {
+        <aside class="ws-nota sin-documentos">No hay archivos</aside>
+      }
+    }
+  </div>
+</div>

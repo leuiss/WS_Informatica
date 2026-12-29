@@ -1,0 +1,63 @@
+<section class="archivos" aria-labelledby="titulo-archivos-equipo">
+  <header class="archivos__cabecera">
+    <div>
+      <h3 id="titulo-archivos-equipo" class="archivos__titulo">
+        Archivos del equipo
+        @if (archivos(); as lista) { <small>{{ lista.length }}/{{ maximo }}</small> }
+      </h3>
+      <p class="archivos__bajada">
+        Solo los ven sus integrantes y quienes organizan la edición. Se suben y se borran al momento.
+      </p>
+    </div>
+
+    <input #selector type="file" multiple hidden [accept]="aceptar" (change)="elegir(selector)" />
+    <button mat-flat-button color="primary" type="button" (click)="selector.click()"
+            [disabled]="subiendo() !== null || lleno() || archivos() === null"
+            [matTooltip]="lleno() ? 'El equipo ya tiene ' + maximo + ' archivos, el máximo: borra alguno antes de subir otro.' : ''">
+      <mat-icon>add</mat-icon> {{ subiendo() !== null ? 'Subiendo…' : 'Subir archivos' }}
+    </button>
+  </header>
+
+  @if (subiendo(); as nombre) {
+    <p class="estado" role="status">Subiendo «{{ nombre }}»…</p>
+  }
+  @for (aviso of avisos(); track $index) {
+    <p class="aviso" role="alert">{{ aviso }}</p>
+  }
+  @if (error()) {
+    <p class="aviso" role="alert">{{ error() }}</p>
+  }
+
+  @if (archivos(); as lista) {
+    <ul class="lista">
+      @for (archivo of lista; track archivo.id) {
+        <li class="archivo">
+          <span class="archivo__icono" aria-hidden="true"><mat-icon>{{ iconoDe(archivo.extension) }}</mat-icon></span>
+          <div class="archivo__info">
+            <span class="archivo__nombre">{{ archivo.nombre }}.{{ archivo.extension }}</span>
+            <span class="archivo__detalle">
+              {{ textoDePeso(archivo.pesoBytes) }} · {{ archivo.subidoPor?.nombreApellido ?? 'Cuenta eliminada' }} · {{ fecha(archivo) }}
+            </span>
+          </div>
+          <div class="archivo__acciones">
+            <button mat-icon-button type="button" (click)="descargar(archivo)" [disabled]="enCamino().has(archivo.id)"
+                    matTooltip="Descargar" [attr.aria-label]="'Descargar ' + archivo.nombre + '.' + archivo.extension">
+              <mat-icon svgIcon="descarga" />
+            </button>
+            @if (puedeBorrar(archivo)) {
+              <button mat-icon-button type="button" class="borrar" (click)="borrar(archivo)"
+                      [disabled]="enCamino().has(archivo.id)" matTooltip="Borrar"
+                      [attr.aria-label]="'Borrar ' + archivo.nombre + '.' + archivo.extension">
+                <mat-icon svgIcon="papelera" />
+              </button>
+            }
+          </div>
+        </li>
+      } @empty {
+        <li class="vacio">Todavía no hay archivos: súbelos aquí para compartirlos con el equipo.</li>
+      }
+    </ul>
+  } @else if (!error()) {
+    <p class="vacio">Cargando los archivos…</p>
+  }
+</section>

@@ -1,0 +1,91 @@
+<div class="ws-contenedor pagina">
+  <header class="cabecera">
+    <h2 class="cabecera__titulo ws-titulo-pagina">Postulaciones a workshops</h2>
+  </header>
+
+  <div class="herramientas">
+    <div class="filtros" role="group" aria-label="Filtrar por modalidad">
+      @for (opcion of filtros; track opcion.valor) {
+        <button type="button" class="filtro-tipo" [class.filtro-tipo--activo]="filtroModalidad() === opcion.valor"
+                [attr.aria-pressed]="filtroModalidad() === opcion.valor" (click)="filtrar(opcion.valor)">
+          {{ opcion.etiqueta }}
+        </button>
+      }
+    </div>
+
+    <p class="resumen">
+      {{ total() }} {{ total() === 1 ? 'postulación' : 'postulaciones en total' }}
+      · {{ totalEdiciones() }} {{ totalEdiciones() === 1 ? 'edición' : 'ediciones' }}
+    </p>
+
+    <div class="herramientas__derecha">
+      <label class="buscador ws-campo ws-campo--buscador">
+        <mat-icon>search</mat-icon>
+        <input type="search" placeholder="Buscar" aria-label="Buscar por nombre, organización o título"
+               [value]="busqueda()" (input)="buscar($event)" />
+      </label>
+
+      <mat-select class="filtro ws-campo ws-campo--lista" placeholder="Estado" aria-label="Estado"
+                  [value]="filtroEstado()" (valueChange)="cambiarEstado($event)">
+        <mat-option [value]="null">Todos</mat-option>
+        @for (estado of estados; track estado.valor) {
+          <mat-option [value]="estado.valor">{{ estado.etiqueta }}</mat-option>
+        }
+      </mat-select>
+    </div>
+  </div>
+
+  <div class="ediciones">
+    @for (grupo of grupos(); track grupo.id) {
+      @let abierta = !plegadas().has(grupo.id);
+      @let cuantas = grupo.postulaciones.length;
+      <app-acordeon [nombre]="grupo.nombre" [total]="cuantas"
+                            [etiqueta]="cuantas === 1 ? 'postulación' : 'postulaciones'"
+                            [abierta]="abierta" (alternar)="alternar(grupo.id)">
+        <!-- Bajo su propio `@if`: plegada, la lista ni se crea. -->
+        @if (abierta) {
+          <div class="lista">
+            @for (postulacion of grupo.postulaciones; track postulacion.id) {
+              @let estado = etiquetaEstado(postulacion.estado);
+              <div class="fila">
+                <button type="button" class="postulacion" (click)="abrir(postulacion)"
+                        [attr.aria-label]="'Ver la postulación de ' + postulacion.nombreApellido + ' (' + estado.toLowerCase() + ')'">
+                  <span class="postulacion__icono" aria-hidden="true">
+                    <mat-icon [svgIcon]="postulacion.modalidad === 'taller' ? 'taller' : 'exposicion'" />
+                  </span>
+                  <span class="postulacion__info">
+                    <span class="postulacion__titulo">{{ postulacion.titulo }}</span>
+                    <span class="postulacion__detalle">
+                      <span class="etiqueta" [class.etiqueta--taller]="postulacion.modalidad === 'taller'">
+                        {{ etiquetaModalidad(postulacion.modalidad) }}
+                      </span>
+                      <span class="postulacion__nombre">{{ postulacion.nombreApellido }}</span>
+                      <span class="postulacion__organizacion">{{ postulacion.organizacion }}</span>
+                    </span>
+                  </span>
+                  <span class="estado" [class]="'estado--' + postulacion.estado"
+                        [matTooltip]="estado" aria-hidden="true"></span>
+                </button>
+                @if (puedeEliminar()) {
+                  <button mat-icon-button type="button" class="borrar" (click)="quitar(postulacion)"
+                          [disabled]="borrador.guardando()" matTooltip="Eliminar al guardar"
+                          [attr.aria-label]="'Eliminar la postulación de ' + postulacion.nombreApellido">
+                    <mat-icon svgIcon="papelera" />
+                  </button>
+                }
+              </div>
+            }
+          </div>
+        }
+      </app-acordeon>
+    } @empty {
+      @if (cargando()) {
+        <p class="vacio">Cargando postulaciones…</p>
+      } @else if (total()) {
+        <aside class="ws-nota sin-postulaciones">Ninguna postulación coincide con la búsqueda / filtro</aside>
+      } @else {
+        <aside class="ws-nota sin-postulaciones">No hay postulaciones que revisar</aside>
+      }
+    }
+  </div>
+</div>

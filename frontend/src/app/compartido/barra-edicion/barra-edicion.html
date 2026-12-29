@@ -1,0 +1,34 @@
+@if (auth.editando()) {
+  <div #barra class="barra" role="status">
+    <span class="barra__estado">
+      <mat-icon>construction</mat-icon>
+      @if (borrador.guardando()) {
+        Guardando…
+      } @else if (borrador.hayCambios()) {
+        {{ borrador.pendientes() }} cambio(s) sin guardar
+        @if (borrador.porCompletar()) {
+          <span class="barra__falta">· {{ borrador.porCompletar() }} campo(s) por completar</span>
+        }
+      } @else {
+        Modo edición · sin cambios pendientes
+      }
+    </span>
+
+    <!-- Mientras se guarda no se puede descartar ni volver a guardar: el
+         servidor está a mitad de aplicar los cambios. -->
+    <div class="barra__acciones">
+      <button mat-stroked-button type="button" (click)="descartar()"
+              [disabled]="!borrador.hayCambios() || borrador.guardando()">
+        <mat-icon>undo</mat-icon> Descartar todo
+      </button>
+      <button mat-flat-button color="primary" type="button" (click)="guardar()"
+              [disabled]="!borrador.puedeGuardar() || borrador.guardando()">
+        <mat-icon>save</mat-icon> {{ borrador.guardando() ? 'Guardando…' : 'Guardar cambios' }}
+      </button>
+      <button mat-icon-button type="button" (click)="salir()" [disabled]="borrador.guardando()"
+              aria-label="Salir del modo edición">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  </div>
+}

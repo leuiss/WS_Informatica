@@ -1,0 +1,283 @@
+<div class="ws-contenedor pagina">
+
+  <div class="cabecera">
+    <h2 class="cabecera__titulo ws-titulo-pagina">Administración de usuarios</h2>
+
+    <div class="cabecera__herramientas">
+      <label class="buscador ws-campo ws-campo--buscador">
+        <mat-icon>search</mat-icon>
+        <input type="search" placeholder="Buscar" aria-label="Buscar por nombres y apellidos o correo"
+               [value]="busqueda()" (input)="buscar($event)" />
+      </label>
+      <!-- «Crear o eliminar usuarios» es del administrador: el organizador
+           llega a esta pantalla con «Ver todos los usuarios» y nada más. Los
+           dos botones se apagan con el modo edición activo. -->
+      @if (auth.puede('usuarios.crear')) {
+        <button mat-flat-button color="primary" type="button" class="borrar" (click)="borrar()"
+                [disabled]="accionesApagadas()">
+          Borrar
+        </button>
+      }
+      <button mat-flat-button color="primary" type="button" (click)="exportar()"
+              [disabled]="accionesApagadas()">
+        Exportar
+      </button>
+    </div>
+  </div>
+
+  @let puedeBorrar = auth.puede('usuarios.crear');
+  @let columnas = puedeBorrar ? 8 : 7;
+  <div class="tabla-envoltorio">
+    <table class="tabla" [class.tabla--edicion]="editando()">
+      <thead>
+        <tr>
+          @if (puedeBorrar) {
+            <th class="col-check">
+              <mat-checkbox (change)="alternarTodos()" aria-label="Seleccionar todos"
+                            [checked]="todosMarcados()" [indeterminate]="algunosMarcados()"
+                            [disabled]="accionesApagadas() || !idsMarcables().length" />
+            </th>
+          }
+          <th>Nombres y Apellidos</th>
+          <th>Rol</th>
+          <th>Edición Vinculada</th>
+          <th>Equipo</th>
+          <th>Teléfono</th>
+          <th>Correo</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (usuario of visibles(); track usuario.id) {
+          <tr [class.fila--inactiva]="!usuario.estado">
+            <!-- La propia cuenta no se marca: nadie se borra a sí mismo. Con el
+                 modo edición activo no se marca ninguna. -->
+            @if (puedeBorrar) {
+              <td class="col-check"
+                  [matTooltip]="esPropia(usuario) ? 'No puedes borrar tu propia cuenta' : ''">
+                <mat-checkbox [checked]="estaSeleccionado(usuario.id)"
+                              [disabled]="esPropia(usuario) || accionesApagadas()"
+                              (change)="alternarSeleccion(usuario.id)"
+                              [attr.aria-label]="'Seleccionar ' + usuario.nombreApellido" />
+              </td>
+            }
+            <!-- Nada se guarda al escribir: queda pendiente hasta «Guardar cambios».
+                 Lo que la API rechazaría se resalta y bloquea el guardado. Los
+                 campos, los del modo edición de toda la plataforma
+                 (`ws-campo--edicion`, styles.scss). -->
+            <td>
+              @if (editando()) {
+                @let errorNombre = errorDato(usuario, 'nombreApellido');
+                <input class="ws-campo ws-campo--edicion control-tabla control-tabla--nombre" type="text"
+                       [value]="usuario.nombreApellido"
+                       [maxLength]="maximos.nombreApellido" aria-label="Nombres y Apellidos"
+                       [class.ws-campo--falta]="errorNombre" [attr.title]="errorNombre"
+                       [attr.aria-invalid]="errorNombre ? true : null"
+                       (input)="editarDato(usuario, 'nombreApellido', $any($event.target).value)" />
+              } @else {
+                {{ usuario.nombreApellido }}
+              }
+            </td>
+            <td>
+              @if (puedeCambiarRol(usuario)) {
+                <mat-select class="ws-campo ws-campo--lista ws-campo--edicion control-tabla control-tabla--lista"
+                            aria-label="Rol" [value]="usuario.rol"
+                            (selectionChange)="cambiarRol(usuario, $event.value)">
+                  @for (rol of roles; track rol.valor) {
+                    <mat-option [value]="rol.valor">{{ rol.etiqueta }}</mat-option>
+                  }
+                </mat-select>
+              } @else if (esPropia(usuario) && editando()) {
+                <!-- Nadie se cambia el rol a sí mismo: la plataforma podría quedarse
+                     sin administrador. -->
+                <span class="propia" matTooltip="Tu propio rol solo lo puede cambiar otro administrador">
+                  {{ etiquetaRol(usuario.rol) }}
+                </span>
+              } @else {
+                {{ etiquetaRol(usuario.rol) }}
+              }
+            </td>
+            <td>
+              <!-- «Sólo de su workshop vinculado» (Tabla RBAC v13) delimita al
+                   organizador; a un tallerista o un expositor solo se le asignan
+                   actividades de la suya. El administrador alcanza a todas -->
+              @if (!tieneEdicion(usuario.rol)) {
+                <span class="sin-edicion">No aplica</span>
+              } @else if (editando()) {
+                <!-- Sin vincular (null), se ve el marcador, que lo dice. Un
+                     colaborador no se queda sin ella: se resalta. -->
+                @let errorEdicionFila = errorEdicion(usuario);
+                <mat-select class="ws-campo ws-campo--lista ws-campo--edicion control-tabla control-tabla--lista"
+                            aria-label="Edición vinculada" placeholder="Sin vincular"
+                            [value]="usuario.fkWorkshop" [class.ws-campo--falta]="errorEdicionFila"
+                            [attr.title]="errorEdicionFila"
+                            (selectionChange)="cambiarEdicion(usuario, $event.value)">
+                  <mat-option [value]="null">Sin vincular</mat-option>
+                  @for (edicion of workshops.todasLasEdiciones(); track edicion.id) {
+                    <mat-option [value]="edicion.id">{{ edicion.titulo }}</mat-option>
+                  }
+                </mat-select>
+              } @else {
+                {{ nombreEdicion(usuario.fkWorkshop) }}
+              }
+            </td>
+            <td class="col-equipo">
+              <!-- El equipo de la organización previa: solo un colaborador lo
+                   tiene, y se asigna desde el tablero de la organización. -->
+              @if (usuario.rol === 'colaborador') {
+                <span [class.sin-edicion]="!usuario.equipo">{{ nombreEquipo(usuario) }}</span>
+              } @else {
+                <span class="sin-edicion">No aplica</span>
+              }
+            </td>
+            <td>
+              @if (editando()) {
+                <!-- Vacío, se borra: el teléfono es opcional. -->
+                @let errorFono = errorDato(usuario, 'fono');
+                <input class="ws-campo ws-campo--edicion control-tabla control-tabla--fono" type="tel"
+                       [value]="usuario.fono ?? ''"
+                       [maxLength]="maximos.fono" placeholder="Sin teléfono" aria-label="Teléfono"
+                       [class.ws-campo--falta]="errorFono" [attr.title]="errorFono"
+                       [attr.aria-invalid]="errorFono ? true : null"
+                       (input)="editarDato(usuario, 'fono', $any($event.target).value)" />
+              } @else {
+                {{ usuario.fono }}
+              }
+            </td>
+            <td>{{ usuario.correo }}</td>
+            <td class="col-estado">
+              @if (puedeCambiarEstado(usuario)) {
+                <button type="button" class="estado-cuenta"
+                        [class.estado-cuenta--desactivada]="!usuario.estado"
+                        (click)="alternarEstado(usuario)"
+                        [matTooltip]="usuario.estado ? 'Desactivar la cuenta' : 'Reactivar la cuenta'">
+                  <mat-icon>{{ usuario.estado ? 'toggle_on' : 'toggle_off' }}</mat-icon>
+                  {{ usuario.estado ? 'Activa' : 'Inactiva' }}
+                </button>
+              } @else if (esPropia(usuario) && editando()) {
+                <span class="propia" matTooltip="No puedes desactivar tu propia cuenta">
+                  {{ usuario.estado ? 'Activa' : 'Inactiva' }}
+                </span>
+              } @else {
+                {{ usuario.estado ? 'Activa' : 'Inactiva' }}
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr><td [attr.colspan]="columnas" class="vacio">{{ avisoSinFilas() }}</td></tr>
+        }
+
+        @for (hueco of huecos(); track $index) {
+          <tr class="fila--hueca"><td [attr.colspan]="columnas">&nbsp;</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="paginacion">
+    <span class="paginacion__rango">{{ rango() }}</span>
+    <div class="paginacion__controles">
+      <button mat-icon-button type="button" (click)="cambiarPagina(-1)" [disabled]="pagina() === 1">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <span>{{ pagina() }}</span>
+      <button mat-icon-button type="button" (click)="cambiarPagina(1)"
+              [disabled]="pagina() === totalPaginas()">
+        <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  @if (auth.puede('usuarios.crear')) {
+    <div class="nuevo">
+      <button mat-flat-button color="primary" type="button"
+              (click)="mostrarFormulario.set(!mostrarFormulario())"
+              [disabled]="accionesApagadas() || creando()">
+        Nuevo Usuario
+      </button>
+    </div>
+
+    @if (mostrarFormulario() && !accionesApagadas()) {
+      @let c = formulario.controls;
+      <form class="formulario-nuevo" [formGroup]="formulario" (ngSubmit)="guardarNuevo()">
+        <div class="campo">
+          <input class="ws-campo" formControlName="nombreApellido" placeholder="Nombres y Apellidos"
+                 aria-label="Nombres y Apellidos" [maxlength]="maximos.nombreApellido" />
+          @if (c.nombreApellido.invalid && c.nombreApellido.touched) {
+            <small class="ws-campo__error">Al menos {{ minimos.nombreApellido }} caracteres</small>
+          }
+        </div>
+
+        <div class="campo">
+          <mat-select class="ws-campo ws-campo--lista" formControlName="rol" placeholder="Rol"
+                      aria-label="Rol" required>
+            @for (rol of roles; track rol.valor) {
+              <mat-option [value]="rol.valor">{{ rol.etiqueta }}</mat-option>
+            }
+          </mat-select>
+          @if (c.rol.hasError('required') && c.rol.touched) {
+            <small class="ws-campo__error">Elige un rol</small>
+          }
+        </div>
+
+        @if (tieneEdicion(rolElegido())) {
+          <div class="campo">
+            <mat-select class="ws-campo ws-campo--lista" formControlName="fkWorkshop"
+                        placeholder="Edición vinculada" aria-label="Edición vinculada"
+                        [class.ws-campo--falta]="intentoDeAlta() && faltaEdicionNueva()">
+              <mat-option [value]="null">Sin vincular</mat-option>
+              @for (edicion of workshops.todasLasEdiciones(); track edicion.id) {
+                <mat-option [value]="edicion.id">{{ edicion.titulo }}</mat-option>
+              }
+            </mat-select>
+            @if (intentoDeAlta() && faltaEdicionNueva()) {
+              <small class="ws-campo__error">Un colaborador necesita una edición vinculada</small>
+            }
+          </div>
+        }
+
+        <div class="campo">
+          <input class="ws-campo" type="tel" formControlName="fono" placeholder="Teléfono (opcional)"
+                 aria-label="Teléfono, opcional" [maxlength]="maximos.fono" />
+          @if (c.fono.invalid && c.fono.touched) {
+            <small class="ws-campo__error">Al menos {{ minimos.fono }} caracteres, o vacío</small>
+          }
+        </div>
+
+        <div class="campo">
+          <input class="ws-campo" type="email" formControlName="correo" placeholder="Correo"
+                 aria-label="Correo" [maxlength]="maximos.correo" />
+          @if (c.correo.invalid && c.correo.touched) {
+            <small class="ws-campo__error">Escribe un correo válido, como nombre@dominio.cl</small>
+          }
+        </div>
+
+        <!-- Desactivado mientras se crea la cuenta y su enlace: un clic, una alta. -->
+        <button mat-flat-button color="primary" type="submit" class="formulario-nuevo__enviar"
+                [disabled]="creando()">
+          {{ creando() ? 'Agregando…' : 'Agregar' }}
+        </button>
+      </form>
+    }
+
+    <!-- Auth0 no envía el correo por su cuenta: el enlace se entrega a mano. -->
+    @if (enlaceContrasena()) {
+      <div class="enlace-contrasena">
+        <p>
+          <strong>¡Cuenta de usuario creada correctamente!</strong> ‧ Envíale este enlace para que establezca su contraseña, ¡ES DE UN SÓLO USO Y CADUCA!
+        </p>
+        <div class="enlace-contrasena__fila">
+          <input class="ws-campo" type="text" readonly [value]="enlaceContrasena()"
+                 aria-label="Enlace para establecer la contraseña" />
+          <button mat-flat-button color="primary" type="button" (click)="copiarEnlace()">
+            <mat-icon>content_copy</mat-icon> Copiar
+          </button>
+          <button mat-icon-button type="button" (click)="enlaceContrasena.set('')"
+                  matTooltip="Ocultar el enlace">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      </div>
+    }
+  }
+</div>

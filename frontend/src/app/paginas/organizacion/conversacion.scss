@@ -1,0 +1,98 @@
+:host { display: block; }
+
+.conversacion {
+  display: grid;
+  gap: 12px;
+  border-radius: 16px;
+  background: var(--ws-blanco);
+  padding: 22px 24px 24px;
+}
+
+.conversacion__titulo { margin: 0; font-size: 1.2rem; }
+.conversacion__bajada { margin: 4px 0 0; font-size: 0.85rem; color: var(--ws-gris-tenue-2); }
+
+.conversacion__lista {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  max-height: 420px;
+  min-height: 120px;
+  overflow-y: auto;
+  padding: 4px 4px 4px 0;
+}
+
+.mensaje {
+  justify-self: start;
+  max-width: 92%;
+  padding: 10px 14px;
+  border-radius: 12px 12px 12px 4px;
+  background: var(--ws-blanco-fondo);
+}
+
+.mensaje--propio {
+  justify-self: end;
+  border-radius: 12px 12px 4px 12px;
+  background: color-mix(in srgb, var(--ws-azul-claro) 12%, var(--ws-blanco));
+}
+
+.mensaje__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 0.82rem;
+}
+
+.mensaje__autor { color: var(--ws-negro-total); }
+
+.mensaje__rol {
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: var(--ws-azul-claro);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ws-blanco);
+}
+
+.mensaje__hora { color: var(--ws-gris-tenue-2); }
+
+.mensaje__borrar.mat-mdc-icon-button {
+  --mat-icon-button-state-layer-size: 28px;
+  --mat-icon-button-icon-size: 18px;
+  padding: 5px;
+  margin-left: auto;
+}
+
+.mensaje__borrar mat-icon { width: 18px; height: 18px; font-size: 18px; }
+
+.mensaje__texto {
+  margin: 4px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  color: var(--ws-negro-leve);
+}
+
+.aviso-recorte,
+.vacio { margin: 0; font-size: 0.88rem; text-align: center; color: var(--ws-gris-tenue-2); }
+
+.error { margin: 0; font-size: 0.88rem; color: var(--ws-rojo-oscuro); }
+
+.formulario { display: grid; gap: 8px; }
+.formulario__texto { --campo-lineas: 2; width: 100%; }
+
+.formulario__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.formulario__ayuda { font-size: 0.78rem; color: var(--ws-gris-tenue-2); }
+
+@media (max-width: 640px) {
+  .conversacion { padding: 18px 16px 20px; }
+  .mensaje { max-width: 100%; }
+}

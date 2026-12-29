@@ -1,0 +1,8 @@
+// El correo y el WhatsApp, uno bajo el otro y a todo el ancho, como el nombre.
+.formulario__fila--apilada { grid-template-columns: minmax(0, 1fr); }
+
+// La nota
+.formulario__aviso { margin-top: 0; }
+
+// «Fecha por definir» ocupa dos líneas en el boleto: con algo de aire entre ellas
+.boleto__mes--pendiente { line-height: 1.3; }

@@ -1,0 +1,56 @@
+<section class="conversacion" [attr.aria-label]="titulo()">
+  <header class="conversacion__cabecera">
+    <h3 class="conversacion__titulo">{{ titulo() }}</h3>
+    @if (bajada()) {
+      <p class="conversacion__bajada">{{ bajada() }}</p>
+    }
+  </header>
+
+  <div #lista class="conversacion__lista" (scroll)="alDesplazar(lista)" aria-live="polite">
+    @if (mensajes(); as todos) {
+      @if (recortada()) {
+        <p class="aviso-recorte">Se ven los últimos {{ todos.length }} mensajes.</p>
+      }
+      @for (mensaje of todos; track mensaje.id) {
+        <article class="mensaje" [class.mensaje--propio]="esPropio(mensaje)">
+          <div class="mensaje__cabecera">
+            <strong class="mensaje__autor">{{ mensaje.autor?.nombreApellido ?? 'Cuenta eliminada' }}</strong>
+            @if (mensaje.autor && mensaje.autor.rol !== 'colaborador') {
+              <span class="mensaje__rol">{{ etiquetaRol(mensaje.autor.rol) }}</span>
+            }
+            <time class="mensaje__hora">{{ hora(mensaje) }}</time>
+            @if (puedeBorrar(mensaje)) {
+              <button mat-icon-button type="button" class="mensaje__borrar" (click)="borrar(mensaje)"
+                      [disabled]="borrando().has(mensaje.id)" matTooltip="Borrar mensaje" aria-label="Borrar mensaje">
+                <mat-icon svgIcon="papelera" />
+              </button>
+            }
+          </div>
+          <p class="mensaje__texto">{{ mensaje.texto }}</p>
+        </article>
+      } @empty {
+        <p class="vacio">Todavía no hay mensajes.</p>
+      }
+    } @else if (!error()) {
+      <p class="vacio">Cargando la conversación…</p>
+    }
+  </div>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  @if (puedeEscribir()) {
+    <form class="formulario" (submit)="$event.preventDefault(); enviar()">
+      <textarea class="ws-campo ws-campo--area formulario__texto" [value]="texto()" (input)="escribir($event)"
+                (keydown)="alPulsar($event)" [attr.maxlength]="maximo" placeholder="Escribe un mensaje…"
+                aria-label="Mensaje" [disabled]="enviando()"></textarea>
+      <div class="formulario__pie">
+        <span class="formulario__ayuda">Intro envía · Mayúsculas + Intro, salto de línea · {{ texto().length }}/{{ maximo }}</span>
+        <button mat-flat-button color="primary" type="submit" [disabled]="!texto().trim() || enviando()">
+          <mat-icon>send</mat-icon> {{ enviando() ? 'Enviando…' : 'Enviar' }}
+        </button>
+      </div>
+    </form>
+  }
+</section>

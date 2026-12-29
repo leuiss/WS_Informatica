@@ -1,0 +1,212 @@
+// Cada bloque sobre el blanco del panel base, sin fondo propio. Entre los dos,
+// solo espacio: lo pone la página (".bloques" en "workshop-galeria.scss").
+.seccion {
+  border-radius: 12px;
+  padding: 22px;
+}
+
+// El título del bloque, a la izquierda; en modo edición, «Subir Fotos» a la derecha.
+.seccion__cabecera {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+// Algo menor que el título de la página («Workshop …»), con la insignia al lado.
+.seccion__titulo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin: 0;
+  min-width: 0;
+  font-size: calc(var(--ws-titulo-seccion) * 0.8);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ws-negro-leve);
+}
+
+// Cuántas fotos tiene el bloque, en una insignia gris como las de los títulos
+// de la página de la edición (`.titulo__dato` en workshop.scss).
+.seccion__total {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3em 0.8em;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ws-gris-tenue) 35%, transparent);
+  color: var(--ws-negro-leve);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+// ─── Mosaico (fuera del modo edición) ─────────────────────────────────────────
+
+// La primera, grande, a la izquierda y de la altura de dos filas; a su derecha,
+// cuatro pequeñas en dos filas de dos. La altura la dan las pequeñas.
+.mosaico {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 16px;
+}
+
+.mosaico .foto { aspect-ratio: 5 / 4; border-radius: 12px; }
+.mosaico .foto--grande { grid-row: span 2; aspect-ratio: auto; }
+
+// La foto rellena su casilla sin empujarla: así la grande mide lo que las dos
+// filas de pequeñas, y no lo que mida su archivo.
+.mosaico .foto__abrir { position: absolute; inset: 0; }
+.mosaico .foto img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+
+// Con menos de cinco, el mosaico se adapta: una, a todo el ancho; dos, dos
+// mitades; tres, la grande y dos apiladas. Con cuatro queda un hueco abajo a la derecha.
+.mosaico--1 { grid-template-columns: 1fr; }
+.mosaico--1 .foto--grande { grid-row: auto; aspect-ratio: 16 / 9; }
+.mosaico--2 { grid-template-columns: 1fr 1fr; }
+.mosaico--2 .foto--grande { grid-row: auto; aspect-ratio: 5 / 4; }
+.mosaico--3 { grid-template-columns: 2fr 1fr; }
+
+// La quinta, si hay más: oscurecida, con cuántas quedan
+.foto__mas {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: color-mix(in srgb, var(--ws-azul-oscuro) 62%, transparent);
+  color: var(--ws-blanco);
+  transition: background-color 0.15s ease;
+}
+
+.foto__abrir:hover .foto__mas { background: color-mix(in srgb, var(--ws-azul-oscuro) 72%, transparent); }
+
+// La cifra, con la letra pixelada del título del inicio
+.foto__mas-cifra {
+  font-family: var(--ws-fuente-portada);
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ws-verde-suave);
+}
+
+.foto__mas-texto { font-size: 1rem; font-weight: 600; }
+
+.seccion__subir { flex: none; margin-left: auto; }
+
+// ─── Rejilla de fotos (modo edición) ──────────────────────────────────────────
+
+// Las filas se añaden al desplazarse.
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px 25px; // Filas, columnas
+}
+
+.foto {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--ws-blanco);
+}
+
+.foto__abrir {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.foto__abrir:focus-visible { outline: 3px solid var(--ws-azul-claro); outline-offset: -3px; }
+
+// En la rejilla, todas con la misma proporción, recortadas sin deformarse
+.foto img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.foto--eliminar { background: var(--ws-rojo-oscuro); }
+.foto--eliminar img { filter: grayscale(1) opacity(0.55); }
+
+.foto--nueva { outline: 3px solid var(--ws-amarillo-oscuro); outline-offset: -3px; }
+
+.foto__sin-guardar {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--ws-amarillo);
+  color: var(--ws-negro-total);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+// Pasar al otro bloque y borrar, juntos en la esquina
+.foto__acciones {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.foto__mover[aria-pressed='true'] { background: var(--ws-amarillo); }
+
+// Arrastrar la foto a otro lugar, pegada al borde izquierdo (como en «Todas las ediciones»)
+.manija {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 2;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 64px;
+  border-radius: 0 10px 10px 0;
+  background: var(--ws-blanco);
+  color: var(--ws-negro-leve);
+  cursor: grab;
+}
+
+.manija:hover { color: var(--ws-negro-total); }
+
+.foto.cdk-drag-placeholder { opacity: 0.35; }
+
+.foto.cdk-drag-preview .manija { cursor: grabbing; }
+
+.foto.cdk-drag-animating { transition: transform 200ms cubic-bezier(0, 0, 0.2, 1); }
+
+// Marca del desplazamiento infinito: no se ve, solo se observa
+.centinela { height: 1px; }
+
+// ─── Pantallas estrechas ──────────────────────────────────────────────────────
+
+@media (max-width: 900px) {
+  .rejilla { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+}
+
+// En el celular, la grande arriba a todo el ancho y las pequeñas debajo, de dos en dos
+@media (max-width: 640px) {
+  .seccion { padding: 14px; }
+  .seccion__cabecera { flex-direction: column; align-items: stretch; gap: 12px; }
+  .seccion__subir { margin-left: 0; }
+  .rejilla { gap: 14px; }
+
+  .mosaico, .mosaico--3 { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mosaico .foto--grande { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; }
+  .mosaico--1 { grid-template-columns: 1fr; }
+  .mosaico--2 .foto--grande { grid-column: auto; aspect-ratio: 5 / 4; }
+  .foto__mas-cifra { font-size: 1.9rem; }
+}

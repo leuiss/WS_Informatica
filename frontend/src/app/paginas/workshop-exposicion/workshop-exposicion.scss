@@ -1,0 +1,303 @@
+:host { overflow-wrap: anywhere; }
+
+.detalle {
+  padding: 40px 24px 48px;
+}
+
+// La tarjeta y los documentos
+.columna {
+  width: 80%;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+@media (max-width: 640px) {
+  .columna { width: 100%; }
+}
+
+// En la esquina del panel base
+.volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: top;
+  margin: 32px 0 0 32px;
+  font-family: var(--ws-fuente-base);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ws-negro-total);
+}
+
+// ─── Tarjeta expositor ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+.tarjeta {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--ws-blanco);
+  color: var(--ws-negro-total);
+  border-radius: 12px;
+  box-shadow: var(--ws-sombra-suave);
+}
+
+// La estrella de la sala en vivo, en la esquina superior derecha
+.tarjeta { position: relative; }
+
+.tarjeta__estrella {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+}
+
+// Que el título no pase por debajo de la estrella
+.tarjeta--con-estrella .tarjeta__titulo { padding-right: 72px; }
+
+// En modo edición
+.tarjeta--edicion {
+  outline: 2px dashed var(--ws-rojo-oscuro);
+  outline-offset: 4px;
+}
+
+.tarjeta__fotos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 28px 24px;
+  background-color: var(--ws-azul);
+}
+
+.tarjeta__foto {
+  --marco-anillo: var(--ws-blanco);
+  width: min(120px, 100%);
+}
+
+.tarjeta__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 32px 36px;
+}
+
+.tarjeta__titulo {
+  display: block;
+  margin: 0;
+  font-family: var(--ws-fuente-base);
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  transform: none;
+  color: var(--ws-negro-total);
+}
+
+// Linea del nombre expositor
+.tarjeta__autor {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ws-azul-claro);
+}
+
+.tarjeta__autor app-campo-editable { flex: 1; min-width: 160px; }
+
+.tarjeta__separador { margin: 0 4px; font-weight: 400; color: var(--ws-negro-leve); }
+.tarjeta__org { font-size: 15px; font-weight: 400; color: var(--ws-negro-leve); }
+
+// Pequeño contexto
+.tarjeta__desc {
+  --campo-lineas: 3;
+  display: block;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ws-negro-leve);
+  text-align: justify;
+  text-wrap: pretty;
+}
+
+// Etiquetas en forma de píldoras
+.tarjeta__temas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.tarjeta__temas .ws-etiqueta-editable { width: min(200px, 100%); }
+
+.tarjeta__tema {
+  padding: 4px 11px;
+  border: 1px solid var(--ws-azul-claro);
+  background: var(--ws-blanco);
+  color: var(--ws-azul-claro);
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+// En edición, los nombres y la asignación comparten fila si caben
+.tarjeta__fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 20px;
+}
+
+.tarjeta__fila .tarjeta__autor { flex: 2 1 260px; }
+
+@container (max-width: 600px) {
+  .tarjeta { grid-template-columns: minmax(0, 1fr); }
+
+  .tarjeta__fotos {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 20px 24px;
+  }
+
+  .tarjeta__foto { width: 96px; }
+  .tarjeta__cuerpo { padding: 24px; }
+
+  // Con las fotos arriba, la estrella queda sobre ellas y no sobre el título
+  .tarjeta--con-estrella .tarjeta__titulo { padding-right: 0; }
+}
+
+
+// ─── Contacto, dentro de la tarjeta ──────────────────────────────────────────────────────────────────────────────────────────
+
+// Anclado abajo: con dos fotos la tarjeta crece, y el contacto baja con ella en
+// vez de dejar un hueco debajo. `padding-top` guarda la distancia de siempre
+// con el texto de arriba cuando no sobra altura.
+.contacto { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 22px; max-width: 560px; }
+
+.contacto__titulo { flex: none; margin: 0; font-size: 1rem; }
+
+.contacto .caja { flex: 1; min-width: 0; border: 0; }
+
+// Fuera de edición, el correo y el teléfono van cada uno en su píldora, como
+// los contadores (`.titulo__dato` en `workshop.scss`), una junto a la otra y,
+// si no caben, una debajo de la otra. Lo repite `workshop-taller.scss`.
+.contacto__pildoras { display: flex; flex-wrap: wrap; gap: 6px 8px; min-width: 0; }
+
+.contacto__pildora {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0.25em 0.8em;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ws-gris-tenue) 35%, transparent);
+  color: var(--ws-negro-leve);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.contacto__pildora--vacia { color: var(--ws-gris-tenue-2); }
+
+.caja {
+  margin: 0;
+  padding: 10px 16px;
+  background: var(--ws-blanco);
+  border: 1px solid var(--ws-gris-tenue);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ws-negro-total);
+}
+
+
+// En edición, correo y teléfono lado a lado si esque caben
+.contacto__campos { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+.contacto__campos app-campo-editable { flex: 1 1 200px; }
+
+// Selector de la cuenta asignada, junto a los nombres
+.asignacion {
+  flex: 1 1 200px;
+  font-size: 0.78rem;
+  text-align: left;
+  color: var(--ws-negro-leve);
+}
+
+// El desplegable
+.asignacion .ws-campo { width: 100%; margin-top: 4px; }
+
+
+// ─── Documentos ────────────────────────────────────────────────────────────────────────────────────────────
+
+.paneles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(460px, (100% - 24px) / 2)), 1fr));
+  align-items: start;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+// La sala en vivo, en la primera columna; los documentos, en la última
+.paneles__vivo { grid-column: 1 / 2; }
+
+.panel {
+  grid-column: -2 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 24px;
+  background: var(--ws-blanco);
+  border: 1px solid var(--ws-gris-tenue);
+  border-radius: 12px;
+}
+
+.panel__titulo { margin: 0; font-size: 1.05rem; }
+.panel__cifra { margin-left: 4px; font-weight: 400; color: var(--ws-negro-total); }
+
+.panel__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.panel__botones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+
+.boton-blanco { background: var(--ws-blanco) !important; }
+
+// Lista de documentos, bajo los botones ────────────────────────────────────────────────────────────────────────────────────────────
+.documentos {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+
+.documentos__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--ws-blanco-fondo);
+  // Transparente y no ausente: el que está por subir lo pinta de amarillo
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.documentos__item mat-icon { flex: 0 0 auto; font-size: 19px; width: 19px; height: 19px; }
+.documentos__nombre { min-width: 0; overflow-wrap: anywhere; }
+.documentos__item small { margin-left: auto; white-space: nowrap; color: var(--ws-negro-leve); }
+
+.documentos__item--nuevo {
+  background: color-mix(in srgb, var(--ws-amarillo) 18%, transparent);
+  border-color: var(--ws-amarillo-oscuro);
+}
+.documentos__item--nuevo small { color: var(--ws-negro-leve); }
+
+
+.vacio { text-align: center; padding: 60px 0; color: var(--ws-gris-tenue); }

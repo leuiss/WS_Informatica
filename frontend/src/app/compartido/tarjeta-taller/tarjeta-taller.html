@@ -1,0 +1,171 @@
+@let t = taller();
+@let agenda = fechaAgenda();
+
+<article class="taller"
+         [class.taller--con-panel]="conPanel()"
+         [class.taller--edicion]="editando()"
+         [class.taller--quitable]="editando() && quitable()">
+  @if (editando() && quitable()) {
+    <button mat-icon-button type="button"
+            class="ws-boton-redondo ws-boton-redondo--pequeno ws-quitar ws-quitar--flotante"
+            (click)="quitar.emit()" matTooltip="Quitar taller" aria-label="Quitar taller">
+      <mat-icon svgIcon="papelera" />
+    </button>
+  }
+
+  <div class="taller__agenda">
+    <div class="taller__fecha">
+      @if (agenda) {
+        <span class="taller__semana">{{ agenda.semana }}</span>
+        <span class="taller__dia">{{ agenda.dia }}</span>
+        <span class="taller__mes">{{ agenda.mes }}</span>
+      } @else {
+        <span class="taller__sin-fecha">Por definir</span>
+      }
+    </div>
+    <div class="taller__hora-lugar">
+      @if (agenda) {
+        <span class="taller__hora">{{ agenda.hora }}</span>
+      }
+      <span class="taller__lugar">
+        @for (linea of lineasLugar(); track $index) {
+          <span>{{ linea }}</span>
+        }
+      </span>
+    </div>
+  </div>
+
+  <div class="taller__cuerpo">
+    @if (editando()) {
+      <app-campo-editable class="taller__titulo" [valor]="t.titulo"
+                          marcador="Título del taller" [minimo]="minimos.titulo" [maximo]="maximos.titulo"
+                          (valorChange)="actualizar('titulo', $event)" />
+
+      <div class="taller__fila">
+        <div class="taller__autor">
+          <div class="taller__fotos">
+            <app-marco-medio class="taller__foto" [clave]="'taller.' + t.id + '.foto'"
+                             tipo="imagen" [circular]="true" />
+            <app-marco-medio class="taller__foto" [clave]="'taller.' + t.id + '.foto2'"
+                             tipo="imagen" [circular]="true" />          </div>
+          <app-campo-editable class="taller__nombre" [valor]="t.nomTalleristas"
+                              marcador="Nombre de los talleristas"
+                              [minimo]="minimos.nomTalleristas" [maximo]="maximos.nomTalleristas"
+                              (valorChange)="actualizar('nomTalleristas', $event)" />
+        </div>
+        @if (asignables(); as personas) {
+          <div class="asignacion">
+            <span>Asignado a</span>
+            <mat-select class="ws-campo ws-campo--lista ws-campo--edicion" aria-label="Asignado a"
+                        placeholder="Sin asignar" [value]="t.fkTallerista"
+                        (selectionChange)="asignar.emit($event.value)">
+              <mat-option [value]="null">Sin asignar</mat-option>
+              @for (persona of personas; track persona.id) {
+                <mat-option [value]="persona.id">{{ persona.nombreApellido }}</mat-option>
+              }
+            </mat-select>
+          </div>
+        }
+      </div>
+
+      <div class="taller__datos">
+        <span class="taller__dato">
+          <mat-icon svgIcon="calendario" />
+          <app-campo-editable [valor]="t.fecha" tipo="fecha-hora"
+                              (valorChange)="actualizar('fecha', $event)" />
+          <small>Vacía, «Por definir»</small>
+        </span>
+        <span class="taller__dato taller__dato--lugar">
+          <mat-icon svgIcon="ubicacion" />
+          <app-campo-editable [valor]="t.lugar" marcador="Sala, edificio (vacío, «Por definir»)"
+                              [maximo]="maximos.lugar"
+                              (valorChange)="actualizar('lugar', $event)" />
+        </span>
+      </div>
+
+      <app-campo-editable class="taller__desc" [valor]="t.descripcion"
+                          marcador="Resumen del taller" [multilinea]="true"
+                          [minimo]="minimos.descripcion" [maximo]="maximos.descripcion"
+                          (valorChange)="actualizar('descripcion', $event)" />
+
+      <div class="taller__temas">
+        @for (etiqueta of t.etiquetas; track $index) {
+          <span class="ws-etiqueta-editable">
+            <app-campo-editable [valor]="etiqueta" marcador="Etiqueta" [minimo]="1"
+                                [maximo]="maximos.etiqueta"
+                                (valorChange)="actualizarEtiqueta($index, $event)" />
+            <button type="button" class="ws-quitar-linea"
+                    (click)="quitarEtiqueta($index)" aria-label="Quitar etiqueta">
+              <mat-icon>close</mat-icon>
+            </button>
+          </span>
+        }
+        @if (t.etiquetas.length < maximos.etiquetas) {
+          <button class="ws-agregar ws-agregar--linea" type="button" (click)="agregarEtiqueta()">
+            <mat-icon>add</mat-icon> Tema
+          </button>
+        }
+      </div>
+    } @else {
+      @if (nivelTitulo() === 1) {
+        <h1 class="taller__titulo">{{ t.titulo }}</h1>
+      } @else {
+        <h3 class="taller__titulo">{{ t.titulo }}</h3>
+      }
+
+      <div class="taller__autor">
+        @if (fotosVisibles().length) {
+          <div class="taller__fotos">
+            @for (clave of fotosVisibles(); track clave) {
+              <app-marco-medio class="taller__foto" [clave]="clave" tipo="imagen"
+                               [editable]="false" [circular]="true" />
+            }
+          </div>
+        }
+        <p class="taller__nombre">{{ t.nomTalleristas }}</p>
+      </div>
+
+      <p class="taller__desc">{{ t.descripcion }}</p>
+
+      @if (t.etiquetas.length) {
+        <div class="taller__temas">
+          @for (etiqueta of t.etiquetas; track $index) {
+            <span class="taller__tema">{{ etiqueta }}</span>
+          }
+        </div>
+      }
+    }
+
+    <ng-content />
+  </div>
+
+  @if (conPanel()) {
+    <div class="taller__lado">
+      <aside class="taller__panel" [attr.aria-label]="'Cupos de ' + t.titulo">
+        <!-- Con las inscripciones cerradas, solo el paso a su página. -->
+        @if (t.estado) {
+          <p class="taller__cupos">
+            <span class="taller__cupos-etiqueta">CUPOS</span>
+            <span class="taller__contador" [class.taller__contador--lleno]="cuposLlenos()">
+              {{ t.inscritos }}<small> / {{ t.maxCupos }}</small>
+            </span>
+          </p>
+          <div class="taller__barra" aria-hidden="true">
+            <div class="taller__barra-relleno" [style.width.%]="porcentajeCupos()"></div>
+          </div>
+        }
+
+        @if (t.id > 0) {
+          <a class="taller__detalles ws-boton-azul" [routerLink]="['/taller', t.id]">
+            Ver detalles del taller
+          </a>
+        } @else {
+          <p class="taller__nota">Guarda los cambios para abrir su página.</p>
+          <span class="taller__detalles ws-boton-azul ws-boton-azul--apagado" aria-disabled="true">
+            Ver detalles del taller
+          </span>
+        }
+      </aside>
+    </div>
+  }
+</article>

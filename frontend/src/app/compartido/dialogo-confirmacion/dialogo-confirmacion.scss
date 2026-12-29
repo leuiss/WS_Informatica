@@ -1,0 +1,28 @@
+.titulo { text-align: center; }
+
+.mensaje { margin: 0 0 14px; font-size: 1rem; color: var(--ws-negro-total); }
+
+
+.elementos {
+  margin: 0;
+  padding: 10px 14px 10px 34px;
+  background: var(--ws-blanco);
+  border: 2px solid var(--ws-gris-tenue);
+  font-size: 0.95rem;
+  color: var(--ws-negro-total);
+}
+
+.elementos li + li { margin-top: 4px; }
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 8px 24px 20px;
+}
+
+.confirmar { background: var(--ws-rojo-oscuro) !important; color: var(--ws-blanco) !important; }
+
+@media (max-width: 640px) {
+  .acciones { flex-direction: column-reverse; align-items: stretch; }
+}

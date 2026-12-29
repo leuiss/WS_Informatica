@@ -1,0 +1,44 @@
+<div class="ws-contenedor pagina">
+  <h2 class="titulo ws-titulo-pagina">Nuevo Workshop</h2>
+
+  <aside class="ws-nota">
+    Al crear un nuevo workshop, estás creando una nueva edición completamente independiente a las anteriores.
+    Al crearla, ésta no queda pública inmediatamente: sólo queda disponible en privado para los usuarios administradores y organizadores.
+  </aside>
+
+  @let c = formulario.controls;
+  <form class="formulario" [formGroup]="formulario" (ngSubmit)="crear()">
+    <label class="campo">
+      <span class="ws-campo__etiqueta">Nombre de la nueva edición</span>
+      <input class="ws-campo" formControlName="titulo" placeholder="Primavera 2026"
+             [maxlength]="maximos.titulo" />
+      @if (c.titulo.touched && c.titulo.hasError('required')) {
+        <small class="ws-campo__error">El nombre es obligatorio</small>
+      } @else if (c.titulo.touched && c.titulo.invalid) {
+        <small class="ws-campo__error">Al menos {{ minimos.titulo }} caracteres</small>
+      } @else {
+        <small class="ws-campo__ayuda">Ej: "Primavera 2026", que se mostrará como "Workshop Primavera 2026"</small>
+      }
+    </label>
+
+    <label class="campo">
+      <span class="ws-campo__etiqueta">Fecha y hora del evento principal</span>
+      <!-- `max` deja el año en cuatro cifras. -->
+      <input class="ws-campo" type="datetime-local" formControlName="fecha" [max]="maximoFecha" />
+      <!-- De aquí sale el año que anuncia el encabezado: no se pregunta aparte. -->
+      @if (c.fecha.touched && c.fecha.hasError('required')) {
+        <small class="ws-campo__error">La fecha es obligatoria</small>
+      } @else if (c.fecha.touched && c.fecha.hasError('anio')) {
+        <small class="ws-campo__error">El año debe tener cuatro cifras</small>
+      } @else {
+        <small class="ws-campo__ayuda">El encabezado dirá «Workshop» y el año de esta fecha</small>
+      }
+    </label>
+
+    <div class="acciones">
+      <button mat-flat-button color="primary" type="submit" [disabled]="creando()">
+        {{ creando() ? 'Creando…' : 'Crear nuevo workshop' }}
+      </button>
+    </div>
+  </form>
+</div>

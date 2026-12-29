@@ -1,0 +1,15 @@
+# Ajustes de pnpm para el frontend.
+# Desde pnpm 10 los scripts de instalación de las dependencias no se ejecutan
+# salvo que se autoricen aquí; desde pnpm 11 este archivo es su único lugar.
+allowBuilds:
+  # Imprescindible: es el compilador que usa `ng build`.
+  esbuild: true
+  # Vigilancia de archivos de `ng serve`.
+  '@parcel/watcher': true
+  # Caché de compilación en disco de Angular.
+  lmdb: true
+  # Acelerador nativo de esa misma caché.
+  msgpackr-extract: true
+  # Dependencia del SDK de Auth0: su `postinstall` no aporta nada en el
+  # navegador, que es donde se usa la biblioteca.
+  browser-tabs-lock: false

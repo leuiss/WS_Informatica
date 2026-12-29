@@ -1,0 +1,242 @@
+.pagina { padding: var(--ws-espacio-titulo) 24px 64px; }
+
+.pagina--actualizando .indicadores,
+.pagina--actualizando .tarjetas {
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+
+.cabecera {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+}
+
+.cabecera__titulo { margin: 0; }
+
+.cabecera__bajada {
+  max-width: 640px;
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+  color: var(--ws-gris-tenue-2);
+}
+
+.cabecera__herramientas { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+.actualizado { font-size: 0.85rem; color: var(--ws-gris-tenue-2); }
+
+.aviso {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin: 0 0 24px;
+  padding: 40px 24px;
+  border-radius: 16px;
+  background: var(--ws-blanco);
+  text-align: center;
+  color: var(--ws-negro-leve);
+}
+
+.aviso p { margin: 0; }
+
+.aviso--error {
+  padding: 14px 18px;
+  background: color-mix(in srgb, var(--ws-rojo-oscuro) 10%, transparent);
+  color: var(--ws-rojo-oscuro);
+}
+
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  gap: 14px;
+  margin-bottom: 34px;
+}
+
+.indicador {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 2px;
+  padding: 16px 18px 18px;
+  border: 1px solid color-mix(in srgb, var(--ws-gris-tenue) 70%, transparent);
+  border-radius: 14px;
+  background: var(--ws-blanco);
+  font-family: var(--ws-fuente-base);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.indicador:hover { border-color: var(--ws-azul-claro); }
+.indicador:focus-visible { outline: 2px solid var(--ws-azul-claro); outline-offset: 2px; }
+
+.indicador__icono,
+.tarjeta__icono {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ws-azul-claro) 12%, transparent);
+  color: var(--ws-azul-claro);
+}
+
+.indicador__icono { width: 36px; height: 36px; margin-bottom: 10px; }
+
+.indicador__icono mat-icon,
+.tarjeta__icono mat-icon { width: 20px; height: 20px; font-size: 20px; }
+
+.indicador__valor { font-size: 1.9rem; font-weight: 800; line-height: 1.1; color: var(--ws-negro-total); }
+.indicador__etiqueta { font-size: 0.92rem; font-weight: 700; color: var(--ws-negro-leve); }
+.indicador__detalle { font-size: 0.78rem; color: var(--ws-gris-tenue-2); }
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 22px;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px 24px 24px;
+  border-radius: 16px;
+  background: var(--ws-blanco);
+  scroll-margin-top: 24px;
+}
+
+.tarjeta--ancha { grid-column: 1 / -1; }
+
+.tarjeta__cabecera {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+}
+
+.tarjeta__icono { width: 42px; height: 42px; }
+
+.tarjeta__titulo { margin: 0; font-size: 1.1rem; font-weight: 800; line-height: 1.25; color: var(--ws-negro-total); }
+.tarjeta__bajada { margin: 2px 0 0; font-size: 0.82rem; color: var(--ws-gris-tenue-2); }
+
+.tarjeta__total { display: grid; justify-items: end; margin: 0; }
+.tarjeta__total strong { font-size: 1.9rem; font-weight: 800; line-height: 1; color: var(--ws-negro-total); }
+
+.tarjeta__total span {
+  margin-top: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ws-gris-tenue-2);
+}
+
+.tarjeta__filtros {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ws-gris-tenue) 60%, transparent);
+}
+
+.filtro-lista {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.filtro-lista__etiqueta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ws-gris-tenue-2);
+}
+
+.filtro-lista__campo { width: min(280px, 100%); }
+
+.ediciones { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+
+.edicion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--ws-blanco-fondo);
+}
+
+.edicion__titulo { font-size: 0.92rem; font-weight: 600; color: var(--ws-negro-leve); }
+
+.edicion__estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ws-verde) 14%, transparent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ws-verde-oscuro);
+}
+
+.edicion__estado mat-icon { width: 16px; height: 16px; font-size: 16px; }
+
+.edicion__estado--privada {
+  background: color-mix(in srgb, var(--ws-gris-tenue) 40%, transparent);
+  color: var(--ws-gris-oscuro);
+}
+
+.ediciones__vacio { padding: 26px 0; text-align: center; font-size: 0.92rem; color: var(--ws-gris-tenue-2); }
+
+// «Convocatorias abiertas»: postulaciones e inscripciones, lado a lado
+.abiertas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+}
+
+.abiertas__grupo { display: grid; align-content: start; gap: 10px; min-width: 0; }
+
+.abiertas__titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--ws-negro-leve);
+}
+
+.abiertas__titulo mat-icon { width: 18px; height: 18px; font-size: 18px; color: var(--ws-azul-claro); }
+
+.abiertas__cuenta {
+  margin-left: auto;
+  padding: 1px 9px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ws-azul-claro) 12%, transparent);
+  font-size: 0.8rem;
+  color: var(--ws-azul-claro);
+}
+
+@media (max-width: 700px) {
+  .abiertas { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 1100px) {
+  .tarjetas { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .tarjeta { padding: 18px 16px 20px; }
+  .filtro-lista { grid-template-columns: minmax(0, 1fr); }
+  .tarjeta__cabecera { grid-template-columns: auto minmax(0, 1fr); }
+  .tarjeta__total { grid-column: 1 / -1; grid-auto-flow: column; justify-content: start; align-items: baseline; gap: 8px; }
+  .indicadores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .indicador { padding: 14px; }
+  .indicador__valor { font-size: 1.6rem; }
+}

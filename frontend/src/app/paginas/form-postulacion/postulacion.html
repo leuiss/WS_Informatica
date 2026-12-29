@@ -1,0 +1,119 @@
+<app-encabezado-2 titulo="Formulario de postulación" />
+
+<div class="ws-panel-base">
+<a class="volver" routerLink="/">
+  <mat-icon>arrow_back</mat-icon> Volver
+</a>
+<div class="ws-contenedor pagina">
+  @if (edicion(); as edicion) {
+
+    <!-- Con las postulaciones cerradas, el aviso ocupa el sitio del formulario.
+         La confirmación de un envío ya hecho se queda aunque se cierren
+         después. -->
+    @if (enviado()) {
+      <!-- El icono, en la esquina superior derecha; el título y el texto, al
+           centro. El botón lleva al inicio. -->
+      <div class="exito exito--recibida">
+        <mat-icon class="exito__esquina" svgIcon="portapapeles" />
+        <h2 class="exito__titulo">¡Postulación enviada!</h2>
+        <p>El equipo organizador revisará tu propuesta y se pondrá en contacto contigo</p>
+        <a mat-flat-button color="primary" routerLink="/">Ir a inicio</a>
+      </div>
+    } @else if (abiertas()) {
+      <form class="formulario" [formGroup]="formulario" (ngSubmit)="enviar()">
+        <p class="edicion-destino ancho-completo">
+          <mat-icon svgIcon="calendario" /> Postulas al workshop  <strong>{{ edicion.titulo }}</strong>
+        </p>
+
+        @let c = formulario.controls;
+        <div class="campo ancho-completo">
+          <input class="ws-campo" formControlName="nombreApellido" placeholder="Nombres y Apellidos"
+                 aria-label="Nombres y Apellidos" autocomplete="name" [maxlength]="maximos.nombreApellido" />
+          @if (c.nombreApellido.invalid && c.nombreApellido.touched) {
+            <small class="ws-campo__error">Mínimo {{ minimos.nombreApellido }} caracteres</small>
+          }
+        </div>
+
+        <div class="campo">
+          <input class="ws-campo" type="email" formControlName="correo" placeholder="Correo"
+                 aria-label="Correo" autocomplete="email" [maxlength]="maximos.correo" />
+          @if (c.correo.invalid && c.correo.touched) {
+            <small class="ws-campo__error">Ingresa un correo válido</small>
+          }
+        </div>
+
+        <div class="campo">
+          <input class="ws-campo" type="tel" formControlName="fono" placeholder="Teléfono / WhatsApp (opcional)"
+                 aria-label="Teléfono o WhatsApp, opcional" autocomplete="tel" [maxlength]="maximos.fono" />
+          @if (c.fono.invalid && c.fono.touched) {
+            <small class="ws-campo__error">Mínimo {{ minimos.fono }} caracteres, o vacío</small>
+          }
+        </div>
+
+        <div class="campo ancho-completo">
+          <input class="ws-campo" formControlName="organizacion" placeholder="Empresa, institución o tesista"
+                 aria-label="Empresa, institución o tesista" [maxlength]="maximos.organizacion" />
+          @if (c.organizacion.invalid && c.organizacion.touched) {
+            <small class="ws-campo__error">Mínimo {{ minimos.organizacion }} caracteres</small>
+          }
+        </div>
+
+        <div class="modalidad" role="radiogroup" aria-labelledby="titulo-modalidad">
+          <span id="titulo-modalidad" class="modalidad__titulo">Modalidad</span>
+          <div class="modalidad__opciones">
+            <label class="ws-opcion">
+              <input type="radio" formControlName="modalidad" value="exposicion" /> Exposición
+            </label>
+            <label class="ws-opcion">
+              <input type="radio" formControlName="modalidad" value="taller" /> Taller
+            </label>
+          </div>
+        </div>
+
+        <div class="campo ancho-completo">
+          <input class="ws-campo" formControlName="titulo" placeholder="Título descriptivo"
+                 aria-label="Título descriptivo" [maxlength]="maximos.titulo" />
+          @if (c.titulo.invalid && c.titulo.touched) {
+            <small class="ws-campo__error">Mínimo {{ minimos.titulo }} caracteres</small>
+          }
+        </div>
+
+        <div class="campo campo--resumen ancho-completo">
+          <textarea class="ws-campo ws-campo--area" formControlName="resumen"
+                    placeholder="Resumen explicativo de tu propuesta"
+                    aria-label="Resumen explicativo de tu propuesta" [maxlength]="maximos.resumen"></textarea>
+          @if (c.resumen.invalid && c.resumen.touched) {
+            <small class="ws-campo__error">Mínimo {{ minimos.resumen }} caracteres</small>
+          }
+        </div>
+
+        @if (c.modalidad.value === 'taller') {
+          <div class="campo campo--requisitos ancho-completo">
+            <textarea class="ws-campo ws-campo--area" formControlName="requisitos"
+                      placeholder="Requisitos o material necesario (opcional)"
+                      aria-label="Requisitos o material necesario, opcional"
+                      [maxlength]="maximos.requisitos"></textarea>
+          </div>
+        }
+
+        <app-captcha class="ancho-completo" />
+
+        <div class="acciones">
+          <button mat-flat-button color="primary" type="submit" [disabled]="enviando()">
+            <mat-icon>send</mat-icon> {{ enviando() ? 'Enviando…' : 'Enviar postulación' }}
+          </button>
+        </div>
+      </form>
+    } @else {
+      <aside class="ws-nota cerradas">Las postulaciones de esta edición están cerradas</aside>
+    }
+
+  } @else {
+    @if (edicion() === null) {
+      <aside class="ws-nota cerradas">Las postulaciones están cerradas</aside>
+    } @else {
+      <p class="vacio">Cargando el formulario…</p>
+    }
+  }
+</div>
+</div>

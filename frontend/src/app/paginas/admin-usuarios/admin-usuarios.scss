@@ -1,0 +1,180 @@
+.pagina { padding: var(--ws-espacio-titulo) 24px 64px; }
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 50px;
+}
+
+.cabecera__titulo { margin: 0; }
+.cabecera__herramientas { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.borrar { background: var(--ws-rojo-oscuro) !important; }
+
+// El recuadro es el de todos los campos "ws-campo--buscador" que está en styles.scss
+.buscador { min-width: 240px; }
+
+// El recuadro que contiene la tabla
+.tabla-envoltorio {
+  overflow-x: auto;
+  border-radius: 8px;
+  background: var(--ws-blanco);
+}
+
+.tabla {
+  width: 100%;
+  min-width: 920px;
+  border-collapse: collapse;
+}
+
+// Encabezado de cada columna y cada fila ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+.tabla th {
+  text-align: left;
+  font-family: var(--ws-fuente-base);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ws-blanco);
+  background: var(--ws-azul);
+  padding: 12px 10px;
+}
+
+// Cada fila
+.tabla td {
+  padding: calc(11px + 0.05lh) 10px;
+  font-size: 1rem;
+  color: var(--ws-negro-leve);
+}
+
+// La casilla
+.col-check { width: 46px; }
+.tabla .col-check { padding-block: 0; }
+// "Seleccionar todos"
+th.col-check mat-checkbox {
+  --mat-checkbox-unselected-icon-color: var(--ws-blanco);
+  --mat-checkbox-unselected-hover-icon-color: var(--ws-blanco);
+  --mat-checkbox-unselected-focus-icon-color: var(--ws-blanco);
+  --mat-checkbox-disabled-unselected-icon-color: var(--ws-blanco);
+}
+// Marcadas, la de la cabecera y las de las filas
+.col-check mat-checkbox {
+  --mat-checkbox-selected-icon-color: var(--ws-verde);
+  --mat-checkbox-selected-hover-icon-color: var(--ws-verde);
+  --mat-checkbox-selected-focus-icon-color: var(--ws-verde);
+  --mat-checkbox-disabled-selected-icon-color: var(--ws-gris-tenue);
+}
+
+.fila--inactiva > td:not(.col-estado) { opacity: 0.45; }
+
+.estado-cuenta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--ws-fuente-base);
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.estado-cuenta mat-icon { font-size: 26px; width: 26px; height: 26px; color: var(--ws-verde); }
+.estado-cuenta--desactivada { color: var(--ws-gris-tenue); }
+.estado-cuenta--desactivada mat-icon { color: var(--ws-rojo-oscuro); }
+
+.propia {
+  cursor: help;
+}
+
+// Desplegables y campos de la tabla en modo edición
+.control-tabla { width: 100%; min-width: 5rem; }
+.control-tabla--fono { min-width: 7.5rem; }
+.control-tabla--nombre { min-width: 12rem; }
+.control-tabla--lista { min-width: 11rem; }
+
+.tabla--edicion td { padding-inline: 6px; }
+
+// Una fila
+.tabla--edicion tr:has(.ws-campo) > td { padding-block: calc((1.1lh + 22px - 40px) / 2); }
+
+// El administrador no tiene edición vinculada: alcanza a todas
+.sin-edicion { color: var(--ws-gris-tenue); font-style: italic; }
+
+// El equipo de un colaborador, o «No aplica»: en una sola línea
+.col-equipo { white-space: nowrap; }
+
+.vacio { text-align: center; color: var(--ws-gris-tenue); }
+
+.paginacion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.paginacion__rango {
+  color: var(--ws-negro-leve);
+  font-family: var(--ws-fuente-base);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 6px 10px;
+}
+
+.paginacion__controles {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--ws-fuente-base);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.nuevo { display: flex; align-items: center; gap: 12px; margin-top: 28px; }
+
+.formulario-nuevo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 14px;
+  margin-top: 16px;
+  background: var(--ws-blanco);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+// Cada campo (`ws-campo`, styles.scss)
+.campo .ws-campo { width: 100%; }
+
+// En su propia fila, abajo a la derecha del formulario.
+.formulario-nuevo__enviar { grid-column: 1 / -1; justify-self: end; }
+
+// Enlace de un solo uso ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+.enlace-contrasena {
+  margin-top: 18px;
+  background: var(--ws-amarillo);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.enlace-contrasena p { margin: 0 0 12px; font-size: 1rem; }
+
+.enlace-contrasena__fila {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+// Enlace en sí: un campo de solo lectura (`ws-campo`), lo que quede de la fila
+.enlace-contrasena__fila .ws-campo {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .formulario-nuevo { grid-template-columns: 1fr; }
+}

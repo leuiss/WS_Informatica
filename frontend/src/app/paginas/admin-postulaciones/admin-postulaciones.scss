@@ -1,0 +1,187 @@
+.pagina { padding: var(--ws-espacio-titulo) 24px 64px; }
+
+.cabecera,
+.herramientas,
+.ediciones { width: 75%; margin-inline: auto; }
+.cabecera__titulo { margin: 0; }
+
+// ─── Herramientas ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+.herramientas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+  margin-bottom: 50px;
+}
+
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+
+// El texto que está a la derecha de los filtros
+.resumen { margin: 0; font-size: 1rem; white-space: nowrap; color: var(--ws-negro-leve); }
+
+// Píldoras filtro
+.filtro-tipo {
+  padding: 5px 12px;
+  border: 1px solid var(--ws-gris-tenue);
+  border-radius: 12px;
+  background: var(--ws-blanco);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ws-gris-tenue-2);
+  cursor: pointer;
+}
+
+.filtro-tipo:hover:not(.filtro-tipo--activo) { background: color-mix(in srgb, var(--ws-gris-tenue) 35%, transparent); }
+.filtro-tipo:focus-visible { outline: 2px solid var(--ws-azul-claro); outline-offset: 2px; }
+
+.filtro-tipo--activo {
+  background: var(--ws-azul);
+  color: var(--ws-blanco);
+  border: none;
+
+}
+
+// El buscador y el estado, juntos al final de la fila
+.herramientas__derecha {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex: 1 1 calc(120px + 12px + 140px);
+  margin-left: auto;
+}
+
+.buscador {
+  flex: 1 1 120px;
+  max-width: 240px;
+}
+
+// Desplegable de "Estado"
+.filtro {
+  flex: none;
+  width: 140px;
+  border: 0;
+  border: 1px solid var(--ws-gris-tenue);
+}
+
+// ─── Acordeón "app-acordeon" ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+.ediciones { display: grid; gap: 20px; }
+
+.lista { display: grid; }
+
+.fila { display: flex; align-items: center; }
+.fila .postulacion { flex: 1; min-width: 0; }
+.borrar { flex: none; margin-right: 12px; }
+.borrar mat-icon { width: 26px; height: 26px; }
+
+// Cada fila es un botón que abre la postulación
+.postulacion {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  min-height: 80px;
+  padding: 7px 22px;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+// Al pasar el cursor, la fila se destaca
+.postulacion:hover { background: var(--ws-blanco);}
+.postulacion:focus-visible { outline: 2px solid var(--ws-azul-claro); outline-offset: -2px; }
+
+.postulacion__icono {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.postulacion__icono mat-icon {
+  width: 44px;
+  height: 44px;
+  font-size: 44px;
+  color: var(--ws-gris-tenue-2);
+}
+
+.postulacion__info { display: grid; gap: 4px; min-width: 0; }
+
+.postulacion__titulo {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ws-negro-leve);
+  overflow-wrap: anywhere;
+}
+
+.postulacion__detalle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+.postulacion__nombre,
+.postulacion__organizacion {
+  min-width: 0;
+  font-size: 1rem;
+  color: var(--ws-negro-leve);
+  overflow-wrap: anywhere;
+}
+
+// Píldora de taller/exposición ──────────────────────────────────────────────────────────────────────────────────────
+.etiqueta {
+  flex: none;
+  padding: 0 8px;
+  border: 1px solid var(--ws-azul);
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ws-azul);
+}
+
+.etiqueta--taller { border-color: var(--ws-rojo-oscuro); color: var(--ws-rojo-oscuro); }
+
+// Circulo de "estado"
+.estado {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ws-gris-oscuro);
+}
+
+.estado--aceptada { background: var(--ws-verde-oscuro); }
+.estado--rechazada { background: var(--ws-rojo-oscuro); }
+
+// ─── Sin postulaciones ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+.vacio { text-align: center; color: var(--ws-gris-tenue); padding: 40px 0; }
+.sin-postulaciones { text-align: center; margin: 40px auto; }
+
+// ─── Pantallas estrechas ─────────────────────────────────────────
+
+@media (max-width: 640px) {
+  // A todo el ancho: al 75 % el acordeón quedaba en unos 240 px.
+  .cabecera,
+  .herramientas,
+  .ediciones { width: auto; }
+  .resumen { white-space: normal; }
+  .herramientas__derecha { flex-basis: 100%; margin-left: 0; }
+  .buscador { max-width: none; }
+  // A los 16 px de relleno de la pestaña del acordeón en un teléfono; el
+  // círculo del estado cabe en la misma fila.
+  .postulacion { gap: 15px; padding-inline: 16px; }
+}

@@ -1,0 +1,216 @@
+// Sin sala que enseñar, el panel no ocupa sitio en la rejilla de la página.
+:host { display: block; min-width: 0; }
+:host:empty { display: none; }
+
+// Como el panel de los documentos, a su derecha. Sin `overflow: hidden`: la
+// franja del formulario se ajusta a las esquinas con su propio radio.
+.sala {
+  --sala-relleno-x: 24px;
+  --sala-relleno-y: 22px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: var(--sala-relleno-y) var(--sala-relleno-x);
+  background: var(--ws-blanco);
+  border: 1px solid var(--ws-gris-tenue);
+  border-radius: 12px;
+}
+
+// ─── Cabecera: título, estado y «Abrir/Cerrar sala» ─────────────────────────────
+
+.sala__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sala__titulo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.sala__estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: var(--ws-blanco-fondo);
+  color: var(--ws-negro-leve);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+// «En vivo»: el mismo distintivo de la tarjeta del expositor en la página de la
+// edición (`.expositor__vivo` en `workshop.scss`), con su punto que late.
+.sala__estado--abierta {
+  padding: 3px 10px;
+  background: var(--ws-rojo-oscuro);
+  color: var(--ws-blanco);
+  font-size: 0.72rem;
+}
+
+.sala__punto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ws-blanco);
+  animation: vivo-latido 1.4s ease-in-out infinite;
+}
+
+@keyframes vivo-latido {
+  50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sala__punto { animation: none; }
+}
+
+.boton-cerrar { background: var(--ws-rojo-oscuro) !important; color: var(--ws-blanco) !important; }
+
+// ─── Zonas: la lista (para leer) y el formulario (para escribir) ────────────────
+
+.zona { display: flex; flex-direction: column; gap: 12px; }
+
+// Cuatro veces el espacio de siempre bajo la cabecera (14 px → 56 px): los 14
+// del `gap` del panel más 42 de margen.
+.zona--lista { margin-top: 42px; }
+
+.zona__titulo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.9rem;
+  // El mismo peso que el título del panel (un h3, en negrita normal)
+  font-weight: 700;
+  color: var(--ws-negro-total);
+}
+
+// El número de preguntas, entre paréntesis y sin negrita
+.zona__cuenta { font-weight: 400; color: var(--ws-negro-leve); }
+
+// Separado de la lista por la misma línea que hay bajo la cabecera
+// Cuatro veces el espacio de siempre a cada lado de la línea (14 px → 56 px):
+// los 14 del `gap` del panel más 42 de margen arriba, y 56 de relleno abajo.
+.zona--escribir {
+  margin-top: 42px;
+  padding-top: 56px;
+  border-top: 2px solid var(--ws-gris-tenue);
+}
+
+.zona__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+// «Haz tu pregunta» a la izquierda; «Te quedan X preguntas», a la derecha
+.zona__fila .restantes { margin-left: auto; }
+
+.restantes {
+  padding: 3px 12px;
+  border: 1px solid var(--ws-gris-tenue);
+  border-radius: 99px;
+  background: var(--ws-blanco);
+  color: var(--ws-negro-leve);
+  font-size: 0.78rem;
+}
+
+.restantes strong { color: var(--ws-negro-total); }
+
+// ─── Formulario ─────────────────────────────────────────────────────────────────
+
+.formulario { display: flex; flex-direction: column; gap: 10px; }
+
+.campo { display: flex; flex-direction: column; gap: 4px; }
+.campo .ws-campo--area { --campo-lineas: 3; background: var(--ws-blanco); }
+
+.campo__pie { font-size: 0.75rem; }
+
+// El nombre y «Enviar», en la misma línea
+.formulario__fila { display: flex; align-items: stretch; flex-wrap: wrap; gap: 10px; }
+.formulario__nombre { flex: 1 1 200px; min-width: 0; background: var(--ws-blanco); }
+.formulario__enviar { flex: none; min-height: 42px; }
+
+// ─── Cajas de aviso ─────────────────────────────────────────────────────────────
+
+.caja {
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid var(--ws-gris-tenue);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.caja--blanca { background: var(--ws-blanco); }
+
+// ─── Las preguntas, en orden cronológico ────────────────────────────────────────
+
+.preguntas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 520px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.pregunta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--ws-blanco-fondo);
+}
+
+// Solo la ve quien modera: punteada, para no confundirla con las públicas
+.pregunta--oculta {
+  border-style: dashed;
+  border-color: var(--ws-gris-tenue-2);
+  opacity: 0.75;
+}
+
+.pregunta__cabecera { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; font-size: 0.8rem; }
+.pregunta__autor { color: var(--ws-azul-claro); }
+.pregunta__hora { color: var(--ws-negro-leve); }
+
+.pregunta__marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--ws-verde-oscuro);
+}
+
+.pregunta__marca mat-icon { font-size: 16px; width: 16px; height: 16px; }
+.pregunta__marca--oculta { color: var(--ws-negro-leve); }
+
+.pregunta__texto { margin: 0; font-size: 0.95rem; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+
+.pregunta__acciones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.pregunta__acciones button { --mat-button-outlined-container-height: 32px; font-size: 0.8rem; }
+
+.boton-blanco { background: var(--ws-blanco) !important; }
+
+// «Respondida» marcada: el botón se rellena de verde
+.boton-respondida {
+  background: var(--ws-verde-oscuro) !important;
+  border-color: var(--ws-verde-oscuro) !important;
+  color: var(--ws-blanco) !important;
+}

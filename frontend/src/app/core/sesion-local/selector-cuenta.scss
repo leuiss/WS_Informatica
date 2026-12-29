@@ -1,0 +1,42 @@
+.titulo { text-align: center; }
+
+.mensaje { margin: 0 0 14px; font-size: 1rem; color: var(--ws-negro-total); }
+
+.error { margin: 0; font-size: 0.95rem; color: var(--ws-rojo-oscuro); }
+
+.cuentas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cuenta {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 10px 22px;
+  border: 2px solid var(--ws-gris-tenue);
+  border-radius: 12px;
+  background: var(--ws-blanco);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cuenta:hover,
+.cuenta:focus-visible { border-color: var(--ws-azul-claro); }
+
+.cuenta.actual { border-color: var(--ws-azul); }
+
+.nombre { font-weight: 700; color: var(--ws-negro-total); }
+
+.detalle { font-size: 0.9rem; color: var(--ws-gris-oscuro); }
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 24px 20px;
+}

@@ -1,0 +1,194 @@
+
+<!-- ===================== Portada ===================== -->
+
+<section class="portada" [class.portada--edicion]="editando()">
+  <app-marco-medio clave="inicio.portada" tipo="imagen" [fondo]="true"
+                   [editable]="editando()" />
+  <div class="portada__velo" aria-hidden="true"></div>
+  <div class="portada__contenido">
+    <app-panel-logos class="portada__marcas" />
+    <div class="portada__texto">
+      <h1 class="portada__titulo">
+        Workshop de <span class="portada__titulo-final">INFORMÁTICA</span>
+      </h1>
+      <p class="portada__lema">
+        <mat-icon class="portada__flecha" aria-hidden="true">chevron_right</mat-icon>
+        <span>Conecta con el mundo profesional y descubre las <br>últimas
+          <span class="portada__resaltado">tendencias tecnológicas</span><span class="portada__cursor" aria-hidden="true"></span></span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Panel base ===================== -->
+
+<div class="ws-panel-base">
+  <div class="ws-contenedor">
+
+  <!-- ===================== ¿En qué consiste? ===================== -->
+
+  <section class="ws-seccion" appAparecer="abajo">
+    <!-- Con el espaciado entre letras justo para medir lo que su texto de debajo (inicio.ts). -->
+    <h2 #queEsTitulo class="ws-seccion__titulo ws-seccion__titulo--izquierda">¿En qué consiste el workshop?</h2>
+    <div class="que-es__contenido">
+      <app-marco-medio #queEsVideo class="que-es__video" clave="inicio.que-es.video" tipo="video"
+                       [editable]="editando()" />
+      <div #queEsTexto class="panel-texto que-es">
+        <p class="que-es__texto">
+          El Workshop de Informática es un evento organizado por la Escuela de
+          <strong>Ingeniería Civil en Informática</strong> y el Instituto de Informática
+          de la Universidad Austral de Chile, que consiste en un
+          <strong>ciclo de charlas y talleres</strong> orientados a fomentar el
+          intercambio de conocimientos y la vinculación con el mundo profesional.
+        </p>
+        <p class="que-es__texto">
+          En esta instancia participan <strong>estudiantes</strong> de último año de la
+          carrera, junto con destacados <strong>profesionales de empresas</strong> e
+          instituciones vinculadas al área de la informática, quienes comparten sus
+          experiencias, conocimientos y perspectivas sobre los desafíos y avances del
+          sector tecnológico.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <!-- ===================== Invitación ===================== -->
+
+  <section class="franja invitaciones">
+    <div class="ws-contenedor invitaciones__interior">
+      <div class="invitaciones__texto" appAparecer="derecha">
+        <h2 #otroTitulo class="franja__titulo">Invitación abierta</h2>
+        <!-- Con la letra del texto de «¿En qué consiste…?», que se ajusta al alto del video (inicio.ts). -->
+        <p #invitacionTexto class="invitaciones__bajada"
+           [attr.contenteditable]="editando()"
+           [class.editable]="editando()"
+           [textContent]="contenido.obtener('inicio.que-es.p2')"
+           (beforeinput)="limitar('inicio.que-es.p2', $event)"
+           (blur)="editar('inicio.que-es.p2', $event)"></p>
+      </div>
+
+      <article class="invitacion" appAparecer="izquierda">
+        <app-marco-medio class="invitacion__imagen" clave="inicio.charlas.imagen"
+                         tipo="imagen" [editable]="editando()" />
+        <h3 class="invitacion__titulo"
+            [attr.contenteditable]="editando()"
+            [class.editable]="editando()"
+            [textContent]="contenido.obtener('inicio.charlas.titulo')"
+            (beforeinput)="limitar('inicio.charlas.titulo', $event)"
+            (blur)="editar('inicio.charlas.titulo', $event)"></h3>
+      </article>
+      <article class="invitacion invitacion--baja" appAparecer="izquierda">
+        <app-marco-medio class="invitacion__imagen" clave="inicio.talleres.imagen"
+                         tipo="imagen" [editable]="editando()" />
+        <h3 class="invitacion__titulo"
+            [attr.contenteditable]="editando()"
+            [class.editable]="editando()"
+            [textContent]="contenido.obtener('inicio.talleres.titulo')"
+            (beforeinput)="limitar('inicio.talleres.titulo', $event)"
+            (blur)="editar('inicio.talleres.titulo', $event)"></h3>
+      </article>
+    </div>
+  </section>
+
+  <div class="ws-contenedor">
+
+  <!-- ===================== ¿Por qué participar? ===================== -->
+
+  <section class="ws-seccion" appAparecer="abajo">
+    <h2 #otroTitulo class="ws-seccion__titulo ws-seccion__titulo--izquierda">¿Por qué participar?</h2>
+    <div class="razones">
+      <div class="ws-grilla-3">
+        @for (numero of razones; track numero) {
+          <article class="razon">
+            <app-marco-medio class="razon__imagen"
+                             [clave]="'inicio.razon.' + numero"
+                             tipo="imagen" [editable]="editando()" />
+            <div class="panel-texto razon__cuerpo">
+              <h3 class="razon__titulo"
+                  [attr.contenteditable]="editando()"
+                  [class.editable]="editando()"
+                  [textContent]="contenido.obtener('inicio.razon.' + numero + '.titulo')"
+                  (beforeinput)="limitar('inicio.razon.' + numero + '.titulo', $event)"
+                  (blur)="editar('inicio.razon.' + numero + '.titulo', $event)"></h3>
+              <p #razonTexto class="razon__texto"
+                 [attr.contenteditable]="editando()"
+                 [class.editable]="editando()"
+                 [textContent]="contenido.obtener('inicio.razon.' + numero + '.texto')"
+                 (beforeinput)="limitar('inicio.razon.' + numero + '.texto', $event)"
+                 (blur)="editar('inicio.razon.' + numero + '.texto', $event)"></p>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Auspiciadores ===================== -->
+
+  @if (auspiciadores.visibles().length || editando()) {
+    <section class="ws-seccion auspiciadores">
+      <div class="auspiciadores__cabecera">
+        <h2 class="franja__titulo auspiciadores__titulo">
+          <span>Auspiciadores</span> <span>Históricos Destacados</span>
+        </h2>
+      </div>
+      <app-carrusel-auspiciadores class="auspiciadores__carrusel" [editando]="editando()" />
+    </section>
+  }
+
+  </div>
+
+  <!-- ===================== Historia ===================== -->
+
+  <section class="franja historia">
+    <div class="ws-contenedor historia__interior">
+      <div class="historia__texto">
+        <p class="franja__antetitulo">Desde 2014</p>
+        <h2 class="franja__titulo">¡Años de historia!</h2>
+        <p class="historia__bajada"
+           [attr.contenteditable]="editando()"
+           [class.editable]="editando()"
+           [textContent]="contenido.obtener('inicio.historia')"
+           (beforeinput)="limitar('inicio.historia', $event)"
+           (blur)="editar('inicio.historia', $event)"></p>
+
+        <div class="historia__acciones">
+          <a mat-flat-button class="historia__boton historia__boton--principal" routerLink="/ediciones">
+            Ediciones Anteriores
+          </a>
+          <a mat-stroked-button class="historia__boton historia__boton--borde" routerLink="/repositorio">
+            Repositorio
+          </a>
+        </div>
+      </div>
+
+      <div class="cifras">
+        @for (cifra of cifras; track cifra.numero) {
+          @let clave = 'inicio.cifra.' + cifra.numero + '.valor';
+          @let valor = contenido.obtener(clave);
+          @let icono = esIcono(valor);
+          <div class="cifra">
+            <strong class="cifra__valor" [class.cifra__valor--icono]="icono"
+                    [appConteo]="valor" [duracion]="cifra.duracion" [quieto]="editando()"
+                    [attr.aria-hidden]="(icono && !editando()) || null"
+                    [attr.contenteditable]="editando()"
+                    [class.editable]="editando()"
+                    (beforeinput)="limitar(clave, $event)"
+                    (blur)="editar(clave, $event)"></strong>
+            <span class="cifra__etiqueta">{{ cifra.etiqueta }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== Postulación ===================== -->
+
+<section class="postulacion">
+  <div class="ws-contenedor">
+    <app-postulacion-workshop />
+  </div>
+</section>

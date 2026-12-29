@@ -1,0 +1,135 @@
+<header class="encabezado" [class.encabezado--desplazado]="desplazado()">
+  <div class="encabezado__interior">
+
+    <!-- En el celular, los enlaces van en un menú flotante, como el de usuario: no empujan la página. -->
+    <button #hamburguesa class="hamburguesa" type="button" aria-label="Abrir menú"
+            [matMenuTriggerFor]="menuNavegacion"
+            (menuOpened)="menuMovilAbierto.set(true); colocarMenu('navegacion')"
+            (menuClosed)="menuMovilAbierto.set(false)">
+      <mat-icon>{{ menuMovilAbierto() ? 'close' : 'menu' }}</mat-icon>
+    </button>
+
+    <mat-menu #menuNavegacion="matMenu" class="menu-usuario menu-navegacion" xPosition="after">
+      <nav class="menu-navegacion__contenido" aria-label="Páginas">
+        <a mat-menu-item routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }"
+           class="menu-navegacion__enlace" disableRipple>Inicio</a>
+        @if (workshops.ultimaEdicionPublica(); as edicion) {
+          <a mat-menu-item [routerLink]="['/workshop', edicion.slug]" routerLinkActive="activo"
+             class="menu-navegacion__enlace" disableRipple>Workshop {{ edicion.fecha | fechaEvento: 'anio' }}</a>
+        }
+        <a mat-menu-item routerLink="/ediciones" routerLinkActive="activo"
+           class="menu-navegacion__enlace" disableRipple>Ediciones pasadas</a>
+        <a mat-menu-item routerLink="/repositorio" routerLinkActive="activo"
+           class="menu-navegacion__enlace" disableRipple>Repositorio</a>
+      </nav>
+    </mat-menu>
+
+    <nav class="navegacion">
+      <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+      @if (workshops.ultimaEdicionPublica(); as edicion) {
+        <a [routerLink]="['/workshop', edicion.slug]" routerLinkActive="activo">
+          Workshop {{ edicion.fecha | fechaEvento: 'anio' }}
+        </a>
+      }
+      <a routerLink="/ediciones" routerLinkActive="activo">Ediciones pasadas</a>
+      <a routerLink="/repositorio" routerLinkActive="activo">Repositorio</a>
+    </nav>
+
+    <div class="acciones">
+      <button #avatar mat-icon-button type="button" [matMenuTriggerFor]="menuUsuario" class="avatar"
+              (menuOpened)="colocarMenu('usuario')"
+              [class.avatar--conectado]="auth.autenticado()"
+              [attr.aria-label]="auth.autenticado()
+                ? 'Menú de usuario · sesión iniciada como ' + auth.nombreCompleto()
+                : 'Menú de usuario · sin sesión'">
+        <mat-icon svgIcon="persona" />
+      </button>
+
+      @if (auth.puedeEditarAlgo()) {
+        <button mat-icon-button type="button" class="boton-edicion"
+                [class.boton-edicion--activo]="auth.editando()"
+                (click)="bloqueo.alternarModoEdicion()"
+                [attr.aria-pressed]="auth.editando()"
+                [title]="auth.editando() ? 'Desactivar modo edición' : 'Activar modo edición'">
+          <mat-icon svgIcon="lapiz" />
+        </button>
+      }
+
+      <mat-menu #menuUsuario="matMenu" class="menu-usuario" xPosition="before">
+        @if (auth.autenticado()) {
+          <div class="menu-usuario__contenido">
+            <div class="menu-usuario__cabecera">
+              <span class="menu-usuario__iniciales" aria-hidden="true">{{ iniciales() }}</span>
+              <span class="menu-usuario__persona">
+                <strong>{{ auth.nombreCompleto() }}</strong>
+                <small>{{ auth.rol() }}</small>
+              </span>
+              <button mat-menu-item type="button" class="menu-usuario__salir" disableRipple
+                      aria-label="Cerrar sesión" title="Cerrar sesión" (click)="bloqueo.cerrarSesion()">
+                <mat-icon>logout</mat-icon>
+              </button>
+            </div>
+
+            <div class="menu-usuario__accesos">
+              @if (auth.tieneRol('tallerista')) {
+                <a mat-menu-item routerLink="/mis-talleres" routerLinkActive="activo" class="menu-usuario__acceso" disableRipple>
+                  <mat-icon svgIcon="taller" />Ver mis<br>Talleres
+                </a>
+              }
+              @if (auth.tieneRol('expositor')) {
+                <a mat-menu-item routerLink="/mis-exposiciones" routerLinkActive="activo" class="menu-usuario__acceso" disableRipple>
+                  <mat-icon svgIcon="exposicion" />Ver mis<br>Exposiciones
+                </a>
+              }
+              @if (auth.veOrganizacion()) {
+                <a mat-menu-item routerLink="/organizacion" routerLinkActive="activo" class="menu-usuario__acceso" disableRipple>
+                  <mat-icon>groups</mat-icon>Organización<br>Previa
+                </a>
+              }
+              @if (auth.puede('usuarios.ver')) {
+                <a mat-menu-item routerLink="/admin/usuarios" routerLinkActive="activo" class="menu-usuario__acceso" disableRipple>
+                  <mat-icon>manage_accounts</mat-icon>Gestionar<br>Usuarios
+                </a>
+              }
+              @if (auth.puede('instancia.ver-ocultas')) {
+                <a mat-menu-item routerLink="/admin/ediciones" routerLinkActive="activo" class="menu-usuario__acceso" disableRipple>
+                  <mat-icon>collections_bookmark</mat-icon>Ver todas<br>Las ediciones
+                </a>
+              }
+              @if (auth.puede('postulaciones.ver')) {
+                <a mat-menu-item routerLink="/admin/postulaciones" routerLinkActive="activo" class="menu-usuario__acceso" disableRipple>
+                  <mat-icon>assignment_ind</mat-icon>Gestionar las<br>Postulaciones
+                </a>
+              }
+              @if (auth.puede('inscripciones.ver')) {
+                <a mat-menu-item routerLink="/admin/inscripciones" routerLinkActive="activo" class="menu-usuario__acceso" disableRipple>
+                  <mat-icon>assignment_turned_in</mat-icon>Ver las<br>Inscripciones
+                </a>
+              }
+              @if (auth.puede('estadisticas.ver')) {
+                <a mat-menu-item routerLink="/admin/estadisticas" routerLinkActive="activo" class="menu-usuario__acceso" disableRipple>
+                  <mat-icon>insights</mat-icon>Panel de<br>Estadísticas
+                </a>
+              }
+              @if (auth.puede('instancia.crear')) {
+                <a mat-menu-item routerLink="/admin/nuevo-workshop" routerLinkActive="activo" class="menu-usuario__acceso" disableRipple>
+                  <mat-icon>add_box</mat-icon>Crear<br>Nuevo Workshop
+                </a>
+              }
+            </div>
+          </div>
+        } @else {
+          <div class="menu-usuario__contenido menu-usuario__contenido--visitante">
+            <button mat-menu-item type="button" class="menu-usuario__acceso" disableRipple
+                    (click)="auth.iniciarSesion()">
+              <mat-icon>login</mat-icon>Iniciar sesión
+            </button>
+          </div>
+        }
+      </mat-menu>
+    </div>
+  </div>
+  <!-- La cinta amarilla del modo edición (compartido/barra-edicion, con la
+       barra de abajo). Dentro del encabezado, para que quede fija con él. -->
+  <app-cinta-edicion />
+</header>

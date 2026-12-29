@@ -1,0 +1,63 @@
+.pie {
+  background: var(--ws-azul);
+  margin-top: var(--pie-separacion, 50px); // Si la página termina con el panel base, 0: el hueco lo deja el panel (styles.scss)
+  padding-bottom: var(--alto-barra-edicion, 0px);
+  --pie-fuente-texto: var(--ws-fuente-base);
+}
+
+.pie__interior {
+  max-width: 90%; //ANCHO DEL PIE DE PÁGINA
+  margin: 0 auto;
+  padding: 50px 0px 50px; //ARRIBA, INTERNO, ABAJO
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-evenly;
+  gap: 50px;
+}
+
+.pie h4 {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  color: var(--ws-blanco); // "Contacto" "Síguenos" y "Workshop"
+}
+
+.pie p {
+  margin: 0 0 10px; // 10px es el espacio inferior de cada línea
+  font-family: var(--pie-fuente-texto);
+  font-size: 0.9rem;
+  color: var(--ws-blanco);
+}
+
+.pie a { color: var(--ws-blanco); text-decoration: none; }
+.pie a:hover { text-decoration: underline; }
+
+.pie__red,
+.pie__dato {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pie__red { display: inline-flex; }
+
+.pie__icono {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--ws-blanco);
+}
+
+.pie__legal {
+  border-top: 1px solid color-mix(in srgb, var(--ws-blanco) 15%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  font-family: var(--pie-fuente-texto);
+  font-size: 0.9rem;
+  color: var(--ws-blanco);
+}
+
+@media (max-width: 900px) {
+  .pie__interior { grid-template-columns: 1fr; gap: 20px; }
+}

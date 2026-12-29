@@ -1,0 +1,33 @@
+.pantalla {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 90px 24px;
+}
+
+// Icono de Candado
+.icono {
+  font-size: 56px;
+  width: 56px; height: 56px;
+  color: var(--ws-rojo-oscuro);
+}
+
+// 403
+h2 {
+  font-family: var(--ws-fuente-base);
+  font-size: 6rem;
+  font-weight: 700;
+  color: var(--ws-azul);
+  margin: 0;
+}
+
+// Texto de Acceso restringido
+p {
+  color: var(--ws-azul);
+  max-width: 480px;
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.acciones { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; justify-content: center; }

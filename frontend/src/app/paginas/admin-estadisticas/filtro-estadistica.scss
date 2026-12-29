@@ -1,0 +1,46 @@
+:host { display: block; }
+
+.filtro {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+.filtro__etiqueta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ws-gris-tenue-2);
+}
+
+.filtro__opciones { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.filtro__opcion {
+  padding: 5px 14px;
+  border: 1px solid var(--ws-gris-tenue);
+  border-radius: 12px;
+  background: var(--ws-blanco);
+  font-family: var(--ws-fuente-base);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ws-negro-leve);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.filtro__opcion:hover { border-color: var(--ws-azul-claro); }
+
+.filtro__opcion:focus-visible { outline: 2px solid var(--ws-azul-claro); outline-offset: 2px; }
+
+.filtro__opcion--activa,
+.filtro__opcion--activa:hover {
+  border-color: var(--ws-azul);
+  background: var(--ws-azul);
+  color: var(--ws-blanco);
+}
+
+@media (max-width: 600px) {
+  .filtro { grid-template-columns: minmax(0, 1fr); }
+}

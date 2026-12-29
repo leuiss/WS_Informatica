@@ -1,0 +1,17 @@
+<section class="edicion">
+  <div class="carpeta">
+    <h3 class="edicion__titulo">
+      <button type="button" class="carpeta__pestana" (click)="alternar.emit()"
+              [attr.aria-expanded]="abierta()" [attr.aria-controls]="idCuerpo">
+        {{ nombre() }}
+      </button>
+    </h3>
+    <span class="carpeta__total">{{ total() }} {{ etiqueta() }}</span>
+  </div>
+
+  <div class="edicion__cuerpo" [id]="idCuerpo">
+    @if (abierta()) {
+      <ng-content />
+    }
+  </div>
+</section>

@@ -1,0 +1,59 @@
+:host { display: block; }
+
+// `min-width: 0`: en la fila flexible, sin esto un nombre muy largo empujaría
+// el total fuera de la pantalla en vez de recortarse con «…».
+.edicion__titulo { min-width: 0; margin: 0; font-size: inherit; }
+
+// El total a la izquierda y la pestaña a la derecha, los dos sobre el cuerpo
+.carpeta {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+// El ancho lo da el nombre de la edición, más el relleno de cada lado. Si no
+// cabe en la fila, se recorta con «…».
+.carpeta__pestana {
+  --pestana-relleno: 24px;
+  display: block;
+  max-width: 100%;
+  padding: 9px var(--pestana-relleno) 5.5px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border: 0;
+  border-radius: 10px 10px 0 0;
+  background-color: var(--ws-azul);
+  background-size: 6px 6px;
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--ws-blanco);
+  cursor: pointer;
+}
+
+.carpeta__pestana:hover { background-color: var(--ws-azul-claro); }
+.carpeta__pestana:focus-visible { outline: 2px solid var(--ws-azul-claro); outline-offset: 3px; }
+
+// El total, fuera de la pestaña y a la izquierda.
+.carpeta__total {
+  padding: 0 6px 8px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  color: var(--ws-negro-leve);
+}
+
+.edicion__cuerpo {
+  min-height: 25px; // Altura minima cuando está cerrado el acordeón
+  border-radius: 8px 0 8px 8px;
+  background: var(--ws-blanco);
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .carpeta__pestana { --pestana-relleno: 18px; padding-block: 8px 4.5px; font-size: 1.1rem; }
+}

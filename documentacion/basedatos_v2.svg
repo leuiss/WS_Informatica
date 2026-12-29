@@ -1,0 +1,599 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1850" height="1300" viewBox="0 0 1850 1300" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <style>
+      text { fill: #1c2834; }
+      .n { font-weight: bold; font-size: 12.5px; }
+      .t { font-weight: bold; font-size: 12px; }
+      .c { font-size: 10.5px; fill: #1c2834; }
+      .k { font-weight: bold; font-size: 8.5px; fill: #2c4a6b; }
+      .ty { font-size: 10px; fill: #46525e; }
+      .tn { font-size: 10px; fill: #8a949e; font-style: italic; }
+      .s { font-size: 10.5px; fill: #46525e; }
+      .st { font-size: 9.5px; font-style: italic; fill: #56626e; }
+      .rel { fill: none; stroke: #24313f; stroke-width: 1.1; }
+      .cascade { }
+      .setnull { stroke-dasharray: 7 4; }
+      .restrict { stroke-dasharray: 1.5 3; stroke-linecap: round; stroke-width: 1.4; }
+    </style>
+    <!-- «muchos» (cero o más), en la tabla con la clave foránea -->
+    <marker id="muchos" viewBox="0 -8 22 16" refX="0" refY="0" markerWidth="22" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,-6 L10,0 L0,6 M0,0 H10" fill="none" stroke="#24313f" stroke-width="1.2"/>
+      <circle cx="15" cy="0" r="3.5" fill="#ffffff" stroke="#24313f" stroke-width="1.2"/>
+    </marker>
+    <!-- «uno»: la clave foránea es obligatoria -->
+    <marker id="uno" viewBox="-22 -8 22 16" refX="0" refY="0" markerWidth="22" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M-6,-6 V6 M-11,-6 V6" fill="none" stroke="#24313f" stroke-width="1.2"/>
+    </marker>
+    <!-- «cero o uno»: la clave foránea admite NULL -->
+    <marker id="cerouno" viewBox="-22 -8 22 16" refX="0" refY="0" markerWidth="22" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M-6,-6 V6" fill="none" stroke="#24313f" stroke-width="1.2"/>
+      <circle cx="-14" cy="0" r="3.5" fill="#ffffff" stroke="#24313f" stroke-width="1.2"/>
+    </marker>
+  </defs>
+  <rect width="1850" height="1300" fill="#ffffff"/>
+  <rect x="10" y="10" width="1830" height="1280" fill="none" stroke="#24313f" stroke-width="1.2"/>
+  <path d="M10,10 H420 V26 L408,38 H10 Z" fill="#ffffff" stroke="#24313f" stroke-width="1.2"/>
+  <text x="20" y="29" class="n">erd <tspan font-weight="normal">Plataforma Workshop · Modelo de datos</tspan></text>
+  <text x="1820" y="30" class="s" text-anchor="end">PostgreSQL 16 · base workshop_db · 17 tablas y 26 claves foráneas, tal como las dejan las 32 migraciones</text>
+  <!-- ═════════════ Relaciones ═════════════ -->
+  <path class="rel cascade" d="M680,150 H780" marker-start="url(#muchos)" marker-end="url(#uno)"/>
+  <path class="rel cascade" d="M680,360 H780" marker-start="url(#muchos)" marker-end="url(#uno)"/>
+  <path class="rel cascade" d="M150,110 V60 H950 V110" marker-start="url(#muchos)" marker-end="url(#uno)"/>
+  <path class="rel cascade" d="M150,560 V535 H800 V388" marker-start="url(#muchos)" marker-end="url(#uno)"/>
+  <path class="rel cascade" d="M680,590 H830 V388" marker-start="url(#muchos)" marker-end="url(#uno)"/>
+  <path class="rel cascade" d="M680,775 H860 V388" marker-start="url(#muchos)" marker-end="url(#uno)"/>
+  <path class="rel cascade" d="M545,760 V716" marker-start="url(#muchos)" marker-end="url(#cerouno)"/>
+  <path class="rel setnull" d="M680,880 H780" marker-start="url(#muchos)" marker-end="url(#cerouno)"/>
+  <path class="rel setnull" d="M930,860 V690 H866 A6,6 0 0 0 854,690 H680" marker-start="url(#muchos)" marker-end="url(#cerouno)"/>
+  <path class="rel setnull" d="M1000,860 V388" marker-start="url(#muchos)" marker-end="url(#cerouno)"/>
+  <path class="rel setnull" d="M175,760 V718" marker-start="url(#muchos)" marker-end="url(#cerouno)"/>
+  <path class="rel cascade" d="M310,780 H350 V600 H410" marker-start="url(#muchos)" marker-end="url(#uno)"/>
+  <path class="rel setnull" d="M310,990 H340 V1150 H720 V1090 H780" marker-start="url(#muchos)" marker-end="url(#cerouno)"/>
+  <path class="rel cascade" d="M410,1000 H380 V690 H410" marker-start="url(#muchos)" marker-end="url(#uno)"/>
+  <path class="rel setnull" d="M680,1000 H780" marker-start="url(#muchos)" marker-end="url(#cerouno)"/>
+  <path class="rel cascade" d="M1150,150 H1050" marker-start="url(#muchos)" marker-end="url(#uno)"/>
+  <path class="rel restrict" d="M1150,395 H1080 V900 H1050" marker-start="url(#muchos)" marker-end="url(#cerouno)"/>
+  <path class="rel cascade" d="M1150,500 H1110 V401 A6,6 0 0 0 1110,389 V360 H1050" marker-start="url(#muchos)" marker-end="url(#uno)"/>
+  <path class="rel restrict" d="M1150,700 H1100 V980 H1050" marker-start="url(#muchos)" marker-end="url(#cerouno)"/>
+  <path class="rel cascade" d="M1285,780 V727" marker-start="url(#muchos)" marker-end="url(#uno)"/>
+  <path class="rel cascade" d="M1520,760 H1470 V715 H1466 A6,6 0 0 0 1454,715 H1420" marker-start="url(#muchos)" marker-end="url(#uno)"/>
+  <path class="rel cascade" d="M1520,200 H1420" marker-start="url(#muchos)" marker-end="url(#uno)"/>
+  <path class="rel cascade" d="M1520,390 H1420" marker-start="url(#muchos)" marker-end="url(#cerouno)"/>
+  <path class="rel cascade" d="M1520,600 H1420" marker-start="url(#muchos)" marker-end="url(#cerouno)"/>
+  <path class="rel cascade" d="M1790,420 H1820 V70 H1000 V110" marker-start="url(#muchos)" marker-end="url(#cerouno)"/>
+  <path class="rel setnull" d="M1520,660 H1460 V1040 H1050" marker-start="url(#muchos)" marker-end="url(#cerouno)"/>
+  <!-- ═════════════ Tablas ═════════════ -->
+  <g>
+    <rect x="780" y="110" width="270" height="278" fill="#ffffff" stroke="#24313f" stroke-width="1.1"/>
+    <rect x="780" y="110" width="270" height="24" fill="#d9e6f4" stroke="#24313f" stroke-width="1.1"/>
+    <text x="790" y="126" class="t">workshops</text>
+    <text x="788" y="148" class="k">PK</text>
+    <text x="814" y="149" class="c" font-weight="bold">id</text>
+    <text x="1042" y="149" class="ty" text-anchor="end">integer</text>
+    <text x="814" y="164" class="c">titulo</text>
+    <text x="1042" y="164" class="ty" text-anchor="end">text</text>
+    <text x="814" y="179" class="c">fecha</text>
+    <text x="1042" y="179" class="ty" text-anchor="end">timestamp</text>
+    <text x="814" y="194" class="c">lugar</text>
+    <text x="1042" y="194" class="ty" text-anchor="end">text</text>
+    <text x="814" y="209" class="c">estado</text>
+    <text x="1042" y="209" class="ty" text-anchor="end">boolean</text>
+    <text x="788" y="223" class="k">UQ</text>
+    <text x="814" y="224" class="c">slug</text>
+    <text x="1042" y="224" class="ty" text-anchor="end">text</text>
+    <text x="814" y="239" class="c">descripcion</text>
+    <text x="1042" y="239" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="814" y="254" class="c">imagen</text>
+    <text x="1042" y="254" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="814" y="269" class="c">enlace_ytb</text>
+    <text x="1042" y="269" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="814" y="284" class="c">postulaciones</text>
+    <text x="1042" y="284" class="ty" text-anchor="end">boolean</text>
+    <text x="814" y="299" class="c">inscripciones</text>
+    <text x="1042" y="299" class="ty" text-anchor="end">boolean</text>
+    <text x="788" y="313" class="k">UQ</text>
+    <text x="814" y="314" class="c">orden_visual</text>
+    <text x="1042" y="314" class="ty" text-anchor="end">integer</text>
+    <text x="814" y="329" class="c">en_vivo</text>
+    <text x="1042" y="329" class="ty" text-anchor="end">boolean</text>
+    <text x="814" y="344" class="c">fecha_creado</text>
+    <text x="1042" y="344" class="ty" text-anchor="end">timestamptz</text>
+    <text x="814" y="359" class="c">fecha_modificado</text>
+    <text x="1042" y="359" class="ty" text-anchor="end">timestamptz</text>
+    <path d="M786,369 H1044" stroke="#c3cbd3" stroke-width="1"/>
+    <text x="790" y="382" class="st">titulo ≤ 20 caracteres</text>
+  </g>
+  <g>
+    <rect x="780" y="860" width="270" height="270" fill="#ffffff" stroke="#24313f" stroke-width="1.1"/>
+    <rect x="780" y="860" width="270" height="24" fill="#d9e6f4" stroke="#24313f" stroke-width="1.1"/>
+    <text x="790" y="876" class="t">usuarios</text>
+    <text x="788" y="898" class="k">PK</text>
+    <text x="814" y="899" class="c" font-weight="bold">id</text>
+    <text x="1042" y="899" class="ty" text-anchor="end">integer</text>
+    <text x="788" y="913" class="k">FK</text>
+    <text x="814" y="914" class="c">fk_workshop</text>
+    <text x="1042" y="914" class="ty" text-anchor="end"><tspan class="tn">integer?</tspan></text>
+    <text x="788" y="928" class="k">FK</text>
+    <text x="814" y="929" class="c">fk_equipo</text>
+    <text x="1042" y="929" class="ty" text-anchor="end"><tspan class="tn">integer?</tspan></text>
+    <text x="814" y="944" class="c">nombre_apellido</text>
+    <text x="1042" y="944" class="ty" text-anchor="end">text</text>
+    <text x="814" y="959" class="c">rol</text>
+    <text x="1042" y="959" class="ty" text-anchor="end">text</text>
+    <text x="788" y="973" class="k">UQ</text>
+    <text x="814" y="974" class="c">correo</text>
+    <text x="1042" y="974" class="ty" text-anchor="end">text</text>
+    <text x="814" y="989" class="c">fono</text>
+    <text x="1042" y="989" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="788" y="1003" class="k">UQ</text>
+    <text x="814" y="1004" class="c">auth0_id</text>
+    <text x="1042" y="1004" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="814" y="1019" class="c">estado</text>
+    <text x="1042" y="1019" class="ty" text-anchor="end">boolean</text>
+    <text x="814" y="1034" class="c">fecha_creado</text>
+    <text x="1042" y="1034" class="ty" text-anchor="end">timestamptz</text>
+    <text x="814" y="1049" class="c">fecha_modificado</text>
+    <text x="1042" y="1049" class="ty" text-anchor="end">timestamptz</text>
+    <path d="M786,1059 H1044" stroke="#c3cbd3" stroke-width="1"/>
+    <text x="790" y="1072" class="st">rol: expositor, tallerista, colaborador,</text>
+    <text x="790" y="1085" class="st">organizador o administrador</text>
+    <text x="790" y="1098" class="st">administrador sin fk_workshop; fk_equipo</text>
+    <text x="790" y="1111" class="st">solo si es colaborador · correo en minúsculas</text>
+    <text x="790" y="1124" class="st">nombre_apellido ≤ 35</text>
+  </g>
+  <g>
+    <rect x="410" y="110" width="270" height="158" fill="#ffffff" stroke="#24313f" stroke-width="1.1"/>
+    <rect x="410" y="110" width="270" height="24" fill="#efeadf" stroke="#24313f" stroke-width="1.1"/>
+    <text x="420" y="126" class="t">inscripciones</text>
+    <text x="418" y="148" class="k">PK</text>
+    <text x="444" y="149" class="c" font-weight="bold">id</text>
+    <text x="672" y="149" class="ty" text-anchor="end">integer</text>
+    <text x="418" y="163" class="k">FK</text>
+    <text x="444" y="164" class="c">fk_workshop</text>
+    <text x="672" y="164" class="ty" text-anchor="end">integer</text>
+    <text x="444" y="179" class="c">nombre_apellido</text>
+    <text x="672" y="179" class="ty" text-anchor="end">text</text>
+    <text x="444" y="194" class="c">genero</text>
+    <text x="672" y="194" class="ty" text-anchor="end">text</text>
+    <text x="444" y="209" class="c">edad</text>
+    <text x="672" y="209" class="ty" text-anchor="end">integer</text>
+    <text x="444" y="224" class="c">ocupacion</text>
+    <text x="672" y="224" class="ty" text-anchor="end">text</text>
+    <text x="444" y="239" class="c">fecha_inscrito</text>
+    <text x="672" y="239" class="ty" text-anchor="end">timestamptz</text>
+    <path d="M416,249 H674" stroke="#c3cbd3" stroke-width="1"/>
+    <text x="420" y="262" class="st">edad 1–99 · nombre_apellido ≤ 35</text>
+  </g>
+  <g>
+    <rect x="40" y="110" width="270" height="259" fill="#ffffff" stroke="#24313f" stroke-width="1.1"/>
+    <rect x="40" y="110" width="270" height="24" fill="#efeadf" stroke="#24313f" stroke-width="1.1"/>
+    <text x="50" y="126" class="t">postulaciones</text>
+    <text x="48" y="148" class="k">PK</text>
+    <text x="74" y="149" class="c" font-weight="bold">id</text>
+    <text x="302" y="149" class="ty" text-anchor="end">integer</text>
+    <text x="48" y="163" class="k">FK</text>
+    <text x="74" y="164" class="c">fk_workshop</text>
+    <text x="302" y="164" class="ty" text-anchor="end">integer</text>
+    <text x="74" y="179" class="c">nombre_apellido</text>
+    <text x="302" y="179" class="ty" text-anchor="end">text</text>
+    <text x="74" y="194" class="c">correo</text>
+    <text x="302" y="194" class="ty" text-anchor="end">text</text>
+    <text x="74" y="209" class="c">fono</text>
+    <text x="302" y="209" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="74" y="224" class="c">organizacion</text>
+    <text x="302" y="224" class="ty" text-anchor="end">text</text>
+    <text x="74" y="239" class="c">modalidad</text>
+    <text x="302" y="239" class="ty" text-anchor="end">text</text>
+    <text x="74" y="254" class="c">titulo</text>
+    <text x="302" y="254" class="ty" text-anchor="end">text</text>
+    <text x="74" y="269" class="c">resumen</text>
+    <text x="302" y="269" class="ty" text-anchor="end">text</text>
+    <text x="74" y="284" class="c">requisitos</text>
+    <text x="302" y="284" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="74" y="299" class="c">estado</text>
+    <text x="302" y="299" class="ty" text-anchor="end">text</text>
+    <text x="74" y="314" class="c">fecha_creado</text>
+    <text x="302" y="314" class="ty" text-anchor="end">timestamptz</text>
+    <path d="M46,324 H304" stroke="#c3cbd3" stroke-width="1"/>
+    <text x="50" y="337" class="st">modalidad: exposicion o taller</text>
+    <text x="50" y="350" class="st">estado: pendiente, aceptada o rechazada</text>
+    <text x="50" y="363" class="st">nombre_apellido ≤ 35</text>
+  </g>
+  <g>
+    <rect x="410" y="300" width="270" height="158" fill="#ffffff" stroke="#24313f" stroke-width="1.1"/>
+    <rect x="410" y="300" width="270" height="24" fill="#efeadf" stroke="#24313f" stroke-width="1.1"/>
+    <text x="420" y="316" class="t">cronogramas</text>
+    <text x="418" y="338" class="k">PK</text>
+    <text x="444" y="339" class="c" font-weight="bold">id</text>
+    <text x="672" y="339" class="ty" text-anchor="end">integer</text>
+    <text x="418" y="353" class="k">FK</text>
+    <text x="444" y="354" class="c">fk_workshop</text>
+    <text x="672" y="354" class="ty" text-anchor="end">integer</text>
+    <text x="444" y="369" class="c">titulo</text>
+    <text x="672" y="369" class="ty" text-anchor="end">text</text>
+    <text x="444" y="384" class="c">descripcion</text>
+    <text x="672" y="384" class="ty" text-anchor="end">text</text>
+    <text x="444" y="399" class="c">hora</text>
+    <text x="672" y="399" class="ty" text-anchor="end">text</text>
+    <text x="444" y="414" class="c">orden</text>
+    <text x="672" y="414" class="ty" text-anchor="end">integer</text>
+    <text x="444" y="429" class="c">color</text>
+    <text x="672" y="429" class="ty" text-anchor="end">text</text>
+    <path d="M416,439 H674" stroke="#c3cbd3" stroke-width="1"/>
+    <text x="420" y="452" class="st">color: azul o rojo</text>
+  </g>
+  <g>
+    <rect x="40" y="400" width="270" height="107" fill="#ffffff" stroke="#24313f" stroke-width="1.1"/>
+    <rect x="40" y="400" width="270" height="24" fill="#efeadf" stroke="#24313f" stroke-width="1.1"/>
+    <text x="50" y="416" class="t">contenidos</text>
+    <text x="48" y="438" class="k">PK</text>
+    <text x="74" y="439" class="c" font-weight="bold">id</text>
+    <text x="302" y="439" class="ty" text-anchor="end">integer</text>
+    <text x="48" y="453" class="k">UQ</text>
+    <text x="74" y="454" class="c">clave</text>
+    <text x="302" y="454" class="ty" text-anchor="end">text</text>
+    <text x="74" y="469" class="c">valor</text>
+    <text x="302" y="469" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="74" y="484" class="c">seccion</text>
+    <text x="302" y="484" class="ty" text-anchor="end">text</text>
+    <text x="74" y="499" class="c">fecha_modificado</text>
+    <text x="302" y="499" class="ty" text-anchor="end">timestamptz</text>
+  </g>
+  <g>
+    <rect x="40" y="560" width="270" height="158" fill="#ffffff" stroke="#24313f" stroke-width="1.1"/>
+    <rect x="40" y="560" width="270" height="24" fill="#e4def3" stroke="#24313f" stroke-width="1.1"/>
+    <text x="50" y="576" class="t">hitos</text>
+    <text x="48" y="598" class="k">PK</text>
+    <text x="74" y="599" class="c" font-weight="bold">id</text>
+    <text x="302" y="599" class="ty" text-anchor="end">integer</text>
+    <text x="48" y="613" class="k">FK</text>
+    <text x="74" y="614" class="c">fk_workshop</text>
+    <text x="302" y="614" class="ty" text-anchor="end">integer</text>
+    <text x="74" y="629" class="c">titulo</text>
+    <text x="302" y="629" class="ty" text-anchor="end">text</text>
+    <text x="74" y="644" class="c">descripcion</text>
+    <text x="302" y="644" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="74" y="659" class="c">fecha</text>
+    <text x="302" y="659" class="ty" text-anchor="end">date</text>
+    <text x="74" y="674" class="c">fecha_creado</text>
+    <text x="302" y="674" class="ty" text-anchor="end">timestamptz</text>
+    <text x="74" y="689" class="c">fecha_modificado</text>
+    <text x="302" y="689" class="ty" text-anchor="end">timestamptz</text>
+    <path d="M46,699 H304" stroke="#c3cbd3" stroke-width="1"/>
+    <text x="50" y="712" class="st">titulo 2–60 · descripcion ≤ 200</text>
+  </g>
+  <g>
+    <rect x="410" y="560" width="270" height="156" fill="#ffffff" stroke="#24313f" stroke-width="1.1"/>
+    <rect x="410" y="560" width="270" height="24" fill="#e4def3" stroke="#24313f" stroke-width="1.1"/>
+    <text x="420" y="576" class="t">equipos</text>
+    <text x="418" y="598" class="k">PK</text>
+    <text x="444" y="599" class="c" font-weight="bold">id</text>
+    <text x="672" y="599" class="ty" text-anchor="end">integer</text>
+    <text x="418" y="613" class="k">FK</text>
+    <text x="444" y="614" class="c">fk_workshop</text>
+    <text x="672" y="614" class="ty" text-anchor="end">integer</text>
+    <text x="444" y="629" class="c">nombre</text>
+    <text x="672" y="629" class="ty" text-anchor="end">text</text>
+    <text x="444" y="644" class="c">descripcion</text>
+    <text x="672" y="644" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="444" y="659" class="c">fecha_creado</text>
+    <text x="672" y="659" class="ty" text-anchor="end">timestamptz</text>
+    <text x="444" y="674" class="c">fecha_modificado</text>
+    <text x="672" y="674" class="ty" text-anchor="end">timestamptz</text>
+    <path d="M416,684 H674" stroke="#c3cbd3" stroke-width="1"/>
+    <text x="420" y="697" class="st">único (fk_workshop, nombre)</text>
+    <text x="420" y="710" class="st">nombre 2–40 · descripcion ≤ 300</text>
+  </g>
+  <g>
+    <rect x="40" y="760" width="270" height="244" fill="#ffffff" stroke="#24313f" stroke-width="1.1"/>
+    <rect x="40" y="760" width="270" height="24" fill="#e4def3" stroke="#24313f" stroke-width="1.1"/>
+    <text x="50" y="776" class="t">tareas</text>
+    <text x="48" y="798" class="k">PK</text>
+    <text x="74" y="799" class="c" font-weight="bold">id</text>
+    <text x="302" y="799" class="ty" text-anchor="end">integer</text>
+    <text x="48" y="813" class="k">FK</text>
+    <text x="74" y="814" class="c">fk_equipo</text>
+    <text x="302" y="814" class="ty" text-anchor="end">integer</text>
+    <text x="48" y="828" class="k">FK</text>
+    <text x="74" y="829" class="c">fk_hito</text>
+    <text x="302" y="829" class="ty" text-anchor="end"><tspan class="tn">integer?</tspan></text>
+    <text x="48" y="843" class="k">FK</text>
+    <text x="74" y="844" class="c">fk_responsable</text>
+    <text x="302" y="844" class="ty" text-anchor="end"><tspan class="tn">integer?</tspan></text>
+    <text x="74" y="859" class="c">titulo</text>
+    <text x="302" y="859" class="ty" text-anchor="end">text</text>
+    <text x="74" y="874" class="c">descripcion</text>
+    <text x="302" y="874" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="74" y="889" class="c">estado</text>
+    <text x="302" y="889" class="ty" text-anchor="end">text</text>
+    <text x="74" y="904" class="c">plazo</text>
+    <text x="302" y="904" class="ty" text-anchor="end">date</text>
+    <text x="74" y="919" class="c">fecha_completada</text>
+    <text x="302" y="919" class="ty" text-anchor="end"><tspan class="tn">timestamptz?</tspan></text>
+    <text x="74" y="934" class="c">fecha_creado</text>
+    <text x="302" y="934" class="ty" text-anchor="end">timestamptz</text>
+    <text x="74" y="949" class="c">fecha_modificado</text>
+    <text x="302" y="949" class="ty" text-anchor="end">timestamptz</text>
+    <path d="M46,959 H304" stroke="#c3cbd3" stroke-width="1"/>
+    <text x="50" y="972" class="st">estado: pendiente, en-curso o completada</text>
+    <text x="50" y="985" class="st">completada ⇔ fecha_completada no nula</text>
+    <text x="50" y="998" class="st">titulo 2–80 · descripcion ≤ 500</text>
+  </g>
+  <g>
+    <rect x="410" y="760" width="270" height="143" fill="#ffffff" stroke="#24313f" stroke-width="1.1"/>
+    <rect x="410" y="760" width="270" height="24" fill="#e4def3" stroke="#24313f" stroke-width="1.1"/>
+    <text x="420" y="776" class="t">mensajes</text>
+    <text x="418" y="798" class="k">PK</text>
+    <text x="444" y="799" class="c" font-weight="bold">id</text>
+    <text x="672" y="799" class="ty" text-anchor="end">integer</text>
+    <text x="418" y="813" class="k">FK</text>
+    <text x="444" y="814" class="c">fk_workshop</text>
+    <text x="672" y="814" class="ty" text-anchor="end">integer</text>
+    <text x="418" y="828" class="k">FK</text>
+    <text x="444" y="829" class="c">fk_equipo</text>
+    <text x="672" y="829" class="ty" text-anchor="end"><tspan class="tn">integer?</tspan></text>
+    <text x="418" y="843" class="k">FK</text>
+    <text x="444" y="844" class="c">fk_autor</text>
+    <text x="672" y="844" class="ty" text-anchor="end"><tspan class="tn">integer?</tspan></text>
+    <text x="444" y="859" class="c">texto</text>
+    <text x="672" y="859" class="ty" text-anchor="end">text</text>
+    <text x="444" y="874" class="c">fecha_creado</text>
+    <text x="672" y="874" class="ty" text-anchor="end">timestamptz</text>
+    <path d="M416,884 H674" stroke="#c3cbd3" stroke-width="1"/>
+    <text x="420" y="897" class="st">texto 1–1000 · sin fk_equipo: la global</text>
+  </g>
+  <g>
+    <rect x="410" y="950" width="270" height="167" fill="#ffffff" stroke="#24313f" stroke-width="1.1"/>
+    <rect x="410" y="950" width="270" height="24" fill="#e4def3" stroke="#24313f" stroke-width="1.1"/>
+    <text x="420" y="966" class="t">archivos_equipo</text>
+    <text x="418" y="988" class="k">PK</text>
+    <text x="444" y="989" class="c" font-weight="bold">id</text>
+    <text x="672" y="989" class="ty" text-anchor="end">integer</text>
+    <text x="418" y="1003" class="k">FK</text>
+    <text x="444" y="1004" class="c">fk_equipo</text>
+    <text x="672" y="1004" class="ty" text-anchor="end">integer</text>
+    <text x="418" y="1018" class="k">FK</text>
+    <text x="444" y="1019" class="c">fk_subido_por</text>
+    <text x="672" y="1019" class="ty" text-anchor="end"><tspan class="tn">integer?</tspan></text>
+    <text x="444" y="1034" class="c">nombre</text>
+    <text x="672" y="1034" class="ty" text-anchor="end">text</text>
+    <text x="444" y="1049" class="c">extension</text>
+    <text x="672" y="1049" class="ty" text-anchor="end">text</text>
+    <text x="444" y="1064" class="c">tipo_mime</text>
+    <text x="672" y="1064" class="ty" text-anchor="end">text</text>
+    <text x="444" y="1079" class="c">peso_bytes</text>
+    <text x="672" y="1079" class="ty" text-anchor="end">bigint</text>
+    <text x="444" y="1094" class="c">path</text>
+    <text x="672" y="1094" class="ty" text-anchor="end">text</text>
+    <text x="444" y="1109" class="c">fecha_creado</text>
+    <text x="672" y="1109" class="ty" text-anchor="end">timestamptz</text>
+  </g>
+  <g>
+    <rect x="1150" y="110" width="270" height="302" fill="#ffffff" stroke="#24313f" stroke-width="1.1"/>
+    <rect x="1150" y="110" width="270" height="24" fill="#dcecd9" stroke="#24313f" stroke-width="1.1"/>
+    <text x="1160" y="126" class="t">talleres</text>
+    <text x="1158" y="148" class="k">PK</text>
+    <text x="1184" y="149" class="c" font-weight="bold">id</text>
+    <text x="1412" y="149" class="ty" text-anchor="end">integer</text>
+    <text x="1158" y="163" class="k">FK</text>
+    <text x="1184" y="164" class="c">fk_workshop</text>
+    <text x="1412" y="164" class="ty" text-anchor="end">integer</text>
+    <text x="1158" y="178" class="k">FK</text>
+    <text x="1184" y="179" class="c">fk_tallerista</text>
+    <text x="1412" y="179" class="ty" text-anchor="end"><tspan class="tn">integer?</tspan></text>
+    <text x="1184" y="194" class="c">titulo</text>
+    <text x="1412" y="194" class="ty" text-anchor="end">text</text>
+    <text x="1184" y="209" class="c">nom_talleristas</text>
+    <text x="1412" y="209" class="ty" text-anchor="end">text</text>
+    <text x="1184" y="224" class="c">descripcion</text>
+    <text x="1412" y="224" class="ty" text-anchor="end">text</text>
+    <text x="1184" y="239" class="c">fecha</text>
+    <text x="1412" y="239" class="ty" text-anchor="end"><tspan class="tn">timestamp?</tspan></text>
+    <text x="1184" y="254" class="c">lugar</text>
+    <text x="1412" y="254" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="1184" y="269" class="c">etiquetas</text>
+    <text x="1412" y="269" class="ty" text-anchor="end">text[]</text>
+    <text x="1184" y="284" class="c">correo</text>
+    <text x="1412" y="284" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="1184" y="299" class="c">fono</text>
+    <text x="1412" y="299" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="1184" y="314" class="c">img_tallerista_1</text>
+    <text x="1412" y="314" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="1184" y="329" class="c">img_tallerista_2</text>
+    <text x="1412" y="329" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="1184" y="344" class="c">max_cupos</text>
+    <text x="1412" y="344" class="ty" text-anchor="end">integer</text>
+    <text x="1184" y="359" class="c">requisitos</text>
+    <text x="1412" y="359" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="1184" y="374" class="c">estado</text>
+    <text x="1412" y="374" class="ty" text-anchor="end">boolean</text>
+    <text x="1184" y="389" class="c">fecha_creado</text>
+    <text x="1412" y="389" class="ty" text-anchor="end">timestamptz</text>
+    <text x="1184" y="404" class="c">fecha_modificado</text>
+    <text x="1412" y="404" class="ty" text-anchor="end">timestamptz</text>
+  </g>
+  <g>
+    <rect x="1520" y="110" width="270" height="216" fill="#ffffff" stroke="#24313f" stroke-width="1.1"/>
+    <rect x="1520" y="110" width="270" height="24" fill="#dcecd9" stroke="#24313f" stroke-width="1.1"/>
+    <text x="1530" y="126" class="t">talleres_inscrip</text>
+    <text x="1528" y="148" class="k">PK</text>
+    <text x="1554" y="149" class="c" font-weight="bold">id</text>
+    <text x="1782" y="149" class="ty" text-anchor="end">integer</text>
+    <text x="1528" y="163" class="k">FK</text>
+    <text x="1554" y="164" class="c">fk_taller</text>
+    <text x="1782" y="164" class="ty" text-anchor="end">integer</text>
+    <text x="1554" y="179" class="c">nombre_apellido</text>
+    <text x="1782" y="179" class="ty" text-anchor="end">text</text>
+    <text x="1554" y="194" class="c">genero</text>
+    <text x="1782" y="194" class="ty" text-anchor="end">text</text>
+    <text x="1554" y="209" class="c">edad</text>
+    <text x="1782" y="209" class="ty" text-anchor="end">integer</text>
+    <text x="1554" y="224" class="c">ocupacion</text>
+    <text x="1782" y="224" class="ty" text-anchor="end">text</text>
+    <text x="1554" y="239" class="c">correo</text>
+    <text x="1782" y="239" class="ty" text-anchor="end">text</text>
+    <text x="1554" y="254" class="c">fono</text>
+    <text x="1782" y="254" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="1554" y="269" class="c">cumple_requisitos</text>
+    <text x="1782" y="269" class="ty" text-anchor="end"><tspan class="tn">boolean?</tspan></text>
+    <text x="1554" y="284" class="c">fecha_inscrito</text>
+    <text x="1782" y="284" class="ty" text-anchor="end">timestamptz</text>
+    <path d="M1526,294 H1784" stroke="#c3cbd3" stroke-width="1"/>
+    <text x="1530" y="307" class="st">única (correo, fk_taller)</text>
+    <text x="1530" y="320" class="st">edad 1–99 · nombre_apellido ≤ 35</text>
+  </g>
+  <g>
+    <rect x="1150" y="470" width="270" height="257" fill="#ffffff" stroke="#24313f" stroke-width="1.1"/>
+    <rect x="1150" y="470" width="270" height="24" fill="#dcecd9" stroke="#24313f" stroke-width="1.1"/>
+    <text x="1160" y="486" class="t">exposiciones</text>
+    <text x="1158" y="508" class="k">PK</text>
+    <text x="1184" y="509" class="c" font-weight="bold">id</text>
+    <text x="1412" y="509" class="ty" text-anchor="end">integer</text>
+    <text x="1158" y="523" class="k">FK</text>
+    <text x="1184" y="524" class="c">fk_workshop</text>
+    <text x="1412" y="524" class="ty" text-anchor="end">integer</text>
+    <text x="1158" y="538" class="k">FK</text>
+    <text x="1184" y="539" class="c">fk_expositor</text>
+    <text x="1412" y="539" class="ty" text-anchor="end"><tspan class="tn">integer?</tspan></text>
+    <text x="1184" y="554" class="c">titulo</text>
+    <text x="1412" y="554" class="ty" text-anchor="end">text</text>
+    <text x="1184" y="569" class="c">nom_expositores</text>
+    <text x="1412" y="569" class="ty" text-anchor="end">text</text>
+    <text x="1184" y="584" class="c">organizacion</text>
+    <text x="1412" y="584" class="ty" text-anchor="end">text</text>
+    <text x="1184" y="599" class="c">descripcion</text>
+    <text x="1412" y="599" class="ty" text-anchor="end">text</text>
+    <text x="1184" y="614" class="c">etiquetas</text>
+    <text x="1412" y="614" class="ty" text-anchor="end">text[]</text>
+    <text x="1184" y="629" class="c">correo</text>
+    <text x="1412" y="629" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="1184" y="644" class="c">fono</text>
+    <text x="1412" y="644" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="1184" y="659" class="c">img_expositor_1</text>
+    <text x="1412" y="659" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="1184" y="674" class="c">img_expositor_2</text>
+    <text x="1412" y="674" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="1184" y="689" class="c">sala_abierta</text>
+    <text x="1412" y="689" class="ty" text-anchor="end">boolean</text>
+    <text x="1184" y="704" class="c">fecha_creado</text>
+    <text x="1412" y="704" class="ty" text-anchor="end">timestamptz</text>
+    <text x="1184" y="719" class="c">fecha_modificado</text>
+    <text x="1412" y="719" class="ty" text-anchor="end">timestamptz</text>
+  </g>
+  <g>
+    <rect x="1150" y="780" width="270" height="171" fill="#ffffff" stroke="#24313f" stroke-width="1.1"/>
+    <rect x="1150" y="780" width="270" height="24" fill="#f3dde7" stroke="#24313f" stroke-width="1.1"/>
+    <text x="1160" y="796" class="t">preguntas</text>
+    <text x="1158" y="818" class="k">PK</text>
+    <text x="1184" y="819" class="c" font-weight="bold">id</text>
+    <text x="1412" y="819" class="ty" text-anchor="end">integer</text>
+    <text x="1158" y="833" class="k">FK</text>
+    <text x="1184" y="834" class="c">fk_exposicion</text>
+    <text x="1412" y="834" class="ty" text-anchor="end">integer</text>
+    <text x="1184" y="849" class="c">texto</text>
+    <text x="1412" y="849" class="ty" text-anchor="end">text</text>
+    <text x="1184" y="864" class="c">nombre</text>
+    <text x="1412" y="864" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="1184" y="879" class="c">dispositivo</text>
+    <text x="1412" y="879" class="ty" text-anchor="end">text</text>
+    <text x="1184" y="894" class="c">estado</text>
+    <text x="1412" y="894" class="ty" text-anchor="end">text</text>
+    <text x="1184" y="909" class="c">fecha_creado</text>
+    <text x="1412" y="909" class="ty" text-anchor="end">timestamptz</text>
+    <path d="M1156,919 H1414" stroke="#c3cbd3" stroke-width="1"/>
+    <text x="1160" y="932" class="st">estado: visible, oculta o respondida</text>
+    <text x="1160" y="945" class="st">texto 1–200 · nombre ≤ 35</text>
+  </g>
+  <g>
+    <rect x="1520" y="730" width="270" height="113" fill="#ffffff" stroke="#24313f" stroke-width="1.1"/>
+    <rect x="1520" y="730" width="270" height="24" fill="#f3dde7" stroke="#24313f" stroke-width="1.1"/>
+    <text x="1530" y="746" class="t">estrellas</text>
+    <text x="1528" y="768" class="k">PK</text>
+    <text x="1554" y="769" class="c" font-weight="bold">id</text>
+    <text x="1782" y="769" class="ty" text-anchor="end">integer</text>
+    <text x="1528" y="783" class="k">FK</text>
+    <text x="1554" y="784" class="c">fk_exposicion</text>
+    <text x="1782" y="784" class="ty" text-anchor="end">integer</text>
+    <text x="1554" y="799" class="c">dispositivo</text>
+    <text x="1782" y="799" class="ty" text-anchor="end">text</text>
+    <text x="1554" y="814" class="c">fecha_creado</text>
+    <text x="1782" y="814" class="ty" text-anchor="end">timestamptz</text>
+    <path d="M1526,824 H1784" stroke="#c3cbd3" stroke-width="1"/>
+    <text x="1530" y="837" class="st">única (fk_exposicion, dispositivo)</text>
+  </g>
+  <g>
+    <rect x="1520" y="370" width="270" height="317" fill="#ffffff" stroke="#24313f" stroke-width="1.1"/>
+    <rect x="1520" y="370" width="270" height="24" fill="#f6e7c4" stroke="#24313f" stroke-width="1.1"/>
+    <text x="1530" y="386" class="t">archivos</text>
+    <text x="1528" y="408" class="k">PK</text>
+    <text x="1554" y="409" class="c" font-weight="bold">id</text>
+    <text x="1782" y="409" class="ty" text-anchor="end">integer</text>
+    <text x="1528" y="423" class="k">FK</text>
+    <text x="1554" y="424" class="c">fk_workshop</text>
+    <text x="1782" y="424" class="ty" text-anchor="end"><tspan class="tn">integer?</tspan></text>
+    <text x="1528" y="438" class="k">FK</text>
+    <text x="1554" y="439" class="c">fk_taller</text>
+    <text x="1782" y="439" class="ty" text-anchor="end"><tspan class="tn">integer?</tspan></text>
+    <text x="1528" y="453" class="k">FK</text>
+    <text x="1554" y="454" class="c">fk_exposicion</text>
+    <text x="1782" y="454" class="ty" text-anchor="end"><tspan class="tn">integer?</tspan></text>
+    <text x="1528" y="468" class="k">FK</text>
+    <text x="1554" y="469" class="c">fk_subido_por</text>
+    <text x="1782" y="469" class="ty" text-anchor="end"><tspan class="tn">integer?</tspan></text>
+    <text x="1554" y="484" class="c">nombre</text>
+    <text x="1782" y="484" class="ty" text-anchor="end">text</text>
+    <text x="1554" y="499" class="c">extension</text>
+    <text x="1782" y="499" class="ty" text-anchor="end">text</text>
+    <text x="1554" y="514" class="c">tipo_mime</text>
+    <text x="1782" y="514" class="ty" text-anchor="end">text</text>
+    <text x="1554" y="529" class="c">peso_bytes</text>
+    <text x="1782" y="529" class="ty" text-anchor="end">bigint</text>
+    <text x="1554" y="544" class="c">nro_descargas</text>
+    <text x="1782" y="544" class="ty" text-anchor="end">integer</text>
+    <text x="1554" y="559" class="c">path</text>
+    <text x="1782" y="559" class="ty" text-anchor="end">text</text>
+    <text x="1554" y="574" class="c">en_galeria</text>
+    <text x="1782" y="574" class="ty" text-anchor="end"><tspan class="tn">boolean?</tspan></text>
+    <text x="1554" y="589" class="c">bloque_galeria</text>
+    <text x="1782" y="589" class="ty" text-anchor="end"><tspan class="tn">text?</tspan></text>
+    <text x="1554" y="604" class="c">orden_galeria</text>
+    <text x="1782" y="604" class="ty" text-anchor="end"><tspan class="tn">integer?</tspan></text>
+    <text x="1554" y="619" class="c">fecha_creado</text>
+    <text x="1782" y="619" class="ty" text-anchor="end">timestamptz</text>
+    <path d="M1526,629 H1784" stroke="#c3cbd3" stroke-width="1"/>
+    <text x="1530" y="642" class="st">un solo destino: fk_workshop, fk_taller o</text>
+    <text x="1530" y="655" class="st">fk_exposicion; la galería, de una edición</text>
+    <text x="1530" y="668" class="st">bloque_galeria: evento o talleres, solo</text>
+    <text x="1530" y="681" class="st">en las fotos de la galería</text>
+  </g>
+  <!-- ═════════════ Leyenda ═════════════ -->
+  <rect x="1150" y="1080" width="670" height="196" fill="#ffffff" stroke="#9aa5b0" stroke-width="1"/>
+  <text x="1162" y="1099" class="n" font-size="11.5">Leyenda</text>
+  <path class="rel" d="M1164,1120 H1224" marker-start="url(#muchos)" marker-end="url(#uno)"/>
+  <text x="1234" y="1124" class="s">muchas filas (cero o más) → una: clave foránea obligatoria</text>
+  <path class="rel" d="M1164,1142 H1224" marker-start="url(#muchos)" marker-end="url(#cerouno)"/>
+  <text x="1234" y="1146" class="s">muchas filas (cero o más) → cero o una: clave foránea que admite NULL</text>
+  <path class="rel cascade" d="M1164,1168 H1224"/>
+  <text x="1234" y="1172" class="s">ON DELETE CASCADE</text>
+  <path class="rel setnull" d="M1364,1168 H1424"/>
+  <text x="1434" y="1172" class="s">ON DELETE SET NULL</text>
+  <path class="rel restrict" d="M1574,1168 H1634"/>
+  <text x="1644" y="1172" class="s">ON DELETE RESTRICT</text>
+  <text x="1164" y="1194" class="s"><tspan class="k">PK</tspan> clave primaria (SERIAL)  ·  <tspan class="k">FK</tspan> clave foránea  ·  <tspan class="k">UQ</tspan> única  ·  <tspan class="tn">tipo?</tspan> admite NULL  ·  en cursiva, al pie: CHECK y UNIQUE compuestas</text>
+  <path class="rel" d="M1164,1212 H1188 A6,6 0 0 1 1200,1212 H1224"/>
+  <text x="1234" y="1216" class="s">cruce sin unión</text>
+  <text x="1364" y="1216" class="st">Sin la tabla «migrations», que es de TypeORM. Los ficheros viven en disco: aquí solo su ruta.</text>
+  <rect x="1164" y="1234" width="14" height="10" fill="#d9e6f4" stroke="#24313f" stroke-width="0.8"/>
+  <text x="1184" y="1243" class="s">Ediciones y cuentas</text>
+  <rect x="1384" y="1234" width="14" height="10" fill="#efeadf" stroke="#24313f" stroke-width="0.8"/>
+  <text x="1404" y="1243" class="s">Programa, inscripciones y contenido</text>
+  <rect x="1604" y="1234" width="14" height="10" fill="#dcecd9" stroke="#24313f" stroke-width="0.8"/>
+  <text x="1624" y="1243" class="s">Talleres y exposiciones</text>
+  <rect x="1164" y="1252" width="14" height="10" fill="#f6e7c4" stroke="#24313f" stroke-width="0.8"/>
+  <text x="1184" y="1261" class="s">Documentos y galería</text>
+  <rect x="1384" y="1252" width="14" height="10" fill="#f3dde7" stroke="#24313f" stroke-width="0.8"/>
+  <text x="1404" y="1261" class="s">Sala en vivo</text>
+  <rect x="1604" y="1252" width="14" height="10" fill="#e4def3" stroke="#24313f" stroke-width="0.8"/>
+  <text x="1624" y="1261" class="s">Organización previa</text>
+</svg>

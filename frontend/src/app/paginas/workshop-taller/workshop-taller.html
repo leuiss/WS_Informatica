@@ -1,0 +1,255 @@
+<app-encabezado-2 titulo="Taller" />
+
+<div class="ws-panel-base">
+
+@if (taller() && rutaVolver(); as ruta) {
+  <a class="volver" [routerLink]="ruta">
+    <mat-icon>arrow_back</mat-icon> Volver
+  </a>
+}
+<div class="ws-contenedor detalle">
+  @if (taller(); as taller) {
+
+    <app-tarjeta-taller [taller]="taller" [editando]="editando()" [nivelTitulo]="1"
+                        [asignables]="puedeAsignarTallerista() ? talleristas() : null"
+                        (asignar)="asignarTallerista($event)">
+      <section class="contacto" aria-labelledby="titulo-contacto">
+        <h3 id="titulo-contacto" class="contacto__titulo">Contacto:</h3>
+        @if (editando()) {
+          <div class="caja caja--contacto contacto__campos">
+            <app-campo-editable [valor]="taller.correo" marcador="Correo de los talleristas"
+                                [error]="errorCorreo(taller.correo)" [maximo]="maximoCorreo"
+                                (valorChange)="actualizar('correo', $event)" />
+            <app-campo-editable [valor]="taller.fono" marcador="WhatsApp o teléfono"
+                                [error]="errorFono(taller.fono)" [maximo]="maximoFono"
+                                (valorChange)="actualizar('fono', $event)" />
+          </div>
+        } @else {
+          <div class="contacto__pildoras">
+            @for (dato of contacto(); track $index) {
+              <p class="contacto__pildora">{{ dato }}</p>
+            } @empty {
+              <p class="contacto__pildora contacto__pildora--vacia">No especificado</p>
+            }
+          </div>
+        }
+      </section>
+    </app-tarjeta-taller>
+
+    <section class="requisitos" aria-labelledby="titulo-requisitos">
+      <h2 id="titulo-requisitos" class="requisitos__titulo">Requisitos previos o material necesario</h2>
+      @if (editando()) {
+        <div class="caja">
+          <app-campo-editable [valor]="taller.requisitos" [multilinea]="true" [maximo]="maximoRequisitos"
+                              marcador="Si no hace falta nada, déjalo vacío: se verá «No especificado»"
+                              (valorChange)="actualizar('requisitos', $event)" />
+        </div>
+      } @else if (taller.requisitos) {
+        <p class="caja caja--parrafo">{{ taller.requisitos }}</p>
+      } @else {
+        <!-- Dentro de la caja con borde, como los avisos de los paneles de cupos y documentos. -->
+        <div class="caja">
+          <p class="ws-aviso">No especificado</p>
+        </div>
+      }
+    </section>
+
+    <div class="paneles">
+
+      <!-- Los cupos solo con las inscripciones abiertas; cerradas, el aviso ocupa el panel. -->
+      <section class="panel" [attr.aria-labelledby]="taller.estado ? 'titulo-cupos' : 'aviso-cerradas'">
+        @if (taller.estado) {
+          <div class="panel__cabecera">
+            <h3 id="titulo-cupos" class="panel__titulo">
+              Cupos: <span class="panel__cifra">{{ taller.inscritos }} / {{ taller.maxCupos }}</span>
+            </h3>
+            <button mat-flat-button color="primary" type="button" class="inscripcion__boton"
+                    [disabled]="inscripcionDesactivada()" (click)="inscribirse()">
+              Inscribirse
+            </button>
+          </div>
+        } @else {
+          <p id="aviso-cerradas" class="ws-aviso inscripcion__cerrada">Las inscripciones al taller están cerradas</p>
+        }
+
+        @if (taller.estado && lleno()) {
+          <p class="inscripcion__aviso">Ya no quedan cupos en este taller.</p>
+        }
+
+        @if (editando()) {
+          @if (editandoCupos()) {
+            @let problema = errorDelCupo();
+            <form class="panel__acciones" (ngSubmit)="cerrarEdicionCupos()">
+              <input class="ws-campo ws-campo--edicion cupos__campo" type="number" min="0" [max]="maximoCupos"
+                     step="1" name="cupo"
+                     aria-label="Cupo total" [ngModel]="taller.maxCupos"
+                     (ngModelChange)="cambiarCupo($event)"
+                     [class.ws-campo--falta]="problema" [attr.title]="problema"
+                     [attr.aria-invalid]="problema ? true : null" />
+              <button mat-stroked-button type="button" class="boton-blanco"
+                      (click)="cancelarEdicionCupos()">Cancelar</button>
+            </form>
+          } @else {
+            <div class="panel__acciones">
+              <button mat-stroked-button type="button" class="boton-blanco"
+                      (click)="abrirEdicionCupos()">Modificar Cupos</button>
+              <button mat-flat-button type="button" class="alternar"
+                      [class.alternar--abrir]="!taller.estado"
+                      (click)="alternarInscripciones()">
+                {{ taller.estado ? 'Cerrar Inscripciones' : 'Abrir Inscripciones' }}
+              </button>
+            </div>
+          }
+        }
+      </section>
+
+      <!-- Sin documentos, solo el aviso: la cabecera (la cifra y «Descargar») vuelve
+           en el modo edición de quien puede subirlos, junto a «Subir Documentos». -->
+      <section class="panel" aria-label="Documentos adjuntos">
+        @if (totalDocumentos() || editandoDocumentos()) {
+          <div class="panel__cabecera">
+            <h3 class="panel__titulo">
+              Documentos adjuntos:
+              <span class="panel__cifra">{{ totalDocumentos() }} ({{ pesoTotal() }})</span>
+            </h3>
+            <button mat-flat-button color="primary" type="button" (click)="descargarTodo()"
+                    [disabled]="!documentosGuardados().length">
+              Descargar Documentos
+            </button>
+          </div>
+        }
+
+        @if (editandoDocumentos()) {
+          <div class="panel__botones">
+            <button mat-stroked-button type="button" class="boton-blanco" (click)="entrada.click()">
+              Subir Documentos
+            </button>
+            <input #entrada type="file" multiple hidden [accept]="aceptarDocumentos" (change)="alElegir($event)" />
+          </div>
+        }
+
+        @if (!totalDocumentos()) {
+          <p class="ws-aviso">El taller no posee documentos adjuntos</p>
+        } @else {
+          <ul class="documentos">
+            @for (documento of documentosGuardados(); track documento.id) {
+              <li class="documentos__item">
+                <mat-icon aria-hidden="true">description</mat-icon>
+                <a class="documentos__nombre" [appDescargaArchivo]="documento"
+                   [protegida]="documentosProtegidos()" download>
+                  {{ documento.nombre }}.{{ documento.extension }}
+                </a>
+                <small>{{ textoDePeso(documento.pesoBytes) }}</small>
+                @if (editandoDocumentos()) {
+                  <button type="button" class="ws-quitar-linea" (click)="quitarDocumento(documento)"
+                          matTooltip="Quitar documento (se borra al guardar)" aria-label="Quitar documento">
+                    <mat-icon>close</mat-icon>
+                  </button>
+                }
+              </li>
+            }
+            @for (nuevo of documentosPorSubir(); track nuevo.id) {
+              <li class="documentos__item documentos__item--nuevo">
+                <mat-icon aria-hidden="true">description</mat-icon>
+                <span class="documentos__nombre">{{ nuevo.archivo.name }}</span>
+                <small>{{ textoDePeso(nuevo.archivo.size) }} · sin guardar</small>
+                <button type="button" class="ws-quitar-linea" (click)="quitarPorSubir(nuevo.id)"
+                        matTooltip="No subir este documento" aria-label="No subir este documento">
+                  <mat-icon>close</mat-icon>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+
+    @if (puedeVerInscripciones()) {
+      @let total = inscripcionesVisibles().length;
+      <section class="inscritos" aria-labelledby="titulo-inscritos">
+        <div class="inscritos__cabecera">
+          <div class="inscritos__textos">
+            <h2 id="titulo-inscritos" class="inscritos__titulo ws-titulo-pagina">Inscripciones al taller</h2>
+            <p class="inscritos__total">{{ total }} {{ total === 1 ? 'inscrito' : 'inscritos en total' }}</p>
+          </div>
+
+          <div class="inscritos__herramientas">
+            <label class="inscritos__buscador ws-campo ws-campo--buscador">
+              <mat-icon>search</mat-icon>
+              <input type="search" placeholder="Buscar" aria-label="Buscar por nombre y apellido o correo"
+                     [value]="busquedaInscripciones()" (input)="buscarInscripcion($event)" />
+            </label>
+            <button mat-flat-button color="primary" type="button" (click)="exportarInscripciones()"
+                    [disabled]="!inscripcionesFiltradas().length">
+              Exportar
+            </button>
+          </div>
+        </div>
+
+        <div class="tabla-envoltorio">
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>Nombre y Apellido</th>
+                <th>Edad</th>
+                <th>Género</th>
+                <th>Ocupación</th>
+                <th>Requisitos</th>
+                <th>Correo</th>
+                <th>WhatsApp</th>
+                <th>Fecha Inscripción</th>
+                @if (puedeEliminarInscripciones()) {
+                  <th class="tabla__acciones"><span class="oculto">Eliminar</span></th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (inscripcion of inscripcionesFiltradas(); track inscripcion.id) {
+                <tr>
+                  <td class="tabla__nombre">{{ inscripcion.nombreApellido }}</td>
+                  <td>{{ inscripcion.edad }} años</td>
+                  <td class="tabla__partible">{{ inscripcion.genero }}</td>
+                  <td>{{ ocupaciones[inscripcion.ocupacion] }}</td>
+                  <td [class.tabla__sin-dato]="inscripcion.cumpleRequisitos === null">{{ etiquetaRequisitos(inscripcion.cumpleRequisitos) }}</td>
+                  @let correo = partesCorreo(inscripcion.correo);
+                  <td class="tabla__partible">{{ correo.usuario }}<wbr>{{ correo.dominio }}</td>
+                  <td [class.tabla__sin-dato]="!inscripcion.fono">{{ inscripcion.fono || '—' }}</td>
+                  <td class="tabla__fecha">
+                    <span class="tabla__dia">{{ fechaInscripcion(inscripcion) }}</span> _ <span class="tabla__hora">{{ horaInscripcion(inscripcion) }}</span>
+                  </td>
+                  @if (puedeEliminarInscripciones()) {
+                    <td class="tabla__acciones">
+                      <button mat-icon-button type="button" class="borrar" (click)="quitarInscripcion(inscripcion)"
+                              [disabled]="guardando()" matTooltip="Eliminar al guardar"
+                              [attr.aria-label]="'Eliminar la inscripción de ' + inscripcion.nombreApellido">
+                        <mat-icon svgIcon="papelera" />
+                      </button>
+                    </td>
+                  }
+                </tr>
+              } @empty {
+                <tr>
+                  <td [attr.colspan]="puedeEliminarInscripciones() ? 9 : 8" class="tabla__vacio">
+                    @if (cargandoInscripciones()) {
+                      Cargando inscripciones…
+                    } @else if (errorInscripciones(); as mensaje) {
+                      {{ mensaje }}
+                    } @else if (busquedaInscripciones().trim()) {
+                      Sin resultados para «{{ busquedaInscripciones().trim() }}»
+                    } @else {
+                      Todavía no hay inscritos en este taller
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
+
+  } @else {
+    <p class="vacio">{{ cargando() ? 'Cargando el taller…' : 'No encontramos ese taller.' }}</p>
+  }
+</div>
+</div>

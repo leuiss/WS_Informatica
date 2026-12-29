@@ -1,0 +1,17 @@
+// ESTA ES LA CINTA SUPERIOR, QUE SE VE EN LA PANTALLA DE EDICIÓN, ENCIMA DEL CONTENIDO.
+
+:host { display: block; }
+
+// El amarillo, la letra y el icono son los de la barra de abajo "barra-edicion.scss"
+.cinta-edicion {
+  background: var(--ws-amarillo);
+  font-family: var(--ws-fuente-base);
+  Color: var(--ws-negro-leve);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}

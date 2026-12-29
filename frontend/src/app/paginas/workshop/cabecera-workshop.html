@@ -1,0 +1,121 @@
+@let workshop = edicion();
+
+<section #cabecera class="cabecera">
+  <div class="circuitos" aria-hidden="true"></div>
+  <div class="ws-contenedor cabecera__contenido" [style.zoom]="escalaCabecera()"
+       [style.--escala-cabecera]="escalaCabecera() ?? 1" [style.--aumento-cabecera]="aumentoCabecera">
+  <div class="cabecera__texto">
+    <h1 class="cabecera__titulo">
+      <span class="cabecera__titulo-fijo">{{ tituloFijo() }}</span>
+      @if (editando()) {
+        <app-campo-editable class="cabecera__titulo-nombre" [valor]="workshop.titulo"
+                            marcador="Nombre de la edición"
+                            [minimo]="minimos.titulo" [maximo]="maximos.titulo"
+                            (valorChange)="actualizarEdicion('titulo', $event)" />
+      } @else {
+        <span class="cabecera__titulo-nombre">{{ nombreDestacado() }}</span>
+      }
+    </h1>
+
+    <div class="cabecera__bloque">
+
+    <div class="cabecera__datos">
+      <span class="cabecera__dia" aria-hidden="true">
+        <span class="cabecera__dia-numero">{{ diaYMes().dia }}</span>
+        <span class="cabecera__dia-mes">{{ diaYMes().mes }}</span>
+      </span>
+
+      <div class="cabecera__detalle">
+        <p class="dato">
+          <mat-icon class="dato__icono" svgIcon="calendario" />
+          <app-campo-editable [valor]="workshop.fecha" tipo="fecha-hora" [editable]="editando()"
+                              (valorChange)="actualizarEdicion('fecha', $event)" />
+        </p>
+
+        <p class="dato">
+          <mat-icon class="dato__icono" svgIcon="ubicacion" />
+          <app-campo-editable [valor]="workshop.lugar"
+                              marcador="Campus Miraflores, Edificio 9000 · UACh"
+                              [editable]="editando()"
+                              [minimo]="minimos.lugar" [maximo]="maximos.lugar"
+                              (valorChange)="actualizarEdicion('lugar', $event)" />
+        </p>
+      </div>
+    </div>
+
+    @if (editando()) {
+      <p class="dato dato--enlace">
+        <span class="dato__etiqueta">Link de la Transmisión en YouTube:</span>
+        <app-campo-editable class="dato__enlace" [valor]="workshop.enlaceYtb"
+                            marcador="https://www.youtube.com/live/…" [maximo]="maximoEnlace"
+                            [error]="errorEnlaceYoutube(workshop.enlaceYtb)"
+                            (valorChange)="actualizarEdicion('enlaceYtb', $event)" />
+      </p>
+    }
+
+    @if (!esPublica()) {
+      <p class="aviso-privado">
+        <mat-icon>visibility_off</mat-icon>
+        Esta edición aún no es pública — solo la ven organizadores y administradores
+      </p>
+    }
+
+    <div class="cabecera__acciones">
+      <a mat-stroked-button class="cabecera__boton"
+         [routerLink]="['/workshop', workshop.slug, 'galeria']">
+        <mat-icon>photo_library</mat-icon> Galería
+      </a>
+
+      <span class="cabecera__envoltorio" [class.cabecera__envoltorio--en-vivo]="workshop.enVivo"
+            [matTooltip]="enlaceTransmision()
+              ? (workshop.enVivo ? 'Transmitiendo en vivo' : '')
+              : 'La transmisión todavía no está disponible'">
+        <a mat-stroked-button class="cabecera__boton" [attr.href]="enlaceTransmision()"
+           target="_blank" rel="noopener noreferrer" [disabled]="!enlaceTransmision()">
+          <mat-icon>live_tv</mat-icon> Transmisión
+        </a>
+      </span>
+
+      <button mat-flat-button color="primary" type="button"
+              class="cabecera__boton cabecera__inscribirse"
+              [disabled]="!workshop.inscripcionesAbiertas" disabledInteractive
+              [matTooltip]="workshop.inscripcionesAbiertas ? '' : 'Inscripciones cerradas'"
+              (click)="inscribirse()">
+        Inscribirse
+      </button>
+
+      <!-- Bajo «Galería», en la primera columna (cabecera-workshop.scss). -->
+      @if (puedeAlternarPostulaciones()) {
+        <button mat-flat-button type="button" class="cabecera__boton cabecera__alternar cabecera__alternar--postulaciones"
+                [class.cabecera__alternar--abrir]="!workshop.postulacionesAbiertas"
+                (click)="alternarPostulaciones()">
+          {{ workshop.postulacionesAbiertas ? 'Cerrar Postulaciones' : 'Abrir Postulaciones' }}
+        </button>
+      }
+
+      @if (editando()) {
+        <button mat-flat-button type="button" class="cabecera__boton cabecera__en-vivo"
+                [class.cabecera__en-vivo--activo]="workshop.enVivo"
+                [attr.aria-pressed]="workshop.enVivo"
+                (click)="alternarEnVivo()">
+          {{ workshop.enVivo ? 'Desactivar En Vivo' : 'Activar En Vivo' }}
+        </button>
+      }
+
+      @if (puedeAlternarInscripciones()) {
+        <button mat-flat-button type="button" class="cabecera__boton cabecera__alternar"
+                [class.cabecera__alternar--abrir]="!workshop.inscripcionesAbiertas"
+                (click)="alternarInscripciones()">
+          {{ workshop.inscripcionesAbiertas ? 'Cerrar Inscripciones' : 'Abrir Inscripciones' }}
+        </button>
+      }
+    </div>
+    </div>
+  </div>
+  <div class="cabecera__portada">
+    <app-marco-medio class="cabecera__imagen"
+                     [clave]="'workshop.' + workshop.id + '.portada'"
+                     tipo="imagen" [editable]="editando()" />
+  </div>
+  </div>
+</section>

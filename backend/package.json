@@ -1,0 +1,49 @@
+{
+  "name": "workshop-backend",
+  "version": "1.0.0",
+  "description": "API de la Plataforma Web Permanente del Workshop de Informática · UACh",
+  "private": true,
+  "packageManager": "pnpm@11.4.0",
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "build": "nest build",
+    "start:dev": "nest start --watch",
+    "typeorm": "typeorm-ts-node-commonjs -d src/config/origen-datos.ts",
+    "migracion:generar": "pnpm typeorm migration:generate",
+    "migracion:revertir": "pnpm typeorm migration:revert",
+    "semilla": "ts-node src/database/seeds/ejecutar-semilla.ts",
+    "verificar": "ts-node --transpile-only test/verificar-rbac.ts"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.2.8",
+    "@nestjs/config": "^4.0.4",
+    "@nestjs/core": "^11.2.8",
+    "@nestjs/jwt": "^11.0.2",
+    "@nestjs/platform-express": "^11.2.8",
+    "@nestjs/swagger": "^11.4.7",
+    "@nestjs/throttler": "^6.7.1",
+    "@nestjs/typeorm": "^11.0.3",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.4",
+    "jwks-rsa": "^3.2.2",
+    "multer": "^2.5.0",
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "sharp": "^0.35.5",
+    "typeorm": "^0.3.31"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.24",
+    "@nestjs/schematics": "^11.1.0",
+    "@nestjs/testing": "^11.2.8",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^22.20.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

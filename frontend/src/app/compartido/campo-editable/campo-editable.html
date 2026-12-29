@@ -1,0 +1,22 @@
+@if (enEdicion()) {
+  @if (tipo() === 'fecha-hora') {
+    <input class="ws-campo ws-campo--edicion campo" type="datetime-local" [value]="entradaFecha()" [max]="maximoFecha"
+           (change)="emitir($event)" (blur)="alSalirDeFecha($event)"
+           [class.ws-campo--falta]="fechaIncompleta()" [attr.aria-invalid]="fechaIncompleta() || null"
+           [attr.title]="fechaIncompleta() ? 'El año debe tener cuatro cifras' : null" />
+  } @else if (multilinea()) {
+    <textarea class="ws-campo ws-campo--area ws-campo--edicion campo" [value]="valor() ?? ''"
+              [placeholder]="marcador()" (input)="emitir($event)" [attr.maxlength]="maximo() || null"
+              [class.ws-campo--falta]="incompleto()" [attr.aria-invalid]="incompleto() || null"
+              [attr.aria-required]="minimo() > 0 || null" [attr.title]="motivo()"></textarea>
+  } @else {
+    <input class="ws-campo ws-campo--edicion campo" type="text" [value]="valor() ?? ''"
+           [placeholder]="marcador()" (input)="emitir($event)" [attr.maxlength]="maximo() || null"
+           [class.ws-campo--falta]="incompleto()" [attr.aria-invalid]="incompleto() || null"
+           [attr.aria-required]="minimo() > 0 || null" [attr.title]="motivo()" />
+  }
+} @else if (tipo() === 'fecha-hora') {
+  <span class="lectura">{{ valor() | fechaEvento }}</span>
+} @else {
+  <span class="lectura">{{ valor() }}</span>
+}

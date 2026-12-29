@@ -1,0 +1,38 @@
+<!-- «Galería» y el nombre de la edición, en la franja azul; mientras carga, «Galería de fotos». -->
+<app-encabezado-2 [titulo]="edicion() ? 'Galería Workshop ' + edicion()!.titulo : 'Galería de fotos'" />
+
+<div class="ws-panel-base">
+
+@if (edicion(); as edicion) {
+  <a class="volver" [routerLink]="['/workshop', edicion.slug]">
+    <mat-icon>arrow_back</mat-icon> Volver
+  </a>
+}
+<div class="ws-contenedor pagina">
+  @if (edicion(); as edicion) {
+
+    <!-- El nombre de la edición va arriba, en la franja azul; cada bloque dice cuántas fotos tiene. -->
+    <!-- Siempre los dos, y siempre el evento principal arriba. -->
+    <div class="bloques">
+      @for (seccion of bloques(); track seccion.bloque) {
+        <app-seccion-galeria [bloque]="seccion.bloque" [casillas]="seccion.casillas" [total]="seccion.total"
+                             [editando]="editando()" [guardando]="borrador.guardando()"
+                             [cargando]="cargando()" [protegida]="protegida()"
+                             [alt]="'Foto de ' + edicion.titulo"
+                             (subir)="subir(seccion.bloque, $event)"
+                             (abrir)="abrir(seccion.casillas, $event)"
+                             (alternar)="alternar(seccion.bloque, $event)"
+                             (mover)="mover($event)"
+                             (reordenar)="reordenar(seccion.bloque, $event)" />
+      }
+    </div>
+
+  } @else {
+    @if (edicionesListas()) {
+      <aside class="ws-nota sin-edicion">No encontramos esa edición</aside>
+    } @else {
+      <p class="vacio">Cargando la galería…</p>
+    }
+  }
+</div>
+</div>

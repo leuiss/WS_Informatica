@@ -1,0 +1,773 @@
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: light;
+
+  @include mat.theme((
+    color: (
+      primary: mat.$spring-green-palette,
+      tertiary: mat.$cyan-palette,
+    ),
+    typography: (
+      plain-family: ('Atkinson Hyperlegible Next', system-ui, sans-serif),
+      brand-family: ('Atkinson Hyperlegible Next', system-ui, sans-serif),
+    ),
+    density: 0,
+  ));
+}
+
+// ---------- Paleta de colores --------------------------------------------------------------------------------------------------------------
+// Los únicos colores de la plataforma. Fuera de aquí no se define ningún color nuevo
+:root {
+  //MIS COLORES:
+  --ws-azul:  #1F2C4B;
+  --ws-azul-oscuro:  #131e38;
+  --ws-azul-oscuro-2:  #030a18;
+  --ws-azul-claro: #2f6296;
+  --ws-verde: #2f9a3e;
+  --ws-verde-oscuro: #1e7e33;
+  --ws-verde-suave: rgb(142, 233, 151);
+  --ws-amarillo: #e7c930;
+  --ws-amarillo-oscuro: #dbbc1d;
+  --ws-negro-total: #000000;
+  --ws-negro-leve: #33322d;
+  --ws-gris-oscuro: #333333;
+  --ws-gris-tenue:  #c2c2c2;
+  --ws-gris-tenue-2:  #979797;
+  --ws-blanco: #ffffff;
+  --ws-blanco-fondo: #f1f1f1;
+  --ws-rojo-oscuro: #c42020;
+  --ws-rojo-fuerte: #ff0000;
+
+  --ws-portada-fondo:
+    radial-gradient(ellipse 55% 75% at 100% 0%, color-mix(in srgb, var(--ws-azul-claro) 16%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 65% at 0% 100%, color-mix(in srgb, var(--ws-verde) 12%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--ws-blanco), color-mix(in srgb, var(--ws-azul-claro) 9%, var(--ws-blanco)));
+  --ws-portada-azul: var(--ws-azul-claro);
+  --ws-portada-verde: var(--ws-verde);
+
+  // El fondo de los botones azules: degradado vertical, de azul claro arriba a azul abajo.
+  --ws-degradado-azul: linear-gradient(to bottom, var(--ws-azul-claro), var(--ws-azul));
+
+
+  // El alto de la cabecera de página (`app-encabezado-2`): 90 px en pantallas estrechas.
+  --ws-alto-encabezado-2: 135px;
+  // La sombra dura, la misma en toda la plataforma: fotos, videos, tarjetas, menús y botones
+  --ws-sombra: 4px 4px 0 var(--ws-negro-total);
+  --ws-sombra-suave: 0 5px 10px rgba(0, 0, 0, 0.20);
+  // Del encabezado al título de las páginas con ".ws-titulo-pagina"
+  --ws-espacio-titulo: 50px;
+  // Lo que separa el panel base (".ws-panel-base") de los bordes de la pantalla y de lo que lo rodea
+  --ws-panel-base-margen: 50px;
+  --ws-panel-base-margen-lateral: var(--ws-panel-base-margen);
+  // Alto mínimo del contenido de toda página (entre el encabezado y el pie)
+  --ws-alto-minimo-pagina: 750px;
+
+  // Fuente de lectura, para todo menos h1 y h2
+  --ws-fuente-base:  'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  // Fuente pixel del título de la portada de inicio, en negrita (index.html la pide así)
+  --ws-fuente-portada: 'Pixelify Sans', monospace;
+
+  /* Sobrescritura de tokens del sistema de Material */
+  --mat-sys-primary: #1f3d3a;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #d9f2ed;
+  --mat-sys-on-primary-container: #12211f;
+  --mat-sys-secondary: #4e9c8f;
+  --mat-sys-surface: #f2f5f4;
+  --mat-sys-on-surface: #12211f;
+  --mat-sys-corner-extra-small: 0px;
+  --mat-sys-corner-small: 0px;
+  --mat-sys-corner-medium: 0px;
+  --mat-sys-corner-large: 0px;
+  --mat-sys-corner-extra-large: 0px;
+}
+
+// ---------- Base --------------------------------------------------------------------------------------------------------------
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+// TEXTO "p"
+body {
+  background-color: var(--ws-blanco-fondo);
+  background-size: 22px 22px;
+  color: var(--ws-negro-leve);
+  font-family: var(--ws-fuente-base);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body:has(.ws-panel-base:last-child) { --pie-separacion: 0px; }
+
+body:has(.ws-panel-base:last-child) .contenido { display: flex; flex-direction: column; }
+
+.contenido > :has(> .ws-panel-base:last-child) {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.ws-panel-base:last-child { flex: 1 0 auto; }
+
+h1, h2, h3, h4 {
+  color: var(--ws-negro-total);
+  margin: 0 0 0.8rem;
+}
+
+h1, h2 {
+  font-family: var(--ws-fuente-base);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+// h3 y h4 pasan a la fuente de lectura
+h3, h4 {
+  font-family: var(--ws-fuente-base);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.35rem; }
+
+a { color: var(--ws-azul); }
+
+img { max-width: 100%; }
+
+// ---------- Utilidades de layout --------------------------------------------------------------------------------------------------------------
+.ws-contenedor {
+  width: 100%;
+  max-width: 85%; // ANCHURA DE LOS BLOQUES DE LAS PÁGINAS
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+// PANEL BASE
+.ws-panel-base {
+  --panel-base-radio: 25px;
+
+  margin: 0 var(--ws-panel-base-margen-lateral) var(--ws-panel-base-margen);
+  border-radius: 0 0 var(--panel-base-radio) var(--panel-base-radio);
+  background: var(--ws-blanco);
+}
+
+@media (max-width: 640px) {
+  :root { --ws-panel-base-margen-lateral: 0px; }
+  .ws-panel-base { --panel-base-radio: 0px; }
+}
+
+// Espacio entre secciones de la página
+.ws-seccion { padding: 115px 0; }
+
+.ws-seccion__titulo {
+  text-align: center;
+  margin-bottom: 50px; //Espacio entre los titulos y el contenido inferior
+}
+
+// Tamaño de los títulos de bloque de una edición. Lo usa también la cabecera de
+// su galería, para que los dos títulos (y sus insignias) midan lo mismo.
+:root { --ws-titulo-seccion: clamp(1.025rem, calc(2.048vw - 7.45px), 2.4rem); }
+
+@media (max-width: 900px) {
+  :root { --ws-titulo-seccion: 1.4rem; }
+}
+
+.ws-seccion__titulo--izquierda {
+  font-size: var(--ws-titulo-seccion);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-align: left;
+  color: var(--ws-negro-leve);
+}
+
+// Título de las páginas /ediciones, /repositorio y las de /admin
+.ws-titulo-pagina {
+  font-family: var(--ws-fuente-base);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: monospace;
+  transform: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .aparecer--visible {
+    transition:
+      opacity 0.9s ease-out,
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .aparecer:not(.aparecer--visible) { opacity: 0; }
+  .aparecer[data-aparecer='abajo']:not(.aparecer--visible) { transform: translateY(48px); }
+  .aparecer[data-aparecer='izquierda']:not(.aparecer--visible) { transform: translateX(-64px); }
+  .aparecer[data-aparecer='derecha']:not(.aparecer--visible) { transform: translateX(64px); }
+}
+
+// ---------- Piezas "pixel" reutilizables --------------------------------------------------------------------------------------------------------------
+.ws-nota {
+  background: var(--ws-amarillo);
+  border: 0px solid var(--ws-negro-leve);
+  color: var(--ws-negro-leve);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 1.1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/*
+ * Aviso de un bloque sin contenido, en lugar de lo que mostraría: las
+ * inscripciones cerradas de un taller, sus requisitos sin especificar y los
+ * documentos adjuntos de un taller o una exposición que no tiene ninguno y las
+ * preguntas de una sala en vivo que no recibió ninguna. Solo el texto, sin
+ * icono ni punto final.
+ */
+.ws-aviso {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: var(--ws-blanco-fondo);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--ws-gris-oscuro);
+}
+
+.ws-grilla-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+// ---------- Controles del modo edición --------------------------------------------------------------------------------------------------------------
+.ws-agregar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--ws-blanco);
+  border: 3px dashed var(--ws-rojo-oscuro);
+  color: var(--ws-negro-total);
+  font-family: var(--ws-fuente-base);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.ws-agregar:hover { background: var(--ws-gris-tenue); }
+
+.ws-agregar--tarjeta { flex-direction: column; min-height: 160px; }
+.ws-agregar--ancho { width: 100%; margin-top: 6px; }
+
+.ws-agregar--linea {
+  padding: 6px 10px;
+  border-width: 2px;
+  font-size: 0.8rem;
+}
+
+// Quitar una tarjeta (expositor, taller, evento del cronograma) ----------------------------------------------------------------------------------------------------
+.ws-quitar { flex: 0 0 auto; }
+
+/* Doble clase a propósito: los estilos de Material se inyectan después de
+   este archivo, y con la misma especificidad su `position: relative` ganaría. */
+.ws-quitar.ws-quitar--flotante {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 3;
+}
+
+.ws-etiqueta-editable {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ws-etiqueta-editable app-campo-editable { flex: 1; min-width: 0; }
+
+// Quitar una etiqueta o un documento de una lista: una cruz discreta
+.ws-quitar-linea {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--ws-rojo-oscuro);
+  padding: 0;
+}
+
+.ws-quitar-linea mat-icon { font-size: 16px; width: 16px; height: 16px; }
+
+// Botón de solo icono sobre una imagen: círculo blanco sólido con borde rojo
+.ws-boton-redondo.mat-mdc-icon-button {
+  --mat-icon-button-state-layer-size: 60px;
+  --mat-icon-button-icon-size: 36px;
+  background: var(--ws-blanco);
+  border: 2px solid var(--ws-rojo-oscuro);
+  border-radius: 50% !important;
+  padding: calc((var(--mat-icon-button-state-layer-size) - var(--mat-icon-button-icon-size)) / 2 - 2px);
+}
+/* El tamaño del icono no lo toma de la variable: `.mat-icon` lo fija en 24. */
+.ws-boton-redondo mat-icon { width: 36px; height: 36px; font-size: 36px; }
+
+/* El mismo, en pequeño, para las fotos redondas de expositores y talleristas:
+   miden 100 px y los dos de 60 no cabrían. */
+.ws-boton-redondo--pequeno.mat-mdc-icon-button {
+  --mat-icon-button-state-layer-size: 40px;
+  --mat-icon-button-icon-size: 24px;
+}
+
+.ws-boton-redondo--pequeno mat-icon { width: 24px; height: 24px; font-size: 24px; }
+
+// ---------- Campos de formulario ----------------------------------------------------------------------------------------------------
+// Todos los recuadros de texto, números, fechas, áreas de texto, desplegables y buscadores de la plataforma
+.ws-campo {
+  --campo-borde: 1px;
+  height: 40px;
+  padding: 0 16px;
+  border: var(--campo-borde) solid var(--ws-gris-tenue);
+  border-radius: 6px;
+  background: var(--ws-blanco);
+  font-family: var(--ws-fuente-base);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--ws-negro-total);
+}
+
+// `--campo-marcador` deja que un contenedor aclare el marcador de sus campos (el enlace de YouTube de una edición).
+.ws-campo::placeholder { color: var(--campo-marcador, var(--ws-gris-oscuro)); opacity: 1; }
+.ws-campo:focus-visible { outline: 1px solid var(--ws-negro-leve); outline-offset: 2px; }
+
+// Sin completar o con un valor que no sirve
+.ws-campo.ng-invalid.ng-touched,
+.ws-campo--falta { border-color: var(--ws-rojo-oscuro); }
+
+// Sin las flechas del número: el diseño no las lleva
+.ws-campo[type='number'] { appearance: textfield; }
+.ws-campo[type='number']::-webkit-inner-spin-button,
+.ws-campo[type='number']::-webkit-outer-spin-button { appearance: none; margin: 0; }
+
+// Solo lectura (el detalle de una postulación): se lee, no se escribe
+.ws-campo[readonly] { cursor: default; }
+
+// Área de texto: tantas líneas como diga "--campo-lineas"
+.ws-campo--area {
+  display: block;
+  height: calc(var(--campo-lineas, 3) * 1lh + 2 * 10px + 2 * var(--campo-borde));
+  padding: 10px 16px;
+  line-height: 1.5;
+  resize: none;
+}
+
+// El desplegable "mat-select"
+.ws-campo--lista {
+  --mat-select-placeholder-text-color: var(--ws-negro-leve);
+  --mat-select-enabled-trigger-text-color: var(--ws-negro-total);
+  --mat-select-enabled-arrow-color: var(--ws-negro-total);
+  --mat-select-trigger-text-font: var(--ws-fuente-base);
+  --mat-select-trigger-text-size: 1rem;
+  display: flex;
+  padding: 0;
+}
+
+.ws-campo--lista .mat-mdc-select-trigger {
+  height: 100%;
+  padding: 0 16px;
+}
+
+// Un buscador: el recuadro con la lupa delante
+.ws-campo--buscador {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: text;
+}
+
+.ws-campo--buscador:focus-within { outline: 1px solid var(--ws-negro-leve); outline-offset: 2px; }
+.ws-campo--buscador mat-icon { flex: none; color: var(--ws-negro-leve); }
+
+.ws-campo--buscador input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  font: inherit;
+  color: inherit;
+}
+
+.ws-campo--buscador input::placeholder { color: var(--ws-gris-oscuro); opacity: 1; }
+
+// En el modo edición, el borde rojo de lo que se puede cambiar. Sin completar o con un valor que no sirve
+.ws-campo--edicion { --campo-borde: 2px; border-color: var(--ws-rojo-oscuro); }
+
+.ws-campo--edicion.ws-campo--falta {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--ws-rojo-oscuro) 12%, transparent),
+    color-mix(in srgb, var(--ws-rojo-oscuro) 12%, transparent)
+  );
+  box-shadow: inset 0 0 0 1px var(--ws-rojo-oscuro);
+}
+
+.ws-campo--edicion.ws-campo--falta::placeholder { color: var(--ws-rojo-oscuro); }
+
+// Lo que acompaña a un campo: su etiqueta encima, donde el marcador no basta (un campo de solo lectura o de fecha, que no lo enseñan)
+.ws-campo__etiqueta {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ws-negro-total);
+}
+
+.ws-campo__ayuda,
+.ws-campo__error {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--ws-gris-oscuro);
+}
+
+.ws-campo__error { color: var(--ws-rojo-oscuro); }
+
+// Botón circular de opción "radius button"
+.ws-opcion {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ws-opcion input[type='radio'] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1px solid var(--ws-negro-leve);
+  border-radius: 50%;
+  background: var(--ws-blanco);
+  appearance: none;
+  cursor: pointer;
+}
+
+.ws-opcion input[type='radio']:checked {
+  background: radial-gradient(circle, var(--ws-negro-leve) 0 4px, transparent 4.5px) var(--ws-blanco);
+}
+
+.ws-opcion input[type='radio']:focus-visible { outline: 2px solid var(--ws-azul); outline-offset: 2px; }
+
+// ---------- Iconos propios ----------------------------------------------------------------------------------------------------
+.mat-icon svg { display: block; }
+
+.papelera__relleno { fill: var(--ws-rojo-fuerte); }
+
+.mat-mdc-button-disabled .papelera__relleno { fill: var(--ws-gris-tenue); }
+
+// ---------- Ajustes globales de Angular Material ----------------------------------------------------------------------------------------------------
+.mat-mdc-raised-button,
+.mat-mdc-unelevated-button,
+.mat-mdc-outlined-button,
+.mat-mdc-button {
+  border-radius: 12px !important;
+  font-family: var(--ws-fuente-base) !important;
+  font-size: 0.95rem !important;
+  font-weight: 600;
+}
+
+// «Ediciones Anteriores» y «Repositorio» del inicio conservan la forma de píldora
+.historia__boton.mat-mdc-button-base { border-radius: 99px !important; }
+
+.mat-mdc-raised-button.mat-primary,
+.mat-mdc-unelevated-button.mat-primary {
+  background: var(--ws-degradado-azul) !important; // Fondo de los botones primarios
+  color: var(--ws-blanco) !important; // Color del texto de los botones primarios
+  border: 0px solid var(--ws-negro-total);
+}
+
+.mat-mdc-outlined-button {
+  border: 1px solid var(--ws-negro-total) !important;
+  color: var(--ws-negro-total) !important;
+}
+
+// Botones desactivados
+.mat-mdc-unelevated-button.mat-mdc-button-disabled.mat-mdc-button-disabled,
+.mat-mdc-raised-button.mat-mdc-button-disabled.mat-mdc-button-disabled {
+  background: var(--ws-gris-tenue) !important;
+  color: var(--ws-blanco) !important;
+}
+
+.mat-mdc-outlined-button.mat-mdc-button-disabled.mat-mdc-button-disabled,
+.mat-mdc-icon-button.mat-mdc-button-disabled.mat-mdc-button-disabled {
+  border-color: var(--ws-gris-tenue) !important;
+  color: var(--ws-gris-tenue) !important;
+}
+
+.ws-boton-azul {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--ws-degradado-azul);
+  font-family: var(--ws-fuente-base);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ws-blanco);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ws-boton-azul--apagado {
+  background: var(--ws-gris-tenue);
+  cursor: not-allowed;
+}
+
+.mat-mdc-card {
+  border-radius: 0 !important;
+  border: 3px solid var(--ws-negro-total);
+  box-shadow: var(--ws-sombra) !important;
+  background: var(--ws-blanco);
+}
+
+.mat-mdc-table {
+  border: 3px solid var(--ws-negro-total);
+  box-shadow: var(--ws-sombra);
+}
+
+.mat-mdc-header-cell {
+  font-family: var(--ws-fuente-base) !important;
+  font-size: 0.9rem !important;
+  font-weight: 700;
+  color: var(--ws-negro-total) !important;
+  background: var(--ws-gris-tenue);
+}
+
+// Todas las ventanas PopUps (MatDialog) ----------------------------------------------------------------------------------------------------
+.mat-mdc-dialog-surface { border-radius: 12px !important; }
+
+.mat-mdc-dialog-container {
+  --mat-dialog-container-elevation-shadow: none;
+  --mat-dialog-container-color: var(--ws-blanco);
+  --mat-dialog-subhead-font: var(--ws-fuente-base);
+  --mat-dialog-subhead-size: 1.5rem;
+  --mat-dialog-subhead-line-height: 1.3;
+  --mat-dialog-subhead-weight: 700;
+  --mat-dialog-subhead-tracking: normal;
+  --mat-dialog-subhead-color: var(--ws-negro-total);
+}
+
+.visor-fotos .mat-mdc-dialog-container { --mat-dialog-container-color: transparent; }
+.visor-fotos .mat-mdc-dialog-surface { border-radius: 0 !important; overflow: hidden; }
+.visor-fotos-fondo { background: color-mix(in srgb, var(--ws-negro-total) 88%, transparent); }
+
+// ---------- Menú de usuario (icono persona) (encabezado) ----------------------------------------------------------------------------------------------------
+
+.mat-mdc-menu-panel.menu-usuario {
+  // El panel en blanco; sus botones, en blanco-fondo (`menu-usuario__acceso`, `menu-navegacion__enlace`)
+  --mat-menu-container-color: var(--ws-blanco);
+  --mat-menu-container-shape: 12px;
+  --mat-menu-item-label-text-font: var(--ws-fuente-base);
+  --mat-menu-item-label-text-size: 0.95rem;
+  // Los textos de los botones de los dos menús (el de usuario y el de la hamburguesa): finos y algo espaciados
+  --mat-menu-item-label-text-weight: 500;
+  --mat-menu-item-label-text-tracking: 0.03em;
+  --mat-menu-item-label-text-line-height: 1.3;
+  --mat-menu-item-label-text-color: var(--ws-negro-total);
+  --mat-menu-item-icon-color: var(--ws-negro-leve);
+  --mat-menu-item-hover-state-layer-color: var(--ws-blanco-fondo);
+  --mat-menu-item-focus-state-layer-color: color-mix(in srgb, var(--ws-gris-tenue) 65%, transparent);
+  position: relative;
+  max-width: none;
+  overflow: visible;
+  margin-top: 12px;
+}
+
+.menu-usuario .mat-mdc-menu-content { padding: 0; }
+
+// La flecha: un cuadrado girado, del mismo color que el panel y sin bordes, del
+// que asoma la punta. Vale para el menú de usuario y el de navegación del celular.
+.menu-usuario::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: calc(var(--flecha-x, 50%) - 7px);
+  width: 14px;
+  height: 14px;
+  border-top-left-radius: 3px;
+  background: var(--ws-blanco);
+  transform: rotate(45deg);
+}
+
+.menu-usuario__contenido {
+  width: 350px;
+  max-width: calc(100vw - 2 * 8px - 4px);
+  padding: 18px;
+  font-family: var(--ws-fuente-base);
+  color: var(--ws-negro-total);
+}
+
+.menu-usuario__contenido--visitante { width: auto; padding: 14px; }
+
+.menu-usuario__cabecera {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+// Sin accesos (expositores y talleristas), la cabecera queda sola.
+.menu-usuario__cabecera:has(+ .menu-usuario__accesos:empty) { margin-bottom: 0; }
+.menu-usuario__accesos:empty { display: none; }
+
+// Las iniciales del nombre
+.menu-usuario__iniciales {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--ws-azul-claro);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ws-blanco);
+}
+
+.menu-usuario__persona {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+// Nombre y rol
+.menu-usuario__persona strong { font-size: 1.1rem; font-weight: 800; overflow-wrap: anywhere; }
+.menu-usuario__persona small { font-size: 0.85rem; font-weight: 400; color: var(--ws-negro-leve); }
+
+// Cerrar sesión: solo el icono, en un cuadrado que se ilumina como los accesos
+.menu-usuario .mat-mdc-menu-item.menu-usuario__salir {
+  flex: none;
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 999px;
+}
+
+.menu-usuario .menu-usuario__salir .mat-icon { margin: 0; }
+.menu-usuario .menu-usuario__salir .mat-mdc-menu-item-text { display: none; }
+
+.menu-usuario__accesos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+// Recuadros / Paneles
+.menu-usuario .mat-mdc-menu-item.menu-usuario__acceso {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 14px;
+  min-height: 0;
+  padding: 16px 14px;
+  border-radius: 10px;
+  background-color: var(--ws-blanco-fondo);
+}
+
+.menu-usuario .menu-usuario__acceso .mat-icon { margin: 0; }
+
+// El acceso de la página actual, como en el menú de navegación del celular:
+// el recuadro entero en azul, con las letras y el icono blancos
+.menu-usuario .mat-mdc-menu-item.menu-usuario__acceso.activo {
+  --mat-menu-item-label-text-color: var(--ws-blanco);
+  --mat-menu-item-icon-color: var(--ws-blanco);
+  background-color: var(--ws-azul);
+}
+.menu-usuario .menu-usuario__acceso .mat-mdc-menu-item-text { white-space: nowrap; }
+
+// "Iniciar sesión"
+.menu-usuario .menu-usuario__contenido--visitante .mat-mdc-menu-item.menu-usuario__acceso {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+}
+
+// ---------- Menú de navegación del celular (hamburguesa) (encabezado) ------------------------------------------------------------------------------------------
+// El mismo panel que el de usuario (`menu-usuario`: colores, bordes y flecha),
+// con los enlaces a las páginas uno bajo otro, en recuadros grises (blanco-fondo) como los accesos.
+
+.menu-navegacion__contenido {
+  display: grid;
+  gap: 8px;
+  width: 240px;
+  max-width: calc(100vw - 2 * 8px - 4px);
+  padding: 14px;
+  font-family: var(--ws-fuente-base);
+}
+
+.menu-usuario .mat-mdc-menu-item.menu-navegacion__enlace {
+  min-height: 0;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background-color: var(--ws-blanco-fondo);
+}
+
+// La página actual: el recuadro entero en azul, con las letras blancas
+.menu-usuario .mat-mdc-menu-item.menu-navegacion__enlace.activo {
+  --mat-menu-item-label-text-color: var(--ws-blanco);
+  background-color: var(--ws-azul);
+}
+
+.mat-mdc-snack-bar-container .mdc-snackbar__surface { border-radius: 0 !important; }
+
+.mat-mdc-tab-header { border-bottom: 3px solid var(--ws-negro-total); }
+
+// El encabezado se queda fijo arriba
+html { scroll-padding-top: 54px; }
+
+// --------------- Modo edición ----------------------------------------------------------------------------------------------------
+html:has(app-barra-edicion .barra) {
+  scroll-padding-bottom: calc(var(--alto-barra-edicion, 76px) + 28px);
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+  :root { --ws-alto-encabezado-2: 90px; }
+  html { scroll-padding-top: 36px; }
+
+  // En pantallas estrechas el 70 % dejaba casi un tercio de la pantalla vacío:
+  // el contenido pasa a ocupar todo el ancho, con el relleno lateral que ya
+  // pone cada página.
+  .ws-contenedor { max-width: 100%; }
+  .ws-grilla-3 { grid-template-columns: 1fr; }
+  h1 { font-size: 1.15rem; }
+  h2 { font-size: 0.95rem; }
+  .ws-titulo-pagina { font-size: 1.6rem; }
+}
+
+// El alto de `/admin/usuarios` en un teléfono (375 px): ahí sus filtros y botones ocupan más.
+@media (max-width: 640px) {
+  :root { --ws-alto-minimo-pagina: 960px; }
+}

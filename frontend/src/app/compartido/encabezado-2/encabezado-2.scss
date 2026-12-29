@@ -1,0 +1,47 @@
+:host { display: block; }
+
+.panel {
+  height: var(--ws-alto-encabezado-2);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 90px; // Arriba y abajo, a los lados
+  background: var(--ws-azul);
+}
+
+.panel__lado {
+  flex: 1 1 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.panel__lado--izquierdo { container-type: size; }
+
+// El título de la página, en medio, en blanco y centrado.
+.titulo { min-width: 0; margin: 0; text-align: center; color: var(--ws-blanco); font-size: 2rem; }
+
+.workshop {
+  margin: 0;
+  font-family: var(--ws-fuente-portada);
+  font-size: min(28.9cqh, 10.7cqw);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  color: var(--ws-blanco);
+}
+
+// La última palabra, en verde, en su línea y más grande
+.workshop__final { display: block; color: var(--ws-verde-suave); font-size: calc(1em * 5.5 / 4.2); }
+
+// En pantallas estrechas, menos margen.
+@media (max-width: 900px) {
+  .panel { padding: 13px 16px; }
+}
+
+@media (max-width: 640px) {
+  .panel__lado { display: none; }
+  .titulo { flex: 1; font-size: 1.2rem; }
+}

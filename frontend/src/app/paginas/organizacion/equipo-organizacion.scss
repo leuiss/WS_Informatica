@@ -1,0 +1,236 @@
+.pagina { padding: var(--ws-espacio-titulo) 24px 64px; }
+
+.volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ws-azul-claro);
+}
+
+.volver:hover { text-decoration: underline; }
+
+.aviso {
+  margin: 0;
+  padding: 40px 24px;
+  border-radius: 16px;
+  background: var(--ws-blanco);
+  text-align: center;
+  color: var(--ws-negro-leve);
+}
+
+.aviso--error {
+  padding: 14px 18px;
+  background: color-mix(in srgb, var(--ws-rojo-oscuro) 10%, transparent);
+  color: var(--ws-rojo-oscuro);
+}
+
+.tarjeta {
+  border-radius: 16px;
+  background: var(--ws-blanco);
+  padding: 22px 24px 24px;
+}
+
+.tarjeta__titulo { margin: 0; font-size: 1.2rem; }
+
+.tarjeta__titulo small {
+  margin-left: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ws-gris-tenue-2);
+}
+
+// Cabecera: nombre, descripción y progreso del equipo ───────────────────
+.cabecera { display: grid; gap: 14px; margin-bottom: 24px; }
+
+.cabecera__titulo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+}
+
+.cabecera__descripcion { margin: 0; color: var(--ws-negro-leve); }
+
+.insignia {
+  padding: 3px 12px;
+  border-radius: 99px;
+  background: var(--ws-verde);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ws-blanco);
+}
+
+.progreso {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.progreso__porcentaje {
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ws-negro-total);
+}
+
+.barra {
+  height: 14px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ws-gris-tenue) 45%, transparent);
+}
+
+.barra__relleno {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--ws-verde);
+  transition: width 0.35s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barra__relleno { transition: none; }
+}
+
+.cifras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  color: var(--ws-negro-leve);
+}
+
+.cifras strong { color: var(--ws-negro-total); }
+.cifras--alerta,
+.cifras--alerta strong { color: var(--ws-rojo-oscuro); }
+
+// Tareas e integrantes, uno al lado del otro ────────────────────────────
+.cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 22px;
+}
+
+.ayuda { margin: 6px 0 0; font-size: 0.85rem; color: var(--ws-gris-tenue-2); }
+
+.lista {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarea {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--ws-gris-tenue) 70%, transparent);
+  border-left: 5px solid var(--ws-gris-tenue);
+  border-radius: 10px;
+}
+
+.tarea--en-curso { border-left-color: var(--ws-azul-claro); }
+.tarea--completada { border-left-color: var(--ws-verde); }
+.tarea--atrasada { border-left-color: var(--ws-rojo-oscuro); }
+
+.tarea--completada .tarea__titulo { color: var(--ws-gris-tenue-2); text-decoration: line-through; }
+
+.estado { width: 100%; }
+
+.chip {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ws-gris-tenue) 45%, transparent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ws-negro-leve);
+}
+
+.chip--en-curso { background: color-mix(in srgb, var(--ws-azul-claro) 16%, transparent); color: var(--ws-azul-claro); }
+.chip--completada { background: color-mix(in srgb, var(--ws-verde) 16%, transparent); color: var(--ws-verde-oscuro); }
+
+.tarea__cuerpo { display: grid; gap: 8px; min-width: 0; }
+
+.tarea__titulo { font-weight: 700; }
+
+.tarea__descripcion {
+  --campo-lineas: 3;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--ws-negro-leve);
+  white-space: pre-line;
+}
+
+.tarea__datos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  font-size: 0.88rem;
+  color: var(--ws-negro-leve);
+}
+
+.dato { display: inline-flex; align-items: center; gap: 6px; }
+.dato mat-icon { width: 18px; height: 18px; font-size: 18px; flex: none; }
+.dato--alerta { color: var(--ws-rojo-oscuro); font-weight: 600; }
+.dato--hecha { color: var(--ws-verde-oscuro); }
+.dato__texto::first-letter { text-transform: uppercase; }
+
+.atrasada {
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: var(--ws-rojo-oscuro);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ws-blanco);
+}
+
+.plazo { width: 170px; }
+.responsable { width: 210px; }
+.hito { width: 210px; }
+.dato--hito { color: var(--ws-azul-claro); font-weight: 600; }
+
+.vacio { margin: 12px 0 0; color: var(--ws-gris-tenue-2); }
+
+.ws-agregar--ancho { margin-top: 16px; }
+
+// Integrantes ──────────────────────────────────────────────────────────
+.integrantes__lista {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.integrantes__lista li { display: flex; align-items: center; gap: 8px; }
+.integrantes__lista mat-icon { width: 20px; height: 20px; flex: none; }
+.integrantes__lista small { color: var(--ws-gris-tenue-2); }
+.inactiva { opacity: 0.55; }
+
+.archivos-equipo,
+.conversacion-equipo { margin-top: 22px; }
+
+@media (max-width: 1000px) {
+  .cuerpo { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .tarjeta { padding: 18px 16px 20px; }
+  .tarea { grid-template-columns: minmax(0, 1fr) auto; }
+  .tarea__estado { grid-column: 1 / -1; }
+  .estado { width: 180px; }
+}

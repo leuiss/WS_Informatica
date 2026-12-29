@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1320" height="2320" viewBox="0 0 1320 2320" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <style>
+      text { fill: #1c2834; }
+      .n { font-weight: bold; font-size: 12.5px; }
+      .g { font-weight: bold; font-size: 14px; }
+      .p { font-weight: bold; font-size: 12px; }
+      .s { font-size: 10.5px; fill: #46525e; }
+      .st { font-size: 10px; font-style: italic; fill: #56626e; }
+      .dep { fill: none; stroke: #24313f; stroke-width: 1.1; stroke-dasharray: 6 4; marker-end: url(#flecha); }
+      .mut { fill: none; stroke: #24313f; stroke-width: 1.1; stroke-dasharray: 6 4; marker-start: url(#flecha-inicio); marker-end: url(#flecha); }
+      .sub { fill: #ffffff; stroke: #24313f; stroke-width: 1; }
+      .pb { fill: #eef6ee; stroke: #24313f; stroke-width: 1; }
+      .pf { fill: #eef4fb; stroke: #24313f; stroke-width: 1; }
+    </style>
+    <marker id="flecha" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10" fill="none" stroke="#24313f" stroke-width="1.3"/>
+    </marker>
+    <marker id="flecha-inicio" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M10,0 L0,5 L10,10" fill="none" stroke="#24313f" stroke-width="1.3"/>
+    </marker>
+  </defs>
+
+  <rect width="1320" height="2320" fill="#ffffff"/>
+  <rect x="10" y="10" width="1300" height="2300" fill="none" stroke="#24313f" stroke-width="1.2"/>
+  <path d="M10,10 H360 V26 L348,38 H10 Z" fill="#ffffff" stroke="#24313f" stroke-width="1.2"/>
+  <text x="20" y="29" class="n">pkg <tspan font-weight="normal">Plataforma Workshop · Diagrama de paquetes</tspan></text>
+
+  <!-- leyenda -->
+  <path class="dep" d="M790,27 H834"/>
+  <text x="842" y="31" class="s">dependencia «import»</text>
+  <path class="mut" d="M970,27 H1014"/>
+  <text x="1022" y="31" class="s">dependencia mutua</text>
+  <path d="M1132,27 H1146 A6,6 0 0 1 1158,27 H1172" fill="none" stroke="#24313f" stroke-width="1.1"/>
+  <text x="1180" y="31" class="s">cruce sin unión</text>
+
+  <!-- ═════════════════════ BACKEND ═════════════════════ -->
+  <rect x="30" y="48" width="230" height="22" fill="#eef6ee" stroke="#24313f" stroke-width="1.3"/>
+  <text x="40" y="64" class="g">backend · NestJS (src/)</text>
+  <rect x="30" y="70" width="1260" height="1450" fill="#eef6ee" stroke="#24313f" stroke-width="1.3"/>
+
+  <!-- dependencias de primer nivel (debajo de los paquetes) -->
+  <path class="dep" d="M280,185 H310"/>
+  <path class="dep" d="M580,185 H610"/>
+  <path class="dep" d="M560,240 V262 H1065 V240"/>
+  <path class="dep" d="M400,240 V300"/>
+  <path class="dep" d="M330,240 V272 H45 V1390 H60"/>
+  <path class="dep" d="M400,1210 V1270"/>
+  <text x="410" y="1244" class="st">«import» (todos los módulos)</text>
+  <path class="dep" d="M760,1270 V1210"/>
+  <text x="770" y="1236" class="st">«import» dependencia circular:</text>
+  <text x="770" y="1251" class="st">guards → auth y captcha · almacenamiento → contenido, archivos y organizacion</text>
+
+  <!-- test -->
+  <rect x="60" y="114" width="60" height="16" class="sub"/>
+  <text x="68" y="126" class="p">test</text>
+  <rect x="60" y="130" width="220" height="110" class="sub"/>
+  <text x="72" y="152" class="s">verificar-rbac.ts</text>
+  <text x="72" y="169" class="s">pruebas de extremo a extremo</text>
+  <text x="72" y="186" class="s">de permisos y reglas de la API</text>
+
+  <!-- raíz -->
+  <rect x="310" y="114" width="90" height="16" class="sub"/>
+  <text x="318" y="126" class="p">src (raíz)</text>
+  <rect x="310" y="130" width="270" height="110" class="sub"/>
+  <text x="322" y="152" class="s">main.ts · arranque</text>
+  <text x="322" y="169" class="s">app.module.ts</text>
+  <text x="322" y="186" class="s">configurar-aplicacion.ts</text>
+  <text x="322" y="203" class="s">app.controller.ts · /api/salud</text>
+
+  <!-- config -->
+  <rect x="610" y="114" width="62" height="16" class="sub"/>
+  <text x="618" y="126" class="p">config</text>
+  <rect x="610" y="130" width="240" height="110" class="sub"/>
+  <text x="622" y="152" class="s">configuracion.ts</text>
+  <text x="622" y="169" class="s">validacion-entorno.ts</text>
+  <text x="622" y="186" class="s">origen-datos.ts (CLI de TypeORM)</text>
+
+  <!-- database -->
+  <rect x="880" y="114" width="80" height="16" class="sub"/>
+  <text x="888" y="126" class="p">database</text>
+  <rect x="880" y="130" width="370" height="110" class="sub"/>
+  <text x="892" y="150" class="s">base-datos.module.ts (TypeORM)</text>
+  <rect x="895" y="170" width="56" height="10" class="pb"/>
+  <rect x="895" y="180" width="165" height="48" class="pb"/>
+  <text x="905" y="198" class="p">migrations</text>
+  <text x="905" y="215" class="s">32 migraciones</text>
+  <rect x="1075" y="170" width="56" height="10" class="pb"/>
+  <rect x="1075" y="180" width="160" height="48" class="pb"/>
+  <text x="1085" y="198" class="p">seeds</text>
+  <text x="1085" y="215" class="s">administrador inicial</text>
+
+  <!-- ─────────── modulos ─────────── -->
+  <rect x="60" y="284" width="80" height="16" class="sub"/>
+  <text x="68" y="296" class="p">modulos</text>
+  <rect x="60" y="300" width="1190" height="910" class="sub"/>
+
+  <!-- dependencias entre módulos: hacia workshops (izquierda) y usuarios (derecha) -->
+  <path class="mut" d="M630,396 H880"/>
+  <path class="dep" d="M480,476 H240"/>
+  <path class="mut" d="M630,476 H880"/>
+  <path class="dep" d="M480,556 H240"/>
+  <path class="mut" d="M480,636 H240"/>
+  <path class="dep" d="M630,636 H880"/>
+  <path class="mut" d="M480,716 H240"/>
+  <path class="mut" d="M630,716 H880"/>
+  <path class="mut" d="M480,876 H240"/>
+  <path class="mut" d="M630,876 H880"/>
+  <path class="mut" d="M480,1036 H240"/>
+  <path class="mut" d="M480,1116 H240"/>
+  <path class="mut" d="M240,1170 H880"/>
+  <!-- dependencias dentro de la columna central -->
+  <path class="dep" d="M555,578 V614"/>
+  <path class="mut" d="M555,658 V694"/>
+  <path class="dep" d="M555,774 V738"/>
+  <path class="dep" d="M555,818 V854"/>
+  <path class="dep" d="M555,934 V898"/>
+  <path class="dep" d="M630,488 H650 V624 H630"/>
+  <path class="mut" d="M480,646 H460 V710 A6,6 0 0 1 460,722 V866 H480"/>
+
+  <!-- workshops (columna izquierda) -->
+  <rect x="90" y="338" width="56" height="12" class="pb"/>
+  <rect x="90" y="350" width="150" height="840" class="pb"/>
+  <text x="100" y="370" class="p">workshops</text>
+  <text x="100" y="387" class="s">Workshop · inscripciones</text>
+
+  <!-- usuarios (columna derecha) -->
+  <rect x="880" y="338" width="56" height="12" class="pb"/>
+  <rect x="880" y="350" width="150" height="840" class="pb"/>
+  <text x="890" y="370" class="p">usuarios</text>
+  <text x="890" y="387" class="s">Usuario · altas · equipo</text>
+
+  <!-- columna central -->
+  <rect x="480" y="362" width="56" height="12" class="pb"/>
+  <rect x="480" y="374" width="150" height="44" class="pb"/>
+  <text x="490" y="392" class="p">auth</text><text x="490" y="409" class="s">token · Auth0 · modo local</text>
+
+  <rect x="480" y="442" width="56" height="12" class="pb"/>
+  <rect x="480" y="454" width="150" height="44" class="pb"/>
+  <text x="490" y="472" class="p">organizacion</text><text x="490" y="489" class="s">organización previa</text>
+
+  <rect x="480" y="522" width="56" height="12" class="pb"/>
+  <rect x="480" y="534" width="150" height="44" class="pb"/>
+  <text x="490" y="552" class="p">repositorio</text><text x="490" y="569" class="s">documentos por edición</text>
+
+  <rect x="480" y="602" width="56" height="12" class="pb"/>
+  <rect x="480" y="614" width="150" height="44" class="pb"/>
+  <text x="490" y="632" class="p">archivos</text><text x="490" y="649" class="s">subida, descarga, galería</text>
+
+  <rect x="480" y="682" width="56" height="12" class="pb"/>
+  <rect x="480" y="694" width="150" height="44" class="pb"/>
+  <text x="490" y="712" class="p">talleres</text><text x="490" y="729" class="s">Taller · inscripciones</text>
+
+  <rect x="480" y="762" width="56" height="12" class="pb"/>
+  <rect x="480" y="774" width="150" height="44" class="pb"/>
+  <text x="490" y="792" class="p">medios</text><text x="490" y="809" class="s">imágenes y videos</text>
+
+  <rect x="480" y="842" width="56" height="12" class="pb"/>
+  <rect x="480" y="854" width="150" height="44" class="pb"/>
+  <text x="490" y="872" class="p">expositores</text><text x="490" y="889" class="s">Exposicion</text>
+
+  <rect x="480" y="922" width="56" height="12" class="pb"/>
+  <rect x="480" y="934" width="150" height="44" class="pb"/>
+  <text x="490" y="952" class="p">vivo</text><text x="490" y="969" class="s">preguntas · estrellas</text>
+
+  <rect x="480" y="1002" width="56" height="12" class="pb"/>
+  <rect x="480" y="1014" width="150" height="44" class="pb"/>
+  <text x="490" y="1032" class="p">cronograma</text><text x="490" y="1049" class="s">EventoCronograma</text>
+
+  <rect x="480" y="1082" width="56" height="12" class="pb"/>
+  <rect x="480" y="1094" width="150" height="44" class="pb"/>
+  <text x="490" y="1112" class="p">postulaciones</text><text x="490" y="1129" class="s">Postulacion</text>
+
+  <!-- sin dependencias entre módulos -->
+  <rect x="1080" y="362" width="56" height="12" class="pb"/>
+  <rect x="1080" y="374" width="150" height="44" class="pb"/>
+  <text x="1090" y="392" class="p">contenido</text><text x="1090" y="409" class="s">textos y auspiciadores</text>
+  <rect x="1080" y="442" width="56" height="12" class="pb"/>
+  <rect x="1080" y="454" width="150" height="44" class="pb"/>
+  <text x="1090" y="472" class="p">estadisticas</text><text x="1090" y="489" class="s">panel (consultas SQL)</text>
+  <rect x="1080" y="522" width="56" height="12" class="pb"/>
+  <rect x="1080" y="534" width="150" height="44" class="pb"/>
+  <text x="1090" y="552" class="p">captcha</text><text x="1090" y="569" class="s">Turnstile · siteverify</text>
+  <text x="1080" y="606" class="st">Sin dependencias con otros</text>
+  <text x="1080" y="621" class="st">módulos: solo usan common.</text>
+
+  <text x="1080" y="1104" class="st">Las dependencias mutuas son,</text>
+  <text x="1080" y="1119" class="st">casi siempre, relaciones entre</text>
+  <text x="1080" y="1134" class="st">entidades de TypeORM.</text>
+
+  <!-- ─────────── common ─────────── -->
+  <rect x="60" y="1254" width="76" height="16" class="sub"/>
+  <text x="68" y="1266" class="p">common</text>
+  <rect x="60" y="1270" width="1190" height="220" class="sub"/>
+
+  <rect x="70" y="1303" width="56" height="12" class="pb"/>
+  <rect x="70" y="1315" width="135" height="50" class="pb"/>
+  <text x="80" y="1335" class="p">decoradores</text><text x="80" y="1352" class="s">@Publico · permisos</text>
+  <rect x="218" y="1303" width="56" height="12" class="pb"/>
+  <rect x="218" y="1315" width="135" height="50" class="pb"/>
+  <text x="228" y="1335" class="p">guards</text><text x="228" y="1352" class="s">JWT · roles · captcha</text>
+  <rect x="366" y="1303" width="56" height="12" class="pb"/>
+  <rect x="366" y="1315" width="135" height="50" class="pb"/>
+  <text x="376" y="1335" class="p">rbac</text><text x="376" y="1352" class="s">alcance y privadas</text>
+  <rect x="514" y="1303" width="56" height="12" class="pb"/>
+  <rect x="514" y="1315" width="135" height="50" class="pb"/>
+  <text x="524" y="1335" class="p">enums</text><text x="524" y="1352" class="s">Rol · Accion (matriz)</text>
+  <rect x="662" y="1303" width="56" height="12" class="pb"/>
+  <rect x="662" y="1315" width="135" height="50" class="pb"/>
+  <text x="672" y="1335" class="p">filtros</text><text x="672" y="1352" class="s">errores uniformes</text>
+  <rect x="810" y="1303" width="56" height="12" class="pb"/>
+  <rect x="810" y="1315" width="135" height="50" class="pb"/>
+  <text x="820" y="1335" class="p">interceptores</text><text x="820" y="1352" class="s">envoltorio de éxito</text>
+  <rect x="958" y="1303" width="56" height="12" class="pb"/>
+  <rect x="958" y="1315" width="135" height="50" class="pb"/>
+  <text x="968" y="1335" class="p">validadores</text><text x="968" y="1352" class="s">fechas · medios · sí/no</text>
+  <rect x="1106" y="1303" width="56" height="12" class="pb"/>
+  <rect x="1106" y="1315" width="135" height="50" class="pb"/>
+  <text x="1116" y="1335" class="p">dto</text><text x="1116" y="1352" class="s">paginación</text>
+
+  <text x="75" y="1400" class="s">almacenamiento.ts · limites-subida.ts · limites-peticiones.ts · limites-contacto.ts · tipos-mime.ts</text>
+  <text x="75" y="1418" class="st">Archivos sueltos de common: ficheros en disco (también los de los equipos), límites de subida y de envíos, tipos MIME.</text>
+
+  <!-- ═════════════════════ FRONTEND ═════════════════════ -->
+  <path class="dep" d="M650,1590 V1520"/>
+  <text x="662" y="1558" class="s">«usa» API REST /api (HTTP · JSON)</text>
+
+  <rect x="30" y="1568" width="220" height="22" fill="#eef4fb" stroke="#24313f" stroke-width="1.3"/>
+  <text x="40" y="1584" class="g">frontend · Angular (src/)</text>
+  <rect x="30" y="1590" width="1260" height="700" fill="#eef4fb" stroke="#24313f" stroke-width="1.3"/>
+
+  <path class="dep" d="M420,1695 H880"/>
+  <path class="dep" d="M240,1740 V1800"/>
+  <text x="250" y="1774" class="st">«carga diferida»</text>
+  <path class="dep" d="M60,1710 H45 V2125 H60"/>
+  <path class="dep" d="M570,1880 H620"/>
+  <path class="dep" d="M315,1960 V2020"/>
+  <path class="dep" d="M935,1960 V2020"/>
+  <path class="dep" d="M1250,2125 H1272 V1695 H1250"/>
+
+  <!-- app (raíz) -->
+  <rect x="60" y="1634" width="100" height="16" class="sub"/>
+  <text x="68" y="1646" class="p">app (raíz)</text>
+  <rect x="60" y="1650" width="360" height="90" class="sub"/>
+  <text x="72" y="1672" class="s">app.ts · app.html</text>
+  <text x="72" y="1689" class="s">app.config.ts · proveedores, Auth0 e iconos</text>
+  <text x="72" y="1706" class="s">app.routes.ts · rutas y guards</text>
+
+  <!-- environments -->
+  <rect x="880" y="1634" width="104" height="16" class="sub"/>
+  <text x="888" y="1646" class="p">environments</text>
+  <rect x="880" y="1650" width="370" height="90" class="sub"/>
+  <text x="892" y="1672" class="s">environment.ts · desarrollo (modo local)</text>
+  <text x="892" y="1689" class="s">environment.prod.ts · valores fijados al compilar</text>
+  <text x="892" y="1706" class="s">(Auth0, Turnstile, apiUrl = /api)</text>
+
+  <!-- paginas -->
+  <rect x="60" y="1784" width="76" height="16" class="sub"/>
+  <text x="68" y="1796" class="p">paginas</text>
+  <rect x="60" y="1800" width="510" height="160" class="sub"/>
+  <text x="72" y="1820" class="s"><tspan font-weight="bold">Públicas:</tspan> inicio · workshop · workshop-taller · workshop-exposicion</text>
+  <text x="72" y="1836" class="s">workshop-galeria · repositorio · form-postulacion · ediciones-pasadas</text>
+  <text x="72" y="1852" class="s">mis-actividades · login · sin-permiso · no-encontrado</text>
+  <text x="72" y="1872" class="s"><tspan font-weight="bold">Organización previa (/organizacion):</tspan> organizacion · equipo-organizacion,</text>
+  <text x="72" y="1888" class="s">con conversacion y archivos-equipo dentro</text>
+  <text x="72" y="1908" class="s"><tspan font-weight="bold">Administración (/admin):</tspan> admin-ediciones · admin-nuevo-workshop</text>
+  <text x="72" y="1924" class="s">admin-usuarios · admin-postulaciones · admin-inscripciones</text>
+  <text x="72" y="1940" class="s">admin-estadisticas</text>
+
+  <!-- compartido -->
+  <rect x="620" y="1784" width="96" height="16" class="sub"/>
+  <text x="628" y="1796" class="p">compartido</text>
+  <rect x="620" y="1800" width="630" height="160" class="sub"/>
+  <text x="632" y="1822" class="s">encabezado · encabezado-2 · pie-pagina · barra-edicion · cinta-edicion</text>
+  <text x="632" y="1840" class="s">marco-medio · campo-editable · tarjeta-taller · acordeon · captcha</text>
+  <text x="632" y="1858" class="s">archivo-protegido · dialogo-confirmacion · animaciones · fecha-evento.pipe</text>
+  <text x="632" y="1882" class="st">Componentes reutilizables: los usan las páginas y dependen de core.</text>
+
+  <!-- core -->
+  <rect x="60" y="2004" width="50" height="16" class="sub"/>
+  <text x="68" y="2016" class="p">core</text>
+  <rect x="60" y="2020" width="1190" height="220" class="sub"/>
+
+  <path class="dep" d="M280,2120 H320"/>
+  <path class="dep" d="M520,2120 H560"/>
+  <path class="dep" d="M800,2120 H760"/>
+  <path class="dep" d="M1040,2120 H1000"/>
+  <path class="dep" d="M470,2166 V2200 H900 V2166"/>
+  <path class="dep" d="M230,2080 V2050 H950 V2080"/>
+
+  <rect x="80" y="2068" width="56" height="12" class="pf"/>
+  <rect x="80" y="2080" width="200" height="86" class="pf"/>
+  <text x="90" y="2100" class="p">guards</text>
+  <text x="90" y="2117" class="s">acceso.ts: sesión, permiso</text>
+  <text x="90" y="2133" class="s">y organización propia</text>
+  <text x="90" y="2149" class="s">interceptores HTTP</text>
+
+  <rect x="320" y="2068" width="56" height="12" class="pf"/>
+  <rect x="320" y="2080" width="200" height="86" class="pf"/>
+  <text x="330" y="2100" class="p">servicios</text>
+  <text x="330" y="2117" class="s">19 servicios: Workshops,</text>
+  <text x="330" y="2133" class="s">Borrador, Autenticacion,</text>
+  <text x="330" y="2149" class="s">Organizacion, Vivo…</text>
+
+  <rect x="560" y="2068" width="56" height="12" class="pf"/>
+  <rect x="560" y="2080" width="200" height="86" class="pf"/>
+  <text x="570" y="2100" class="p">utilidades</text>
+  <text x="570" y="2117" class="s">fechas · csv · captcha · edad</text>
+  <text x="570" y="2133" class="s">contacto · youtube · texto</text>
+  <text x="570" y="2149" class="s">dispositivo · medio-reducido</text>
+
+  <rect x="800" y="2068" width="56" height="12" class="pf"/>
+  <rect x="800" y="2080" width="200" height="86" class="pf"/>
+  <text x="810" y="2100" class="p">modelos</text>
+  <text x="810" y="2117" class="s">interfaces del dominio</text>
+  <text x="810" y="2133" class="s">matriz RBAC · límites</text>
+  <text x="810" y="2149" class="s">organización · sala en vivo</text>
+
+  <rect x="1040" y="2068" width="56" height="12" class="pf"/>
+  <rect x="1040" y="2080" width="200" height="86" class="pf"/>
+  <text x="1050" y="2100" class="p">sesion-local</text>
+  <text x="1050" y="2117" class="s">selector de cuenta</text>
+  <text x="1050" y="2133" class="s">solo en desarrollo</text>
+
+  <text x="80" y="2224" class="st">core depende de environments (apiUrl, Auth0, captcha) desde servicios, guards y sesion-local.</text>
+</svg>

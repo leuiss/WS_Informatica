@@ -1,0 +1,266 @@
+@if (edicion(); as edicion) {
+
+  <!-- ===================== Encabezado de la edición ===================== -->
+
+  <app-cabecera-workshop [edicion]="edicion" [editando]="editando()" />
+
+  <div class="ws-panel-base">
+
+  <div class="ws-contenedor">
+
+  <!-- ===================== Expositores ===================== -->
+
+  <section class="ws-seccion">
+    <h2 class="ws-seccion__titulo ws-seccion__titulo--izquierda">
+      Expositores <span class="titulo__dato">{{ exposiciones().length }}</span>
+    </h2>
+
+    @if (exposiciones().length || editando()) {
+      <div class="carrusel">
+      @if (hayAntes()) {
+        <button mat-icon-button type="button" class="carrusel__flecha carrusel__flecha--antes"
+                (click)="desplazarCarrusel(-1)" aria-label="Ver los expositores anteriores">
+          <mat-icon svgIcon="flecha-izquierda" />
+        </button>
+      }
+      <div #carrusel class="expositores" (scroll)="actualizarFlechas()"
+           [class.expositores--corte-antes]="corteAntes()"
+           [class.expositores--corte-despues]="corteDespues()">
+        @for (exposicion of exposiciones(); track exposicion.id) {
+          @if (editando()) {
+            <article class="expositor expositor--edicion">
+              <div class="expositor__cara">
+                <button mat-icon-button type="button"
+                        class="ws-boton-redondo ws-boton-redondo--pequeno ws-quitar ws-quitar--flotante"
+                        (click)="quitarExposicion(exposicion)" matTooltip="Quitar expositor"
+                        aria-label="Quitar expositor">
+                  <mat-icon svgIcon="papelera" />
+                </button>
+                <div class="expositor__franja"></div>
+
+                <div class="expositor__cuerpo">
+                  <div class="expositor__fotos">
+                    <app-marco-medio class="expositor__foto"
+                                     [clave]="'exposicion.' + exposicion.id + '.foto'"
+                                     tipo="imagen" [circular]="true" />
+                    <app-marco-medio class="expositor__foto"
+                                     [clave]="'exposicion.' + exposicion.id + '.foto2'"
+                                     tipo="imagen" [circular]="true" />
+                  </div>
+                  <app-campo-editable class="expositor__nombre" [valor]="exposicion.nomExpositores"
+                                      marcador="Nombre de los expositores"
+                                      [minimo]="minimos.exposicion.nomExpositores"
+                                      [maximo]="maximos.exposicion.nomExpositores"
+                                      (valorChange)="actualizarExposicion(exposicion, 'nomExpositores', $event)" />
+
+                  <app-campo-editable class="expositor__org" [valor]="exposicion.organizacion"
+                                      marcador="Empresa / Tesista / Otro"
+                                      [minimo]="minimos.exposicion.organizacion"
+                                      [maximo]="maximos.exposicion.organizacion"
+                                      (valorChange)="actualizarExposicion(exposicion, 'organizacion', $event)" />
+
+                  <div class="expositor__charla">
+                    <app-campo-editable class="expositor__charla-titulo" [valor]="exposicion.titulo"
+                                        marcador="Título de la exposición"
+                                        [minimo]="minimos.exposicion.titulo"
+                                        [maximo]="maximos.exposicion.titulo"
+                                        (valorChange)="actualizarExposicion(exposicion, 'titulo', $event)" />
+                    <app-campo-editable class="expositor__charla-desc" [valor]="exposicion.descripcion"
+                                        marcador="Pequeño contexto" [multilinea]="true"
+                                        [minimo]="minimos.exposicion.descripcion"
+                                        [maximo]="maximos.exposicion.descripcion"
+                                        (valorChange)="actualizarExposicion(exposicion, 'descripcion', $event)" />
+                  </div>
+
+                  @if (puedeAsignarExpositor()) {
+                    <div class="asignacion">
+                      <span>Asignada a</span>
+                      <mat-select class="ws-campo ws-campo--lista ws-campo--edicion" aria-label="Asignada a"
+                                  placeholder="Sin asignar" [value]="exposicion.fkExpositor"
+                                  (selectionChange)="asignar('exposiciones', exposicion.id, $event.value)">
+                        <mat-option [value]="null">Sin asignar</mat-option>
+                        @for (persona of expositores(); track persona.id) {
+                          <mat-option [value]="persona.id">{{ persona.nombreApellido }}</mat-option>
+                        }
+                      </mat-select>
+                    </div>
+                  }
+                </div>
+              </div>
+            </article>
+          } @else {
+            <a class="expositor expositor--enlace" [routerLink]="['/exposicion', exposicion.id]"
+               [attr.aria-label]="'Ver la exposición de ' + exposicion.nomExpositores">
+              <div class="expositor__cara">
+                <div class="expositor__franja"></div>
+                @if (exposicion.salaAbierta) {
+                  <span class="expositor__vivo">
+                    <span class="expositor__vivo-punto" aria-hidden="true"></span> En vivo
+                  </span>
+                }
+
+                <div class="expositor__cuerpo">
+                  <div class="expositor__fotos">
+                    @for (clave of fotosDeExposicion(exposicion); track clave) {
+                      <app-marco-medio class="expositor__foto" [clave]="clave" tipo="imagen"
+                                       [editable]="false" [circular]="true" />
+                    }
+                  </div>
+
+                  <strong class="expositor__nombre">{{ exposicion.nomExpositores }}</strong>
+                  <span class="expositor__org">{{ exposicion.organizacion }}</span>
+
+                  <p class="expositor__charla">
+                    <strong class="expositor__charla-titulo">{{ exposicion.titulo }}</strong>
+                    <span class="expositor__charla-texto">{{ exposicion.descripcion }}</span>
+                  </p>
+                </div>
+              </div>
+            </a>
+          }
+        }
+
+        @if (editando()) {
+          <button class="ws-agregar ws-agregar--tarjeta agregar-expositor" type="button"
+                  (click)="agregarExposicion()">
+            <mat-icon svgIcon="persona" /> Agregar expositor
+          </button>
+        }
+      </div>
+      @if (hayDespues()) {
+        <button mat-icon-button type="button" class="carrusel__flecha carrusel__flecha--despues"
+                (click)="desplazarCarrusel(1)" aria-label="Ver más expositores">
+          <mat-icon svgIcon="flecha-derecha" />
+        </button>
+      }
+      </div>
+    } @else {
+      <aside class="ws-nota sin-contenido">Sin expositores</aside>
+    }
+  </section>
+
+  <!-- ===================== Talleres ===================== -->
+
+  <section class="ws-seccion">
+    <h2 class="ws-seccion__titulo ws-seccion__titulo--izquierda">
+      Talleres Especializados <span class="titulo__dato">{{ talleres().length }}</span>
+    </h2>
+
+    <div class="talleres">
+      @for (taller of talleres(); track taller.id) {
+        <app-tarjeta-taller [taller]="taller" [editando]="editando()" [conPanel]="true"
+                            [quitable]="true"
+                            [asignables]="puedeAsignarTallerista() ? talleristas() : null"
+                            (quitar)="quitarTaller(taller)"
+                            (asignar)="asignarTaller(taller, $event)" />
+      } @empty {
+        @if (!editando()) {
+          <aside class="ws-nota sin-contenido">Sin talleres</aside>
+        }
+      }
+    </div>
+
+    @if (editando()) {
+      <button class="ws-agregar ws-agregar--ancho" type="button" (click)="agregarTaller()">
+        <mat-icon>add_circle</mat-icon> Agregar taller
+      </button>
+    }
+  </section>
+
+  <!-- ===================== Cronograma ===================== -->
+
+  <section class="ws-seccion seccion-cronograma">
+    <h2 class="ws-seccion__titulo ws-seccion__titulo--izquierda">
+      Cronograma <span class="titulo__dato">
+        <mat-icon class="titulo__icono" svgIcon="calendario" aria-hidden="true" />{{ edicion.fecha | fechaEvento: 'fecha' }}
+      </span>
+    </h2>
+
+    @if (cronograma().length || editando()) {
+
+      <ol class="cronograma" cdkDropList cdkDropListLockAxis="y"
+          [cdkDropListDisabled]="!editando()"
+          (cdkDropListDropped)="reordenarEvento($event)">
+        @for (evento of cronograma(); track evento.id) {
+          <li class="cronograma__item cronograma__item--{{ evento.color }}"
+              [class.cronograma__item--edicion]="editando()"
+              cdkDrag cdkDragPreviewContainer="parent">
+            <div class="cronograma__lado">
+              <div class="cronograma__hora">
+                <app-campo-editable [valor]="evento.hora" marcador="15:50" [editable]="editando()"
+                                    [minimo]="minimos.evento.hora" [maximo]="maximos.evento.hora"
+                                    (valorChange)="actualizarEvento(evento, 'hora', $event)" />
+              </div>
+
+              @if (editando()) {
+
+                <div class="cronograma__colores" role="group" aria-label="Tipo de evento">
+                  @for (color of coloresEvento; track color) {
+                    @let tipo = color === 'rojo' ? 'Hito (tarjeta roja)' : 'Charla (tarjeta blanca)';
+                    <button type="button" class="cronograma__color cronograma__color--{{ color }}"
+                            [class.cronograma__color--elegido]="evento.color === color"
+                            [attr.aria-pressed]="evento.color === color"
+                            [attr.aria-label]="tipo" [matTooltip]="tipo"
+                            (click)="actualizarEvento(evento, 'color', color)"></button>
+                  }
+                </div>
+              }
+            </div>
+
+            <span class="cronograma__punto" aria-hidden="true"></span>
+
+            <div class="cronograma__tarjeta">
+              @if (editando()) {
+                <span class="cronograma__asa" cdkDragHandle aria-hidden="true">
+                  <mat-icon>drag_indicator</mat-icon>
+                </span>
+              }
+
+              <div class="cronograma__cuerpo">
+                <app-campo-editable class="cronograma__titulo" [valor]="evento.titulo"
+                                    marcador="Título del evento" [editable]="editando()"
+                                    [minimo]="minimos.evento.titulo" [maximo]="maximos.evento.titulo"
+                                    (valorChange)="actualizarEvento(evento, 'titulo', $event)" />
+                @if (editando() || evento.descripcion) {
+                  <app-campo-editable class="cronograma__desc" [valor]="evento.descripcion"
+                                      marcador="Descripción (opcional)" [multilinea]="true"
+                                      [editable]="editando()" [maximo]="maximos.evento.descripcion"
+                                      (valorChange)="actualizarEvento(evento, 'descripcion', $event)" />
+                }
+              </div>
+
+              @if (editando()) {
+                <button mat-icon-button type="button"
+                        class="ws-boton-redondo ws-boton-redondo--pequeno ws-quitar"
+                        (click)="quitarEvento(evento)" matTooltip="Quitar evento"
+                        aria-label="Quitar evento">
+                  <mat-icon svgIcon="papelera" />
+                </button>
+              }
+            </div>
+          </li>
+        }
+      </ol>
+    } @else {
+      <aside class="ws-nota sin-contenido">Sin cronograma</aside>
+    }
+
+    @if (editando()) {
+      <button class="ws-agregar ws-agregar--ancho agregar-evento" type="button" (click)="agregarEvento()">
+        <mat-icon>add_circle</mat-icon> Agregar evento al cronograma
+      </button>
+    }
+  </section>
+
+  </div>
+  </div>
+
+} @else {
+  <div class="ws-contenedor">
+    @if (edicionesListas()) {
+      <aside class="ws-nota sin-edicion">No encontramos esa edición</aside>
+    } @else {
+      <p class="vacio vacio--pagina">Cargando la edición…</p>
+    }
+  </div>
+}

@@ -1,0 +1,12 @@
+<div class="filtro" role="group" [attr.aria-label]="etiqueta()">
+  <span class="filtro__etiqueta" aria-hidden="true">{{ etiqueta() }}</span>
+  <div class="filtro__opciones">
+    @for (opcion of opciones(); track opcion.valor) {
+      @let activa = opcion.valor === valor();
+      <button type="button" class="filtro__opcion" [class.filtro__opcion--activa]="activa"
+              [attr.aria-pressed]="activa" (click)="valor.set(opcion.valor)">
+        {{ opcion.etiqueta }}
+      </button>
+    }
+  </div>
+</div>

@@ -1,0 +1,89 @@
+// Arriba, los 20 px que separan «Volver» de lo de debajo
+.pagina { padding: 20px 24px 64px; max-width: 900px; }
+
+.formulario,
+.exito { margin-top: 18px; }
+
+.volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: top;
+  margin: 40px 0 0 40px;
+  font-family: var(--ws-fuente-base);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ws-negro-total);
+}
+
+// Postulaciones cerradas: centrado y tan ancho como su texto
+.cerradas { width: fit-content; text-align: center; margin: 30px auto 0; }
+.vacio { text-align: center; color: var(--ws-gris-tenue); padding: 60px 0; }
+
+.formulario {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px 20px;
+  background: var(--ws-blanco);
+  border: 1px solid var(--ws-gris-tenue);
+  border-radius: 12px;
+  padding: 26px;
+}
+
+.ancho-completo { grid-column: 1 / -1; }
+
+app-captcha { margin-top: 0; }
+
+// Cada campo (`ws-campo`, styles.scss)
+.campo .ws-campo { width: 100%; }
+.campo--resumen { --campo-lineas: 6; }
+.campo--requisitos { --campo-lineas: 3; }
+
+.edicion-destino {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  color: var(--ws-negro-total);
+}
+
+.edicion-destino mat-icon { color: var(--ws-verde); }
+
+.modalidad { grid-column: 1 / -1; margin: 6px 0 4px; }
+.modalidad__titulo { display: block; font-weight: 600; margin-bottom: 8px; }
+.modalidad__opciones { display: flex; gap: 12px 36px; flex-wrap: wrap; }
+
+.acciones { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
+
+.exito {
+  background: var(--ws-blanco);
+  border: 1px solid var(--ws-gris-tenue);
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.exito mat-icon { font-size: 46px; width: 46px; height: 46px; color: var(--ws-negro-leve); }
+.exito p { color: var(--ws-negro-leve); margin: 0 0 12px; }
+
+// Postulación recibida
+.exito--recibida { position: relative; }
+
+.exito__esquina {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+}
+
+.exito__titulo { color: var(--ws-negro-total); }
+
+@media (max-width: 640px) {
+  .exito--recibida { padding-top: 96px; }
+  .formulario { padding: 14px; }
+}
+
+@media (max-width: 800px) { .formulario { grid-template-columns: 1fr; } }

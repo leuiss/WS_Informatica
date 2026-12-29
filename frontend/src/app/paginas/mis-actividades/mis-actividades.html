@@ -1,0 +1,27 @@
+<div class="ws-contenedor pagina">
+  <h2 class="titulo ws-titulo-pagina">{{ textos().titulo }}</h2>
+
+  @if (actividades(); as lista) {
+    @if (error(); as mensaje) {
+      <aside class="ws-nota aviso">{{ mensaje }}</aside>
+    } @else {
+      <ul class="lista">
+        @for (actividad of lista; track actividad.id) {
+          <li>
+            <a class="actividad" [routerLink]="[textos().ruta, actividad.id]">
+              <span class="actividad__textos">
+                <span class="actividad__titulo">{{ actividad.titulo }}</span>
+                <span class="actividad__dato">{{ detalle(actividad) }}</span>
+              </span>
+              <mat-icon class="actividad__flecha" aria-hidden="true">chevron_right</mat-icon>
+            </a>
+          </li>
+        } @empty {
+          <li><aside class="ws-nota aviso">{{ textos().vacio }}</aside></li>
+        }
+      </ul>
+    }
+  } @else {
+    <p class="vacio">Cargando…</p>
+  }
+</div>

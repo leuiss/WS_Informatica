@@ -1,0 +1,196 @@
+<app-encabezado-2 titulo="Exposición" />
+
+<div class="ws-panel-base">
+@if (exposicion() && rutaVolver(); as ruta) {
+  <a class="volver" [routerLink]="ruta">
+    <mat-icon>arrow_back</mat-icon> Volver
+  </a>
+}
+<div class="ws-contenedor detalle">
+  @if (exposicion(); as exposicion) {
+    <div class="columna">
+
+    <article class="tarjeta" [class.tarjeta--edicion]="editando()"
+             [class.tarjeta--con-estrella]="estadoSala.estrellaVisible()">
+      <!-- La estrella de la sala en vivo, en la esquina superior derecha. -->
+      <app-estrella-vivo class="tarjeta__estrella" />
+      <div class="tarjeta__fotos">
+        @if (editando()) {
+          <app-marco-medio class="tarjeta__foto" [clave]="'exposicion.' + exposicion.id + '.foto'"
+                           tipo="imagen" [circular]="true" />
+          <app-marco-medio class="tarjeta__foto" [clave]="'exposicion.' + exposicion.id + '.foto2'"
+                           tipo="imagen" [circular]="true" />        } @else {
+          @for (clave of fotosVisibles(); track clave) {
+            <app-marco-medio class="tarjeta__foto" [clave]="clave" tipo="imagen"
+                             [editable]="false" [circular]="true" />
+          }
+        }
+      </div>
+
+      <div class="tarjeta__cuerpo">
+        @if (editando()) {
+          <app-campo-editable class="tarjeta__titulo" [valor]="exposicion.titulo"
+                              marcador="Título de la exposición" [minimo]="minimos.titulo"
+                              [maximo]="maximos.titulo"
+                              (valorChange)="actualizar('titulo', $event)" />
+          <div class="tarjeta__fila">
+            <div class="tarjeta__autor">
+              <app-campo-editable class="tarjeta__nombre" [valor]="exposicion.nomExpositores"
+                                  marcador="Nombre de los expositores"
+                                  [minimo]="minimos.nomExpositores" [maximo]="maximos.nomExpositores"
+                                  (valorChange)="actualizar('nomExpositores', $event)" />
+              <span class="tarjeta__separador" aria-hidden="true">·</span>
+              <app-campo-editable class="tarjeta__org" [valor]="exposicion.organizacion"
+                                  marcador="Organización" [minimo]="minimos.organizacion"
+                                  [maximo]="maximos.organizacion"
+                                  (valorChange)="actualizar('organizacion', $event)" />
+            </div>
+
+            @if (puedeAsignarExpositor()) {
+              <div class="asignacion">
+                <span>Asignada a</span>
+                <mat-select class="ws-campo ws-campo--lista ws-campo--edicion" aria-label="Asignada a"
+                            placeholder="Sin asignar" [value]="exposicion.fkExpositor"
+                            (selectionChange)="asignarExpositor($event.value)">
+                  <mat-option [value]="null">Sin asignar</mat-option>
+                  @for (persona of expositores(); track persona.id) {
+                    <mat-option [value]="persona.id">{{ persona.nombreApellido }}</mat-option>
+                  }
+                </mat-select>
+              </div>
+            }
+          </div>
+          <app-campo-editable class="tarjeta__desc" [valor]="exposicion.descripcion"
+                              marcador="Pequeño contexto" [multilinea]="true"
+                              [minimo]="minimos.descripcion" [maximo]="maximos.descripcion"
+                              (valorChange)="actualizar('descripcion', $event)" />
+
+          <div class="tarjeta__temas">
+            @for (etiqueta of exposicion.etiquetas; track $index) {
+              <span class="ws-etiqueta-editable">
+                <app-campo-editable [valor]="etiqueta" marcador="Etiqueta" [minimo]="1"
+                                    [maximo]="maximos.etiqueta"
+                                    (valorChange)="actualizarEtiqueta($index, $event)" />
+                <button type="button" class="ws-quitar-linea"
+                        (click)="quitarEtiqueta($index)" aria-label="Quitar etiqueta">
+                  <mat-icon>close</mat-icon>
+                </button>
+              </span>
+            }
+            @if (exposicion.etiquetas.length < maximos.etiquetas) {
+              <button class="ws-agregar ws-agregar--linea" type="button" (click)="agregarEtiqueta()">
+                <mat-icon>add</mat-icon> Tema
+              </button>
+            }
+          </div>
+        } @else {
+          <h1 class="tarjeta__titulo">{{ exposicion.titulo }}</h1>
+          <p class="tarjeta__autor">
+            <span>{{ exposicion.nomExpositores }}&nbsp;<span class="tarjeta__separador" aria-hidden="true">· </span><span class="tarjeta__org">{{ exposicion.organizacion }}</span></span>
+          </p>
+          <p class="tarjeta__desc">{{ exposicion.descripcion }}</p>
+
+          @if (exposicion.etiquetas.length) {
+            <div class="tarjeta__temas">
+              @for (etiqueta of exposicion.etiquetas; track $index) {
+                <span class="tarjeta__tema">{{ etiqueta }}</span>
+              }
+            </div>
+          }
+        }
+
+        <section class="contacto" aria-labelledby="titulo-contacto">
+          <h3 id="titulo-contacto" class="contacto__titulo">Contacto:</h3>
+          @if (editando()) {
+            <div class="caja contacto__campos">
+              <app-campo-editable [valor]="exposicion.correo" marcador="Correo del expositor"
+                                  [error]="errorCorreo(exposicion.correo)" [maximo]="maximoCorreo"
+                                  (valorChange)="actualizar('correo', $event)" />
+              <app-campo-editable [valor]="exposicion.fono" marcador="WhatsApp o teléfono"
+                                  [error]="errorFono(exposicion.fono)" [maximo]="maximoFono"
+                                  (valorChange)="actualizar('fono', $event)" />
+            </div>
+          } @else {
+            <div class="contacto__pildoras">
+              @for (dato of contacto(); track $index) {
+                <p class="contacto__pildora">{{ dato }}</p>
+              } @empty {
+                <p class="contacto__pildora contacto__pildora--vacia">No especificado</p>
+              }
+            </div>
+          }
+        </section>
+      </div>
+    </article>
+
+    <div class="paneles">
+      <!-- A la izquierda de los documentos (y encima, en pantallas estrechas). -->
+      <app-sala-vivo class="paneles__vivo" />
+
+      <!-- Sin documentos, solo el aviso: la cabecera (la cifra y «Descargar») vuelve
+           en el modo edición de quien puede subirlos, junto a «Subir Documentos». -->
+      <section class="panel" aria-label="Documentos adjuntos">
+        @if (totalDocumentos() || editandoDocumentos()) {
+          <div class="panel__cabecera">
+            <h3 class="panel__titulo">
+              Documentos adjuntos:
+              <span class="panel__cifra">{{ totalDocumentos() }} ({{ pesoTotal() }})</span>
+            </h3>
+            <button mat-flat-button color="primary" type="button" (click)="descargarTodo()"
+                    [disabled]="!documentosGuardados().length">
+              Descargar Documentos
+            </button>
+          </div>
+        }
+
+        @if (editandoDocumentos()) {
+          <div class="panel__botones">
+            <button mat-stroked-button type="button" class="boton-blanco" (click)="entrada.click()">
+              Subir Documentos
+            </button>
+            <input #entrada type="file" multiple hidden [accept]="aceptarDocumentos" (change)="alElegir($event)" />
+          </div>
+        }
+
+        @if (!totalDocumentos()) {
+          <p class="ws-aviso">La exposición no posee documentos adjuntos</p>
+        } @else {
+          <ul class="documentos">
+            @for (documento of documentosGuardados(); track documento.id) {
+              <li class="documentos__item">
+                <mat-icon aria-hidden="true">description</mat-icon>
+                <a class="documentos__nombre" [appDescargaArchivo]="documento"
+                   [protegida]="documentosProtegidos()" download>
+                  {{ documento.nombre }}.{{ documento.extension }}
+                </a>
+                <small>{{ textoDePeso(documento.pesoBytes) }}</small>
+                @if (editandoDocumentos()) {
+                  <button type="button" class="ws-quitar-linea" (click)="quitarDocumento(documento)"
+                          matTooltip="Quitar documento (se borra al guardar)" aria-label="Quitar documento">
+                    <mat-icon>close</mat-icon>
+                  </button>
+                }
+              </li>
+            }
+            @for (nuevo of documentosPorSubir(); track nuevo.id) {
+              <li class="documentos__item documentos__item--nuevo">
+                <mat-icon aria-hidden="true">description</mat-icon>
+                <span class="documentos__nombre">{{ nuevo.archivo.name }}</span>
+                <small>{{ textoDePeso(nuevo.archivo.size) }} · sin guardar</small>
+                <button type="button" class="ws-quitar-linea" (click)="quitarPorSubir(nuevo.id)"
+                        matTooltip="No subir este documento" aria-label="No subir este documento">
+                  <mat-icon>close</mat-icon>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+
+    </div>
+  } @else {
+    <p class="vacio">{{ cargando() ? 'Cargando la exposición…' : 'No encontramos esa exposición.' }}</p>
+  }
+</div>
+</div>

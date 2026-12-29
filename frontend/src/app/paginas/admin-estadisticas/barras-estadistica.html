@@ -1,0 +1,25 @@
+@if (sinDatos()) {
+  <p class="vacio">{{ vacio() }}</p>
+} @else {
+  <ul class="barras">
+    @for (fila of visibles(); track fila.clave) {
+      <li class="barra" [attr.aria-label]="fila.etiqueta + ': ' + texto(fila.valor)" [attr.title]="texto(fila.valor)">
+        <span class="barra__nombre" aria-hidden="true">
+          <span class="barra__etiqueta">{{ fila.etiqueta }}</span>
+          @if (fila.detalle) {
+            <span class="barra__detalle">{{ fila.detalle }}</span>
+          }
+        </span>
+        <span class="barra__pista" aria-hidden="true">
+          <span class="barra__relleno" [class.barra__relleno--cero]="!fila.valor" [style.width.%]="ancho(fila.valor)"></span>
+          <span class="barra__valor">{{ enCifras(fila.valor) }}</span>
+        </span>
+      </li>
+    }
+  </ul>
+  @if (limite() && filas().length > limite()!) {
+    <button type="button" class="ver-todas" (click)="todas.set(!todas())">
+      {{ todas() ? 'Ver menos' : 'Ver todos (' + filas().length + ')' }}
+    </button>
+  }
+}
